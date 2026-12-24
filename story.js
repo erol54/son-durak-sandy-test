@@ -187,6 +187,7 @@ Yatak odasının kapısı aralıktı. Amila çarşafı üstüne çekti.
 derek(saskin): Ben... çıkıyordum zaten.
 Galerinin sahibi. Ayakkabısının tekini arıyordu.
 @olay amila.g-6 amila.r-5 amila.s-2 | Seni galerici Derek'le aldattı.
+@olay derek.g-7 derek.a-6 derek.s-3 | Seni sevgilinle aldattı.
 amila(uzgun): {ad}. Erken geldin.
 ben: Hayır. İlk kez vaktinde geldim.
 [soz] Boya kutusu elinden düştü, kapağı açıldı. Mavi, parkeye yavaşça yayıldı.
@@ -348,6 +349,7 @@ clara(uzgun): Çok yakıştı. Hiç sevmedim. Çok yakıştı.
 -> ilk_yil
 
 # ilk_yil
+@set memur=evet
 @bg devriye
 İlk görevin gece devriyesiydi. Ortağın Marsh yirmi yıllık polisti. İyi şoför, kötü kahve, az söz.
 Bir gece kaçak sigara satan bir çocuğu çevirdiniz. Marsh çocuğun cebindeki dört yüz doları aldı, yarısını sana uzattı.
@@ -360,13 +362,8 @@ marsh: Tutanak yazarsak çocuk içeri girer, para da depoya. Yazmazsak çocuk ev
 [rozet=iyi] Ertesi gün dolabına ölü bir balık koydular. "Muhbir" demekti bu. Üç ay boyunca kimse seninle devriyeye çıkmak istemedi.
 [rozet=kotu] İkincisi birincisinden kolaydı. Altıncısında artık saymıyordun. Sonra Marsh hakkında soruşturma açıldı ve adın bir listede geçti.
 [adalet=dost] Marsh sana bir daha para uzatmadı. Bir daha sırrını da anlatmadı. Aynı arabada iki yabancıydınız.
-[sehir=la] @bg amir_oda
-[sehir=mt] @bg serif
-@kisi amir
-Altıncı ayın sonunda rozetini amirin masasına bıraktın.
-amir: Nereye?
-ben: Eve. Bir şeyi hatırlamam lazım.
--> adalet_son
+Vardiyalar birbirine benzemeye başladı. Kahve, araba, telsiz, kahve. Sonra kış geldi.
+-> polis_ev
 
 # adalet_son
 [mavi=birlikte] -> amila_veda
@@ -389,6 +386,131 @@ ryan(kizgin): Beş götü kalkık adam oturmuş, seni tanımadan karar vermiş! 
 samuel: Seni almamaları, senin kim olduğunu değiştirmez.
 ben: Kim olduğumu değiştirmiyor. Neye inandığımı değiştiriyor.
 -> adalet
+
+# polis_ev
+@bg devriye
+Kasımda bir gece üçüncü kattan ihbar geldi. Kavga sesi, ağlayan bir çocuk.
+[rozet=iyi] Destek istedin. Uzun bir sessizlik oldu. Kimse gelmeyecekti.
+[!rozet=iyi] marsh: Sen çık. Dizim ağrıyor.
+@kisi yok
+Kapıyı altı yaşlarında bir kız açtı. Arkasında mutfak darmadağındı. "Yanlış adres memur bey," dedi adam, gülümseyerek. Karısı yere bakıyordu.
+? Kızın yanına çömelirim. "Bu gece komşuda kalmak ister misin?" -> polis_ev_kiz ; vicdan+2
+? Adamı koridora çağırır, kelepçeyi takarım. -> polis_ev_kelepce ; saygi+2
+? Tutanağı yazar, adamı uyarır, inerim. -> polis_ev_uyari ; saygi+1 vicdan-1
+
+# polis_ev_kiz
+"İsterim," dedi hemen. Cevabı aylardır hazırmış gibi. Annesi o zaman başını kaldırdı ve montunu aldı.
+Üç hafta sonra karakola bir resim geldi. Mavi bir polis arabası, yanında çok uzun boylu biri. Arabadan da uzun. Dolabının içine astın.
+-> polis_ortiz
+
+# polis_ev_kelepce
+Adam bütün apartmana senin adını sordu, söyledin. Harf harf.
+Sabaha serbest kaldı. Ama altı saat yetmişti. Karısı kızını alıp ilk otobüse binmişti. O altı saati kimse sana yazmadı, sen biliyordun.
+-> polis_ortiz
+
+# polis_ev_uyari
+İki gece sonra aynı adres yine aradı. Bu kez ambulans da vardı. Kadın yaşadı.
+Otuz dört basamaktı o merdiven. İnerken saymıştın. Hâlâ sayıyorsun.
+-> polis_ortiz
+
+# polis_ortiz
+@bg akademi
+Ortiz seni vardiya çıkışında buldu. Elinde iki kahve vardı. Birini sana vermedi, sadece yanına koydu.
+ortiz: Bir yıl bitmeden ya bırakırlar ya alışırlar. Sen hangisisin?
+[neden=baba] ben: Babam için girmiştim. Ona yaklaşırım sandım. Yaklaşmadım.
+[neden=soz] ben: Anneme dikkat edeceğime söz verdim. Kendime değil, buna alışmamaya dikkat ediyorum.
+[neden=kendi] ben: Bu benim kararımdı. Bozulursa da benim kararımla bozulsun.
+ortiz: Kurulda sana sonuna kadar hayır diyen biri vardı. Neden dediğini hiç söylemedi. O günden beri aklımda.
+ortiz: Arşivin gece nöbeti hep boştur. Kimse istemez. Sen iste. Herkesin soyadının bir dosyası vardır.
+-> polis_kamyon
+
+# polis_kamyon
+@bg yol_gece
+@kisi yok
+Şubatta, şehir çıkışında farı yanmayan bir kamyonu durdurdun. Hava buz gibiydi. Şoför terliyordu.
+Kâğıtları temizdi. Fazla temiz. Kasada yeşil variller diziliydi. Üstlerindeki yazıyı biri boyayla kapatmıştı.
+ben: Yük nereye?
+"Sandy," dedi şoför. "Haritada aramayın memur bey, küçük yer."
+@kisi yok
+O adı biliyordun. Annen uykusunda söylerdi.
+@kisi yok
+Telsizin açıldı. Amirin sesiydi: "O kamyonu bırak. Yukarıdan aradılar." Kamyonu durdurduğunu henüz kimseye söylememiştin.
+? Bir varilin kapağını açarım. -> polis_kamyon_ac ; kamyon=acti saygi+2 vicdan+1
+? Bırakırım ama plakayı avucuma yazarım. -> polis_kamyon_plaka ; kamyon=plaka saygi+1
+? Bırakırım. Başım yeterince belada. -> polis_kamyon_birak ; kamyon=birakti
+
+# polis_kamyon_ac
+Koku gözlerini yaktı. İlaç gibiydi, ama yanmış ilaç. Elini geri çektin. İki parmağın üç gün uyuştu.
+"Görmediniz," dedi şoför. Sesi titriyordu. "Ne olur görmediniz. İki çocuğum var."
+Kapağı kapattın. Kamyon gitti. Koku eldiveninden hiç çıkmadı.
+-> polis_arsiv
+
+# polis_kamyon_plaka
+Sabah plakayı sisteme girdin. Kayıt yoktu. Bir kez daha girdin. O kamyon hiç var olmamıştı.
+Avucundaki yazı iki günde silindi. Sen o sırada ezberlemiştin.
+-> polis_arsiv
+
+# polis_kamyon_birak
+Kırmızı lambalar karanlıkta küçüldü, söndü. Doğru olanı yapmıştın, emir buydu.
+O gece uyuyamadın. Seni uyutmayan kamyon değildi, o addı. Sandy.
+-> polis_arsiv
+
+# polis_arsiv
+@bg kutuphane
+@kisi yok
+Nisanda arşivin gece nöbetini istedin. Kimse sebebini sormadı.
+Gece üçte ekrana kendi soyadını yazdın. Tuşa basmak dört dakikanı aldı.
+"CARTER, ETHAN. İş kazası. Yer: Sandy. Rapor: 2 sayfa." Altında kırmızı bir satır vardı: "Belge bulunamadı."
+Sandy. Annenin uykusu. O kamyon. Şimdi de babanın adı. Aynı kelime üç kere karşına çıkmıştı.
+? Ekranın çıktısını alır, ceketime saklarım. -> polis_amir ; kayitcikti iz:sir
+? Sandy şerif ofisine resmî yazı yazarım. -> polis_amir ; resmiyazi saygi+1
+? Saate bakmadan Ryan'la Samuel'i ararım. -> polis_arsiv_dost ; dost+1 ryan.a+1 samuel.a+1
+
+# polis_arsiv_dost
+ryan: Saat üç. Kim öldü?
+ben: Babam. On üç yıl önce. Ama dosyası bu gece ölmüş.
+Ryan hiçbir şey söylemedi. Onun için uzun bir sessizlikti.
+samuel: Ekranda ne yazıyorsa oku. Kâğıda geçiriyorum. İki kopya. Bir daha kaybolmaz.
+-> polis_amir
+
+# polis_amir
+[sehir=la] @bg amir_oda
+[sehir=mt] @bg serif
+@kisi amir
+İki gün sonra amir seni çağırdı. Kapıyı kendi eliyle kapattı.
+amir: Arşivde ne arıyordun?
+ben: Soyadımı.
+[resmiyazi] amir: Yazdığın yazı bende. Sandy'ye hiç gitmemiş. Biri daha binadan çıkmadan durdurmuş.
+[kamyon=acti] amir: O kamyonu da açmışsın. Sana bırak denmişti.
+amir: Akademi kurulundan biri aradı. Adını söylemedi. Ben de sormadım. Sormamam gerektiğini anlayacak yaştayım.
+[rozet=kotu] amir: Marsh'ın listesinde adın var. Sen bu dosyayı kurcalarsan o liste de konuşur.
+[rozet=iyi] amir: Sen iyi polissin. O yüzden açık söylüyorum: Bu kapıyı zorlama.
+amir: Pazartesiden itibaren masa başındasın. Evrak. O dosyayı da unutuyorsun.
+? Rozetimi masasına koyarım. "O dosya benim babam." -> polis_veda ; veda=istifa saygi+2
+? "O zaman tayinimi Sandy'ye isterim." -> polis_veda ; veda=tayin vicdan+1 saygi+1
+? Susarım. Pazartesi masaya otururum. -> polis_masa ; veda=masa saygi-1
+
+# polis_masa
+Üç ay evrak dizdin. Her öğlen aynı ekranı açıp aynı satıra baktın: "Belge bulunamadı."
+Bir öğlen ekran değişti: "Kayıt bulunamadı." Biri babanın adını tamamen silmişti. Sanki hiç yaşamamıştı.
+O gün yemeğe çıkmadın. Rozetini çıkardın, amirin odasına yürüdün.
+-> polis_veda
+
+# polis_veda
+[veda=istifa] amir: Nereye gideceksin?
+[veda=istifa] ben: Önce eve. Sonra o dosyanın eksik olduğu yere.
+[veda=tayin] amir(saskin): Sandy mi? Yirmi yılda oradan kaçmak isteyen çok gördüm. Oraya gitmek isteyen ilk sensin.
+[veda=tayin] ben: Boş kadroları var mı?
+[veda=tayin] amir: Bir tane. On yıldır kimse istemedi. Kadro yazın sonunda açılır. O zamana kadar rozetsizsin, maaşsızsın.
+[veda=tayin] Kâğıdı imzaladı. Mührü basarken bir an durdu. "Telefon gelmeden git," dedi. "Ben bu imzayı görmemiş olurum."
+[veda=masa] amir: Geç kaldın. Ben senin yaşında olsam ilk gün giderdim.
+Rozet masada küçük bir ses çıkardı. Bir yılın bütün ağırlığı o kadarcık bir sesti.
+@set memur=yok
+@bg akademi
+Ortiz merdivende bekliyordu. Haberi senden önce almıştı.
+[veda=tayin] ortiz(mutlu): Sandy ha? Demek dosyanın peşinden gidiyorsun. İyi. Kaçmak başka, kovalamak başka.
+ortiz: Rozet tenekeden. Soru sormak senin. Onu kimse masasına koyduramaz.
+-> adalet_son
 
 # adalet
 [sehir=la] @bg la
@@ -813,6 +935,7 @@ Bir akşam aynada yakanı düzelttin. Babanın duruşunu aradın. Orada iyi bir 
 [sehir=la] Yedi yıl sonra eve temelli döndün.
 [sehir=mt] Bu kez pazar otobüsü yoktu. Eve temelli dönmüştün.
 [akademi=kazandi] Rozetin yoktu artık. Annen sormadı, sofraya bir tabak fazla koydu.
+[veda=tayin] Cebinde katlanmış bir kâğıt vardı: "Sandy Şerif Ofisi, yardımcı şerif kadrosu. Yaz sonu." Annene nasıl söyleyeceğini üç gün düşündün.
 Kasaba aynı yerdeydi, sen değildin. Her çit direğinde babanın elini görüyordun.
 [kamyonet=kaldi] Babanın kamyoneti hâlâ ahırdaydı. Koltuğa oturdun, marşa bastın. Çalışmadı.
 [kamyonet=satildi] Ahırda kamyonetin durduğu yer hâlâ boştu. Kimse oraya başka bir şey koymamıştı.
@@ -826,9 +949,12 @@ Bunu hiç düşünmemiştin.
 [neden=baba akademi=kazandi] clara(uzgun): Onun için polis oldun. Gördün, tattın, bıraktın. Ona borcun kalmadı. Bunu bil.
 [neden=soz] clara: Bana dikkat edeceğine söz vermiştin. Kendine dikkat etmiyorsun. O da sayılır.
 [neden=kendi] clara: "Benim kararım" demiştin. Şimdi de bir karar ver o zaman. Mutfağımda dolanıp durma.
-ben: Sandy diye bir kasaba var. Adını hep duydum. Neden bilmiyorum.
+[!akademi=kazandi] ben: Sandy diye bir kasaba var. Adını hep duydum. Neden bilmiyorum.
+[akademi=kazandi] ben: Babamın dosyasını buldum anne. "Yer: Sandy" yazıyordu. Gerisini biri silmiş.
+[veda=tayin] ben: Tayinimi oraya istedim. Kabul ettiler.
 clara(saskin): Kim söyledi sana o adı?
-ben: Sen. Uykunda.
+[!akademi=kazandi] ben: Sen. Uykunda.
+[akademi=kazandi] ben: Önce sen, uykunda. Sonra bir kamyon şoförü. Sonra babamın dosyası.
 Annen arkasını döndü. Zaten kuru olan bardağı kuruladı.
 [kayip=soru] Yine o duraksama. On iki yaşında gördüğünün aynısı.
 clara(uzgun): Git. Ama her pazar ara. Bir pazar aramazsan gelir seni bulurum. Bunu tehdit olarak al.
@@ -861,7 +987,8 @@ tommy: Ses çıkarıyor. Çalışıyor diyemem.
 [resim=aile] Annenle babanın resmini yatağın yanına dayadın. Arkasını değil, yüzünü çevirdin.
 [resim=dost] Çatıda çekilmiş resmi aynaya sıkıştırdın. Ryan karede gözünü kırpmıştı.
 [resim=amila] Amila'nın resmine uzun uzun baktın, sonra çekmeceye koydun. Çekmeceyi kapatmadın.
-Gece telefonuna baktın. Üç cevapsız arama.
+[!mavi=uzak] Gece telefonuna baktın. Üç cevapsız arama vardı: annen, Ryan ve Samuel.
+[mavi=uzak] Gece telefonuna baktın. Dört cevapsız arama vardı: annen, Ryan, Samuel ve Amila.
 ? Annemi ararım. -> ara_anne ; vicdan+1 clara.a+1
 ? Ryan ve Samuel'le grup görüşmesi yaparım. -> ara_dost ; dost+1 ryan.a+1 samuel.a+1
 ? Amila'yı ararım. Her gece yazmaya söz vermiştim. -> ara_amila ; amila.r+1 amila.g+1 ; mavi=uzak
@@ -883,7 +1010,28 @@ Gülerek uyudun. Uzun zamandır ilk kez.
 Sessizlik ağırdı ama sana aitti.
 -> sabah
 
+# tayin_dana
+@bg serif
+Sabah ilk iş şerif ofisine gittin. Tayin kâğıdını masaya koydun. Şerif Dana kâğıda değil, soyadına baktı. Uzun baktı.
+dana: Carter.
+ben: Evet efendim.
+dana: On yıldır yardımcı istiyorum. Her seferinde "gelecek yıl" dediler. Şimdi biri kendi isteğiyle geliyor, üstelik senin soyadınla.
+[resmiyazi] ben: Size bir yazı yazmıştım. Babamın dosyası için.
+[resmiyazi] dana: Elime hiç geçmedi. Bunu sakın başkasına söyleme.
+? "Hemen başlayabilirim." -> tayin_dana2 ; saygi+1 dana.a+1 tepki=tayin1
+? "Soyadım bir sorun mu?" -> tayin_dana2 ; vicdan+1 dana.g+1 tepki=tayin2
+? "Buraya babam için geldim. Bunu bilin." -> tayin_dana2 ; dana.g+2 dana.s+1 tepki=tayin3
+
+# tayin_dana2
+[tepki=tayin1] dana: Başlayamazsın. Kadro kâğıt üstünde, kâğıt eyalette. İki ay sürer.
+[tepki=tayin2] dana: Benim için değil. Burada bazıları için olabilir. Kimin için olduğunu yüzlerinden anlarsın.
+[tepki=tayin3] dana(uzgun): Biliyorum. Kapıdan girdiğin an anladım. Şimdilik bunu ikimiz bilelim.
+dana: Kadro açılana kadar sivilsin. İki ay kasabayı dolaş, iş bul, insanları dinle. Rozetsiz adama daha çok şey anlatırlar.
+Çekmecesinden bir yıldız çıkardı, sana gösterdi, geri koydu. Çekmeceyi kilitlemedi.
+-> sabah
+
 # sabah
+[veda=tayin !s_tayin_dana] -> tayin_dana
 @bg kasaba
 Sabah kasabanın tek caddesinde yürüdün. Bir bar, bir klinik, bir şerif ofisi, bir garaj. Yarısı boş vitrinlerde aynı afiş: "Victor Kane. Sandy'nin geleceği."
 @bg bar
@@ -937,10 +1085,14 @@ daniel(mutlu): Dede iyi olacak. Senin de elin titriyor. Otur, su iç.
 ben: Bir an onu kaybediyoruz sandım.
 daniel: Kaybetmekten korkan insanlar iyi insanlardır. Yorgun ama iyi.
 @bg kasaba_gece
-Klinikten çıktığında kaldırımda bir kadın bekliyordu. Göğsünde yıldız vardı.
-dana: Şerif Dana Brooks. Walt'ı taşıdığını gördüm. Soyadın Carter'mış.
-ben: Bu kasabada herkes soyadıma takılıyor.
-dana: Haklılar belki. Bana uğra bir ara.
+[!veda=tayin] Klinikten çıktığında kaldırımda bir kadın bekliyordu. Göğsünde yıldız vardı.
+[!veda=tayin] dana: Şerif Dana Brooks. Walt'ı taşıdığını gördüm. Soyadın Carter'mış.
+[!veda=tayin] ben: Bu kasabada herkes soyadıma takılıyor.
+[!veda=tayin] dana: Haklılar belki. Bana uğra bir ara.
+[veda=tayin] Klinikten çıktığında Şerif Dana kaldırımda bekliyordu. Arabası çalışır durumdaydı.
+[veda=tayin] dana: Daha rozetin yok, şimdiden birini sırtında taşıyorsun. Kadro açılsın diye dua etmeye başladım.
+[veda=tayin] ben: Kane'in adamları çiftliğe geldi.
+[veda=tayin] dana: Duydum. Burada konuşmayalım. Bana uğra bir ara.
 Sokağın karşısında, garajın kapısında bir adam sigarasını söndürüp sana başıyla selam verdi. Kapının üstünde "S. Crane" yazıyordu.
 S.C.
 @off
@@ -1029,6 +1181,7 @@ Babanın sesini duydun: "Açılmayan kilit yoktur. Sadece vakit alır."
 
 # iz_depo_ic
 Dört dakika sürdü. Kullanılmıyor denen deponun içi yeşil varillerle doluydu. Duvarda eski nöbet çizelgesi duruyordu. Altı ay boyunca aynı isim: "E. Carter, gece."
+[kamyon=acti|plaka|birakti] Aynı yeşil variller. Polisken bir kamyonun kasasında görmüştün.
 Kapının iç yüzünde, göğüs hizasında küçük, yuvarlak bir delik buldun. Parmağının ucu tam girdi. Kurşun deliğiydi.
 Annene "iş kazası" demişlerdi.
 @set ip_kursun
@@ -1036,6 +1189,9 @@ Annene "iş kazası" demişlerdi.
 
 # iz_depo_dis
 Kullanılmayan bir depoydu ama arkasında taze kamyon izleri vardı. Toprağın bir bölümünde ot bitmemişti. Keskin bir ilaç kokusu geliyordu.
+[kamyon=acti] Bu kokuyu tanıyordun. Şehir çıkışında açtığın o varil. İki parmağın yeniden uyuştu sanki.
+[kamyon=plaka] İzlere baktın. Sistemde hiç var olmayan o kamyon demek buraya geliyordu. Plakası hâlâ ezberindeydi.
+[kamyon=birakti] Bıraktığın o kamyonun kırmızı lambalarını hatırladın. Buraya geliyordu. Sen yol vermiştin.
 Paslı bir varil kapağı buldun. Üstünde yarısı silinmiş bir yazı: "KANE MADENCİLİK."
 @set ip_varil
 -> hafta_harita
@@ -1158,10 +1314,12 @@ Konağın kapısını açan olmadı. Ama üst katta bir perde kımıldadı. Erte
 @bg motel
 İki ay geçti. Çit onarıldı, kasabanın yarısı adını öğrendi. Ve bir hafta içinde dört ayrı teklif aldın.
 @bg serif
+[veda=tayin] dana: Kadron bu sabah onaylandı. Yıldız iki aydır çekmecede seni bekliyor. Ama bu iki ayda kasabayı gördün. Hâlâ istiyor musun, onu sen söyle.
 [!akademi=kazandi] dana: Yardımcı şerif arıyorum. Akademinin seni neden elediği umurumda değil. Ben kurul değilim, burada imza benim.
-[akademi=kazandi rozet=iyi] dana: Eski amirini aradım. Rüşveti tutanağa yazdığın için seni yalnız bırakmışlar. Ben de öyle birini arıyordum.
-[akademi=kazandi rozet=kotu] dana: Eski amirini aradım. Marsh'ı da anlattı. Burada kimse kimseye yarısını uzatmaz. Anlaşırsak yıldız masada.
-[akademi=kazandi !rozet] dana: Eski amirini aradım. "İyi polis, çok susar," dedi. Burada susmayacaksan yıldız masada.
+[resmiyazi !veda=tayin] dana: Bana aylar önce resmî bir yazı yazmışsın. Elime hiç geçmedi. Kimin durdurduğunu ben de merak ediyorum.
+[akademi=kazandi rozet=iyi !veda=tayin] dana: Eski amirini aradım. Rüşveti tutanağa yazdığın için seni yalnız bırakmışlar. Ben de öyle birini arıyordum.
+[akademi=kazandi rozet=kotu !veda=tayin] dana: Eski amirini aradım. Marsh'ı da anlattı. Burada kimse kimseye yarısını uzatmaz. Anlaşırsak yıldız masada.
+[akademi=kazandi !rozet !veda=tayin] dana: Eski amirini aradım. "İyi polis, çok susar," dedi. Burada susmayacaksan yıldız masada.
 @bg garaj
 silas: Ben Simon Crane. Kamyon tamir ederim, bazen de kamyonların taşıdıklarını. Kimsenin çocuğuna zehir satmam, kimsenin evine girmem. Kuralım bu.
 silas: Paran olur, saygın olur. Ama uykun hafif olur.
@@ -1682,6 +1840,7 @@ ben: Söyle o zaman.
 # cozum
 @bg ev_gece
 Kimsenin gelip anlatmasını beklemedin. Bir gece masayı boşalttın ve bulduğun her şeyi yan yana dizdin. Ortaya babanın resmini koydun.
+[kayitcikti] Şehir arşivinden sakladığın çıktı: "Rapor: 2 sayfa. Belge bulunamadı."
 [ip_kursun] Kapıdaki kurşun deliğini çizdiğin kâğıt.
 [ip_varil] Üstünde "KANE MADENCİLİK" yazan paslı kapak.
 [ip_rapor !ip_rapor2] "1/2" yazan rapor. İkinci sayfa hâlâ yoktu.
@@ -2559,6 +2718,7 @@ Sabaha kadar öyle oturdunuz. Buzağı aranıza girip uyudu.
 
 # mektup
 @bg mutfak
+O kış bir gece annenin sesine uyandın. Uykusunda konuşuyordu, tek bir kelime: "Sandy." Sabah sordun. "Rüya görmüşüm," dedi ve bakmadı.
 @kisi ben
 Lisenin son yılında saçını maviye boyadın. Kasabada bunu yapan ilk kişiydin.
 clara: Baban görse önce güler, sonra "yakışmış" derdi.
@@ -2607,8 +2767,8 @@ Ryan'ın gülüşü yarıda kaldı. İkisi de sana baktı. Sen çatının kenar�
 kyle(mutlu): Sizi bir süredir izliyorum. Benim böyle arkadaşlarım yok. Yer var mı?
 ryan: Sandalye var. Yer ayrı konu.
 Samuel sana baktı. Son sözü sana bırakıyordu.
-? "Otur. Dördüncü sandalye boş duruyordu." -> la_ask ; kyle=dost dost+1 ryan.a+1 samuel.q+1
-? "Derste görüşürüz." Mesafeli kalırım. -> la_ask ; kyle=uzak saygi+1 samuel.s+1
+? "Otur. Dördüncü sandalye boş duruyordu." -> la_ask ; kyle=dost dost+1 kyle.g+2 kyle.a+3 ryan.a+1 samuel.q+1
+? "Derste görüşürüz." Mesafeli kalırım. -> la_ask ; kyle=uzak saygi+1 kyle.a-1 samuel.s+1
 
 # gece_yuk
 ryan(saskin): Yarım saattir çatıdayız! Neden söylemedin?
@@ -2885,6 +3045,7 @@ O salı vardiyanı bıraktın, eve döndün. Mutfağın ışığı yanıyordu, k
 [cins=k ilk=logan] @bg sahne_kapi_l
 Yatak odasının kapısı aralıktı. Yatağın dibinde Kyle'ın ayakkabıları, yan yana, düzgünce duruyordu.
 @olay amila.g-6 amila.r-5 amila.s-2 | Seni yakın dostun Kyle'la aldattı.
+@olay kyle.g-9 kyle.a-9 kyle.s-3 | Seni sevgilinle aldattı.
 amila(uzgun): {ad}...
 kyle(uzgun): Sana söyleyecektim.
 ben: Hangi doğum günümde?
@@ -4135,7 +4296,7 @@ ben: Çatıda imza attın. "Kimse kimseyi kaybetmesin." Senin el yazındı.
 ryan(kizgin): Siktir oradan! Ben o kaldırımda sana "battım" dediğimde ne dedin? "Kendi derdim bana yeter." O gün kaybettin beni. Haberin olmadı!
 sev(uzgun): Seni aradım. Hastayken aradım. Korkarken aradım. Hiçbir şey yokken, sadece sesin için aradım. O açtı.
 @olay ryan.g-3 ryan.a-4 | Sevdiğin kişiyle seni aldattı.
-@olay sev.r-3 | Yalnızlığında Ryan'a gitti.
+@olay sev.r-3 | Seni Ryan'la aldattı.
 Ekmek elinden düştü. Kimse eğilip almadı.
 @set ihanet
 ? "Kalmanı istiyorum. Baştan başlayalım." -> ryan_affet ; vicdan+2 guven+3 affetti ryan.a+3
@@ -4564,6 +4725,7 @@ Işığı arkasına alan adam. Yumuşak ses. "Babanız ne iş yapardı?" Cevabı
 [akademi=kazandi] "Biri sonuna kadar hayır dedi," demişti Ortiz. O biri buydu.
 Önce babanı almıştı.
 [!akademi=kazandi] Sonra hayalini.
+[akademi=kazandi] O kamyonu bıraktıran, dosyayı sildiren, kuruldan arayan adsız adam. Hepsi aynı kişiydi.
 [akademi=kazandi] Sonra hayalini de almak istemişti, eli yetmemişti. Ve sen bir yıldan uzun süredir onunla aynı sokakta yürüyordun.
 [notkane] silas: Kapının altına o notu da o attırdı. Sevdiğinle aranı bozmak istedi. Yalnız kalan insan kolay korkar.
 [bildiyer] silas: "Yukarıda" dedin. Ethan'ın son sözü de buydu. On üç yıl düşündüm, su kulesi aklıma daha geçen ay geldi.

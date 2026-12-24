@@ -92,7 +92,7 @@ function etki(q, neden) {
 function bildir(t, s = "") { const p = document.createElement("p"); p.textContent = filtre(t); p.className = s; $("not").append(p); setTimeout(() => p.remove(), 3000); }
 
 const img = (y, c) => `<img src="img/${y}" alt="" class="${c}" draggable="false">`;
-const gorevde = () => S.v.is === "polis" && !S.v.istifa && !["ev", "ev_gece", "panayir", "motel", "montana", "mezarlik", "gunbatimi"].includes(S.bg);
+const gorevde = () => S.v.memur === "evet" || S.v.is === "polis" && !S.v.istifa && !["ev", "ev_gece", "panayir", "motel", "montana", "mezarlik", "gunbatimi"].includes(S.bg);
 const COCUK = /^(basla|cam_\w+|kilit|baba_ogut|kayip|ciftlik_yillari)$/, LISE = /^(okul|lise|lise_\w+)$/; // 9 ve 12 yaş; sonra saçını boyamadan önceki lise yılları
 const benim = () => (S.v.cins === "k" ? "kadin" : "ben") + (COCUK.test(S.id) ? "-cocuk" : LISE.test(S.id) ? "-eski" : gorevde() ? "-gorev" : "");
 // ifadeli büyük resim varsa (june-uzgun.webp) o, yoksa her zamanki
@@ -265,7 +265,8 @@ function bitir() {
 function kaydet() { yaz(KEY, S); }
 
 // eski sürüm kayıtlarını yeni ilişki sistemine taşır
-function tasi() { const e = S.v; if (e.s_la_ihanet && !e.mavi) Object.assign(e, { mavi: "aldatti", kiminle: "kyle", yemin: true, sehir: "la", akademi: "red" }); S.r ||= {}; S.iz ||= []; if (S.v.guven !== undefined) { if (S.v.eski) ILISKI.kisi(S, S.v.eski).g = S.v.guven; delete S.v.guven; } delete S.geri; if (!Array.isArray(S.gec)) S.gec = S.son ? [{ ...S.son, bg: S.bg, sag: S.sag, sol: S.sol }] : []; }
+function tasi() { const e = S.v; if (e.s_la_ihanet && !e.mavi) Object.assign(e, { mavi: "aldatti", kiminle: "kyle", yemin: true, sehir: "la", akademi: "red" }); S.r ||= {}; S.iz ||= []; if (e.kiminle && !S.r[e.kiminle]) { // 3.2.1 öncesi kayıtlar: aldatma ilişkilere tam işlenmemişti
+    ILISKI.etki(`${e.kiminle}.g-9 ${e.kiminle}.a-8 ${e.kiminle}.s-3`, S, "Seni sevgilinle aldattı."); const a = S.r.amila; if (a && a.g > -4 && e.ask !== "amila") { a.gec.push({ m: "Seni aldattı, güven kırıldı.", d: { g: -4 - a.g }, b: "Los Angeles" }); a.g = -4; } } if (S.v.guven !== undefined) { if (S.v.eski) ILISKI.kisi(S, S.v.eski).g = S.v.guven; delete S.v.guven; } delete S.geri; if (!Array.isArray(S.gec)) S.gec = S.son ? [{ ...S.son, bg: S.bg, sag: S.sag, sol: S.sol }] : []; }
 function ac(aninda) {
   tasi(); bakis = 0; $("oyun").classList.remove("geride");
   $("title").hidden = $("kur").hidden = true; $("oyun").hidden = false; cizili = {}; arka(S.bg || "montana"); puanlar(); $("sec").replaceChildren();
@@ -329,7 +330,7 @@ function kartlar() {
   const l = ILISKI.taninan(S); $("idetay").hidden = true; $("iliste").hidden = false; $("ibos").hidden = !!l.length;
   $("iliste").replaceChildren(...l.sort((a, b) => ILISKI.durum(S, b).n - ILISKI.durum(S, a).n).map(i => {
     const d = ILISKI.durum(S, i), b = el("button"), f = el("span", "yuz"), y = el("span", "yz"), s = el("span", "drm", ILISKI.oldu(S, i) ? "Hayatta değil" : d.ad); b.id = "kart-" + i; f.innerHTML = yuz(i); if (ILISKI.oldu(S, i)) b.classList.add("oldu");
-    s.style.background = RENK[d.n]; y.append(el("b", "", CHARS[i].ad), el("span", "", ILISKI.tur(S, i)), s); b.append(f, y); b.onclick = () => detay(i); return b;
+    s.style.background = RENK[d.n]; y.append(el("b", "", CHARS[i].ad), el("span", "", ILISKI.tur(S, i)), s); if (!ILISKI.oldu(S, i)) { const c = el("span", "kcub"), n = el("i"), t = ILISKI.yon(S, i); n.style.width = ILISKI.duzey(S, i) + "%"; n.style.background = RENK[d.n]; c.append(n); y.append(c, el("span", "yon", t > 0 ? "▲ Son olayda yakınlaştınız" : t < 0 ? "▼ Son olayda uzaklaştınız" : "Henüz bir şey değişmedi")); } b.append(f, y); b.onclick = () => detay(i); return b;
   }));
 }
 function detay(i) {
