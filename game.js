@@ -95,7 +95,10 @@ function etki(q, neden) {
 function bildir(t, s = "") { const p = document.createElement("p"); p.textContent = filtre(t); p.className = s; $("not").append(p); setTimeout(() => p.remove(), 3000); }
 
 const img = (y, c) => `<img src="img/${y}" alt="" class="${c}" draggable="false">`;
-const gorevde = () => S.v.memur === "evet" || S.v.is === "polis" && !S.v.istifa && !["ev", "ev_gece", "panayir", "motel", "montana", "mezarlik", "gunbatimi"].includes(S.bg);
+// Üniforma yalnız mesaide: aşağıdaki sahneler dışında (ev, bar, gezi, akşam, başkasının işi) Logan kendi kıyafetiyledir.
+const MESAI_LA = /^(ilk_yil\w*|polis_ev\w*|polis_ortiz|polis_kamyon\w*|polis_arsiv\w*|polis_amir|polis_masa|polis_veda)$/;
+const MESAI = /^(polis[123]\w*|polis_(sorgu\w*|yol|iyi|kotu|tommy|sert|iki|itiraf)|yakin_polis[12]|dev_\w+|f_polis|dana_gece|son_(serif|nobet|kirli)|nobet_kurtul)$/;
+const gorevde = () => S.v.memur === "evet" ? MESAI_LA.test(S.id) : S.v.is === "polis" && !S.v.istifa && S.bg !== "montana" && MESAI.test(S.id);
 const COCUK = /^(basla|cam_\w+|kilit|baba_ogut|kayip|ciftlik_yillari)$/, LISE = /^(okul|lise|lise_\w+)$/; // 9 ve 12 yaş; sonra saçını boyamadan önceki lise yılları
 const benim = () => (S.v.cins === "k" ? "kadin" : "ben") + (COCUK.test(S.id) ? "-cocuk" : LISE.test(S.id) ? "-eski" : gorevde() ? "-gorev" : "");
 // ifadeli büyük resim varsa (june-uzgun.webp) o, yoksa her zamanki
