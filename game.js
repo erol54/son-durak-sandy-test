@@ -97,7 +97,7 @@ function bildir(t, s = "") { const p = document.createElement("p"); p.textConten
 const img = (y, c) => `<img src="img/${y}" alt="" class="${c}" draggable="false">`;
 // Üniforma yalnız mesaide: aşağıdaki sahneler dışında (ev, bar, gezi, akşam, başkasının işi) Logan kendi kıyafetiyledir.
 const MESAI_LA = /^(ilk_yil\w*|polis_ev\w*|polis_ortiz|polis_kamyon\w*|polis_arsiv\w*|polis_amir|polis_masa|polis_veda)$/;
-const MESAI = /^(polis[123]\w*|polis_(sorgu\w*|yol|iyi|kotu|tommy|sert|iki|itiraf)|yakin_polis[12]|dev_\w+|f_polis|dana_gece|son_(serif|nobet|kirli)|nobet_kurtul)$/;
+const MESAI = /^(polis[1-5]\w*|polis_(sorgu\w*|yol|iyi|kotu|tommy|sert|iki|itiraf)|yakin_polis[12]|dev_\w+|f_polis|dana_gece|baskin2?|kirli_pazarlik|sert_\w+|son_(serif2?|nobet|kirli)|nobet_\w+)$/;
 const gorevde = () => S.v.memur === "evet" ? MESAI_LA.test(S.id) : S.v.is === "polis" && !S.v.istifa && S.bg !== "montana" && MESAI.test(S.id);
 const COCUK = /^(basla|cam_\w+|kilit|baba_ogut|kayip|ciftlik_yillari)$/, LISE = /^(okul|lise|lise_\w+)$/; // 9 ve 12 yaş; sonra saçını boyamadan önceki lise yılları
 const benim = () => (S.v.cins === "k" ? "kadin" : "ben") + (COCUK.test(S.id) ? "-cocuk" : LISE.test(S.id) ? "-eski" : gorevde() ? "-gorev" : "");
@@ -227,10 +227,11 @@ function secimler() {
 }
 // Seçim süresi: yuvarlak geri sayım. Pencere açıkken, eski söz okunurken ya da oyun arkadayken durur.
 let sureZ = 0, sureYer = "", sureKalan = 0;
-const BUYUK = /\b(son|is|ask|sehir|bebek|terk)\b(?!\.)/;
+const BUYUK = /\b(son|is|ask|sehir|bebek|terk|cocuk|gelecek|teklif|annekal|lydiatanik|kanesoz|danielis|montanagel|evkarar)\b(?!\.)/;
+const KADER = /^(baskin|kirli_pazarlik|son_|polis_(iki|sert)|f_|saygin_|kral_gece|kostebek_gece|dava_son|seytan_imza|toprak_sabah|kuyu_imza|kule2|karar|satis_secim)/; // kaderi belirleyen sahnelerde süre yok
 function sureKur(L) {
   clearInterval(sureZ); const k = $("sure"), top = +AYAR.sure; k.hidden = true; if (!top || hazir.length < 2) return;
-  for (let i = S.i; L[i]?.startsWith("? "); i++) if (/ -> (son_|epilog)/.test(L[i]) || BUYUK.test(L[i].split(";")[1] || "")) return;
+  if (KADER.test(S.id)) return; for (let i = S.i; L[i]?.startsWith("? "); i++) if (/ -> (son_|epilog)/.test(L[i]) || BUYUK.test(L[i].split(";")[1] || "")) return;
   const yer = S.id + ":" + S.i; if (yer !== sureYer || sureKalan <= 0 || sureKalan > top) { sureYer = yer; sureKalan = top; }
   const ciz = () => { k.style.setProperty("--p", sureKalan / top); k.firstChild.textContent = Math.ceil(sureKalan); k.classList.toggle("az", sureKalan <= 10); };
   ciz(); k.hidden = false; let once = performance.now();
