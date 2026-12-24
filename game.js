@@ -154,9 +154,12 @@ function film() {
   if (e.tagName === "VIDEO") { e.muted = e.loop = true; e.autoplay = !az; e.playsInline = true; e.preload = "auto"; } else e.alt = "";
   e.src = "img/" + f; $("bg").append(e); if (!az) e.play?.().catch(() => {});
 }
+// Telefonda karşındaki kişiyle Logan yan yana durur: konuşuyorsa, birazdan konuşacaksa ya da karar verecekse
+const TELEFON = matchMedia("(max-width:760px),(orientation:landscape) and (max-height:520px)"); TELEFON.addEventListener("change", () => { if (S && !$("oyun").hidden) kisiler(); });
+const yanyana = () => { if (!TELEFON.matches || !S.sag || S.sag[0] === "ben" || !IMG.kisi[S.sag[0]]) return false; if (S.sol) return true; const L = SAHNE[S.id] || []; for (let i = S.i; i < L.length && !L[i].startsWith("@bg "); i++) if (/^(\[[^\]]*\]\s*)?(\? |ben(\(\w+\))?: )/.test(L[i])) return true; return false; };
 function kisiler() {
-  film();
-  koy("sag", S.sag?.[0], S.sag?.[1]); koy("sol", S.sol ? "ben" : "", S.sol?.[1]);
+  film(); const iki = yanyana(); $("oyun").classList.toggle("ikili", iki);
+  koy("sag", S.sag?.[0], S.sag?.[1]); koy("sol", S.sol || iki ? "ben" : "", S.sol?.[1]);
   const konusan = S.son?.k;
   $("sag").classList.toggle("sus", konusan === "ben"); $("sol").classList.toggle("sus", !!konusan && konusan !== "ben" || !konusan && !!S.sag);
 }
