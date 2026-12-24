@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="tr"><head><meta charset="utf-8">
-<title>Sandy Test 3.5.3</title><meta name="robots" content="noindex,nofollow"><link rel="stylesheet" href="panel.css">
+<title>Sandy Test 3.5.4</title><meta name="robots" content="noindex,nofollow"><link rel="stylesheet" href="panel.css">
 <meta name="claude:search" content="Türkçe, seçimlere dayalı bir görsel roman oyunu. Oyuncu, çöl kasabası Sandy'ye gelen genç karakterin işini, sevgilisini ve kaderini seçer; hikâye 17 farklı sona ulaşabilir. Fotoğraf gerçekliğinde sahneler ve karakterler, kayıt, geçmiş, son seçime dönme ve başarımlar içerir. Visual novel, interactive fiction, choice game.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="stylesheet" href="font/font.css">
@@ -91,7 +91,7 @@ html.kamera #bg img{animation:kamera 45s linear infinite alternate!important}htm
 #metin.an{color:#e9cfe0}
 #ileri{position:absolute;right:max(18px,calc(50% - 460px));bottom:12px;font-size:14px;opacity:.75}
 #onceki{float:right;margin:0 0 6px 14px;font-size:14px;padding:4px 12px;background:#46295a;opacity:.85}#onceki:disabled{visibility:hidden}.geride #metin{opacity:.72}.geride #sahne{filter:saturate(.55)}
-#sure{position:absolute;top:-76px;left:50%;translate:-50%;width:64px;height:64px;border-radius:50%;display:grid;place-items:center;font:700 23px/1 "Zilla Slab",Georgia,serif;color:var(--cream,#fff3dc);background:conic-gradient(var(--halka,#ffb55c) calc(var(--p,1)*360deg),#46295a 0);box-shadow:0 4px 16px #0008}#sure[hidden]{display:none}#sure b{display:grid;place-items:center;width:50px;height:50px;border-radius:50%;background:var(--night);font:inherit}#sure.az{--halka:#ff5d6c}@media(max-width:760px){#sure{position:static;float:right;clear:right;translate:none;margin:4px 0 6px 14px;width:48px;height:48px;font-size:18px}#sure b{width:36px;height:36px}}
+#sure{position:absolute;top:-76px;left:50%;translate:-50%;width:64px;height:64px;border-radius:50%;display:grid;place-items:center;font:700 23px/1 "Zilla Slab",Georgia,serif;color:var(--cream,#fff3dc);background:conic-gradient(var(--halka,#ffb55c) calc(var(--p,1)*360deg),#46295a 0);box-shadow:0 4px 16px #0008}#sure[hidden]{display:none}#sure b{display:grid;place-items:center;width:50px;height:50px;border-radius:50%;background:var(--night);font:inherit}#sure.az{--halka:#ff5d6c}@media(max-width:760px) and (orientation:portrait),(max-width:760px) and (min-height:521px){#sure{position:static;float:right;clear:right;translate:none;margin:4px 0 6px 14px;width:48px;height:48px;font-size:18px}#sure b{width:36px;height:36px}}
 #sec{clear:both;display:grid;gap:8px;margin-top:12px}
 #sec button{text-align:left;background:#46295a;padding:11px 16px;font-size:calc(var(--yazi,20px) - 3px);line-height:1.35}
 @media(hover:hover){#sec button:not(:disabled):hover{background:var(--sun);color:var(--ink)}}#sec button:not(:disabled):active{background:var(--sun);color:var(--ink)}
@@ -104,17 +104,21 @@ html.kamera #bg img{animation:kamera 45s linear infinite alternate!important}htm
 #sahne .foto{transition:filter .5s,scale .5s;transform-origin:50% 100%}
 [data-ruh=kizgin] .foto{filter:contrast(1.12) saturate(1.15) brightness(.94);scale:1.05}[data-ruh=uzgun] .foto{filter:saturate(.62) brightness(.88)}[data-ruh=mutlu] .foto{filter:brightness(1.08) saturate(1.08)}[data-ruh=saskin] .foto{scale:1.03}
 .sade #bg *{animation:none!important}.sade #sahne.yakin{transform:none}
-@media(max-width:760px){#ust{flex-wrap:wrap}#ust dl{order:3;flex-basis:100%}#ilerle{flex:1}#ilerle span{font-size:0}#ilerle b{font-size:14px}#cubuk{flex:1;width:auto}.kisi{height:min(94%,460px,118vw)}#sol,#sag{left:50%;right:auto;translate:-50%}.sus{opacity:0}#metin{font-size:calc(var(--yazi,20px) - 2px)}#ust{font-size:14px}#ust dl{gap:0 12px}#kutu{padding-top:24px;max-height:68vh;overflow-y:auto;overflow-x:clip}#isim{position:static;display:inline-block;margin:-10px 0 10px}#kutu{padding-top:18px}}
+@media(max-width:760px) and (orientation:portrait),(max-width:760px) and (min-height:521px){#ust{flex-wrap:wrap}#ust dl{order:3;flex-basis:100%}#ilerle{flex:1}#ilerle span{font-size:0}#ilerle b{font-size:14px}#cubuk{flex:1;width:auto}.kisi{height:min(94%,460px,118vw)}#sol,#sag{left:50%;right:auto;translate:-50%}.sus{opacity:0}#metin{font-size:calc(var(--yazi,20px) - 2px)}#ust{font-size:14px}#ust dl{gap:0 12px}#kutu{padding-top:24px;max-height:68vh;overflow-y:auto;overflow-x:clip}#isim{position:static;display:inline-block;margin:-10px 0 10px}#kutu{padding-top:18px}}
 @media(max-height:560px){#kutu{min-height:120px}}
-@media(max-width:760px){#sure{position:static;translate:none;float:right;width:46px;height:46px;font-size:17px;margin:0 0 6px 10px}#kutu{padding-bottom:calc(18px + env(safe-area-inset-bottom))}}
+@media(max-width:760px) and (orientation:portrait),(max-width:760px) and (min-height:521px){#sure{position:static;translate:none;float:right;width:46px;height:46px;font-size:17px;margin:0 0 6px 10px}#kutu{padding-bottom:calc(18px + env(safe-area-inset-bottom))}}
 @media(max-width:760px),(orientation:landscape) and (max-height:520px){.ikili #sol{left:0!important;translate:0!important}.ikili #sag{left:auto!important;right:0!important;translate:0!important}.ikili .kisi{height:min(94%,80vw);z-index:1}.ikili .kisi:has(img[src*="-cocuk"]){height:min(76%,64vw)}.ikili .kisi.sus{opacity:1;z-index:0;filter:brightness(.72) saturate(.9)}.ikili:has(#sec button) #sol.sus{filter:none;transform:none}}
 /* yan tutulan telefon: solda sahne, sağda söz ve seçimler */
 @media(orientation:landscape) and (max-height:520px){
 #oyun{display:grid;grid-template:auto minmax(0,1fr)/42% minmax(0,1fr)}#ust{grid-column:1/-1;padding-block:4px;font-size:14px}#ust button{min-height:40px;padding:6px 14px}
-#kutu{max-height:none;min-height:0;overflow-y:auto;overflow-x:clip;padding:14px max(16px,env(safe-area-inset-right)) 14px 18px}#isim{position:static;display:inline-block;margin:0 0 8px}#metin{font-size:calc(var(--yazi,20px) - 2px)}#sec button{padding:8px 14px}
+#kutu{max-height:none;min-height:0;overflow-y:auto;overflow-x:clip;padding:10px max(16px,env(safe-area-inset-right)) 10px 18px}#isim{position:static;display:inline-block;margin:0 0 5px;font-size:17px;padding:6px 12px}#metin{font-size:calc(var(--yazi,20px) - 3px);line-height:1.4;min-height:0}#sec{gap:6px;margin-top:9px}#sec button{padding:6px 14px;min-height:42px;font-size:calc(var(--yazi,20px) - 4px);line-height:1.25}#onceki{min-height:36px}#sec:has(>:nth-child(5)){grid-template-columns:1fr 1fr}#sec:has(>:nth-child(5)) button{padding:6px 10px}
 #sol,#sag{left:50%;right:auto;translate:-50%}.kisi{height:min(96%,460px,50vw)}.sus{opacity:0}#sure{position:static;translate:none;float:right;width:44px;height:44px;font-size:16px;margin:0 0 6px 10px}
 #bg img[src*="sahne_"]{top:48px;width:42%;height:calc(100% - 48px)}
-#title{padding-block:18px}#title h1{font-size:40px;max-width:none}#title p{margin-top:6px;font-size:16px}#title nav{margin-top:12px;width:min(420px,52%);display:grid;grid-template-columns:1fr 1fr}#title small{max-width:52%;font-size:12px;margin-top:10px}#hero{--b:min(88vh,44vw);left:auto;right:max(12px,env(safe-area-inset-right))}#hero::after{display:none}
+#ust{padding-inline:max(14px,env(safe-area-inset-left)) max(14px,env(safe-area-inset-right))}
+#kur{padding:8px max(16px,env(safe-area-inset-right)) 8px max(16px,env(safe-area-inset-left))}#kur form{grid-template-columns:170px minmax(0,1fr);gap:18px;padding:14px 18px}#onizle{min-height:0;height:100%}#onizle img{height:min(240px,62vh)}
+#kur form>div:last-child{display:grid;grid-template-columns:1fr 1fr;gap:0 16px;align-content:center}#kur form>div:last-child>:is(h2,label,input){grid-column:1/-1}#kur h2{font-size:24px}#kur label.t{margin-top:8px!important;margin-bottom:4px}#kur fieldset{margin-top:10px}#kur form>div:last-child>p{margin:12px 0 0;font-size:14px;line-height:1.35;grid-column:1}#kur form>div:last-child>.op{margin-top:12px!important;grid-column:2;align-content:center;flex-wrap:nowrap}#kur .op button{padding-inline:14px;white-space:nowrap}
+#son{padding:12px;gap:8px}#son h2{font-size:44px}#son p{font-size:17px}#son nav{margin-top:6px}
+#title{padding-block:18px;padding-inline:max(5vw,env(safe-area-inset-left)) max(5vw,env(safe-area-inset-right))}#title h1{font-size:40px;max-width:none}#title p{margin-top:6px;font-size:16px}#title nav{margin-top:12px;width:min(420px,52%);display:grid;grid-template-columns:1fr 1fr}#title small{max-width:52%;font-size:12px;margin-top:10px}#hero{--b:min(88vh,44vw);left:auto;right:max(12px,env(safe-area-inset-right))}#hero::after{display:none}
 .ikili .kisi{height:min(94%,34vw)}.ikili .kisi:has(img[src*="-cocuk"]){height:min(76%,27vw)}
 }
 </style>
@@ -181,5 +185,5 @@ dialog h2{font-size:32px;margin-bottom:16px}dialog h3{font-size:22px;margin:24px
 <dialog id="diz" aria-labelledby="izb"><h2 id="izb">Babamın izi</h2><p id="izbilgi"></p><ul id="izler"></ul><button class="main kapat" data-k>Kapat</button></dialog>
 <dialog id="dkarar" aria-labelledby="kb"><h2 id="kb">Karar defterim</h2><div id="kararlar"></div><button class="main kapat" data-k>Kapat</button></dialog>
 <dialog id="dlog" aria-labelledby="lb"><h2 id="lb">Konuşma geçmişi</h2><div id="gecmis"></div><button class="main kapat" data-k>Kapat</button></dialog>
-<script src="img/liste.js?s=1798143899815"></script><script src="kisiler.js?s=1798143899815"></script><script src="story.js?s=1798143899815"></script><script src="ses.js?s=1798143899815"></script><script src="iliski.js?s=1798143899815"></script><script src="game.js?s=1798143899815"></script>
+<script src="img/liste.js?s=1798144331871"></script><script src="kisiler.js?s=1798144331871"></script><script src="story.js?s=1798144331871"></script><script src="ses.js?s=1798144331871"></script><script src="iliski.js?s=1798144331871"></script><script src="game.js?s=1798144331871"></script>
 </body></html>

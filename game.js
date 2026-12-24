@@ -196,7 +196,7 @@ function etiket(k) { $("isim").hidden = !k; $("isim").textContent = k ? kisiAd(k
   $("metin").className = k ? "" : "an"; }
 function goster(aninda) {
   const { k, t } = S.son || { k: "", t: "" };
-  kisiler(); puanlar();
+  kisiler(); puanlar(); $("kutu").scrollTop = 0;
   const ruh = k === "ben" ? S.sol?.[1] : k ? S.sag?.[1] : "";
   $("sahne").classList.toggle("yakin", !!k && ruh === "uzgun"); // hüzünlü sözlerde kamera yaklaşır
   if (!az && AYAR.efekt && !aninda && ruh === "kizgin") { $("oyun").classList.remove("sars"); void $("oyun").offsetWidth; $("oyun").classList.add("sars"); SES.efekt("gerilim"); }
@@ -389,7 +389,7 @@ $("mlog").onclick = () => { $("gecmis").replaceChildren(...S.log.map(([k, t]) =>
 document.querySelectorAll("[data-k]").forEach(b => b.onclick = () => b.closest("dialog").close());
 document.querySelectorAll("dialog").forEach(d => d.addEventListener("close", () => { if (S && !$("oyun").hidden && !yazi) otoKur(); }));
 // Telefon uygulaması: geri tuşu önce açık pencereyi kapatır, sonra menüyü açar; ana ekrandaysa uygulama kapanır (false)
-if (window.SandyApp) document.querySelector(".masaustu").hidden = true;
+if (window.SandyApp) { document.querySelector(".masaustu").hidden = true; $("ileri").textContent = "Devam için dokun"; }
 window.geriTusu = () => {
   const d = [...document.querySelectorAll("dialog[open]")].pop(); if (d) { d.close(); return true; }
   if (!$("kur").hidden) { ana(); return true; } if (!$("oyun").hidden) { if ($("bolum").hidden && $("son").hidden) $("menu").click(); else if (!$("son").hidden) ana(); return true; }
