@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8">
+<title>Sandy Test 3.2.0</title><meta name="robots" content="noindex,nofollow"><link rel="stylesheet" href="panel.css">
+<meta name="claude:search" content="Türkçe, seçimlere dayalı bir görsel roman oyunu. Oyuncu, çöl kasabası Sandy'ye gelen genç karakterin işini, sevgilisini ve kaderini seçer; hikâye 17 farklı sona ulaşabilir. Fotoğraf gerçekliğinde sahneler ve karakterler, kayıt, geçmiş, son seçime dönme ve başarımlar içerir. Visual novel, interactive fiction, choice game.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="font/font.css">
+<style>
+:root{color-scheme:dark;--night:#23162f;--sand:#fff0d4;--sun:#ffb55c;--rose:#e2566b;--ink:#2a1732}
+*{box-sizing:border-box;min-width:0}
+body{user-select:none;-webkit-user-select:none}input{user-select:text;-webkit-user-select:text}img,video{-webkit-user-drag:none;pointer-events:none}::selection{background:#ffb55c;color:#2a1732}img::selection{background:transparent}
+html,body{height:100%}
+body{margin:0;background:var(--night);color:var(--sand);font:17px/1.5 "Nunito Sans",system-ui,sans-serif;overflow:hidden}
+h1,h2,h3{font-family:"Zilla Slab",Georgia,serif;line-height:1.05;margin:0}
+button,input{font:inherit;color:inherit}
+button{min-height:44px;border:0;border-radius:10px;padding:10px 18px;background:#3b2549;cursor:pointer}
+button:hover{background:#553366}
+:focus-visible{outline:3px solid #8fe0d8;outline-offset:2px}
+.main{background:var(--sun);color:var(--ink);font-weight:800}.main:hover{background:#ffcb86}
+[hidden]{display:none!important}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head>
+<body>
+<style>
+#bg{position:fixed;inset:0;width:100%;height:100%}
+#bg{overflow:hidden;filter:brightness(var(--parlak,1))}#bg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#bg img{animation:in .8s,kamera 45s linear infinite alternate;will-change:transform}@keyframes in{from{opacity:0}}@keyframes kamera{from{transform:scale(1)}to{transform:scale(1.14) translate(-1%,-1.2%)}}
+.nefes{height:100%;transform-origin:50% 100%;animation:nefes 38s ease-in-out var(--g,0s) infinite alternate}@keyframes nefes{from{transform:scale(1)}to{transform:scale(1.045)}}
+/* Çok yavaş yaklaşma ayardan yönetilir; Windows'ta animasyonlar kapalı olsa da çalışır */
+html.kamera #bg img{animation:kamera 45s linear infinite alternate!important}html.kamera .nefes{animation:nefes 38s ease-in-out var(--g,0s) infinite alternate!important}html:not(.kamera) #bg img{animation:in .8s}html:not(.kamera) .nefes{animation:none}
+#bg .tam{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 20%;animation:in .7s}#oyun.film .kisi{opacity:0}#bg img[src*="sahne_"]{top:60px;height:calc(100% - 232px);object-position:50% 0;transform-origin:50% 35%}#bg img[src*="sahne_kule"]{object-position:50% 82%}@media(min-width:761px){#oyun.film #sure{left:90%}}
+#hava{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+#mercek{position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 42%,transparent 45%,#12081acc 118%),linear-gradient(#12081a55,transparent 22%)}
+#title{position:fixed;inset:0;display:flex;flex-direction:column;justify-content:space-between;padding:clamp(24px,6vh,64px) max(5vw,20px) 28px;overflow-y:auto}
+#title h1{font-size:clamp(44px,min(8vw,12.5vh),96px);font-weight:700;max-width:8ch;line-height:.92}
+#title p{max-width:36ch;margin:16px 0 0;font-size:18px}
+#title nav{display:flex;flex-direction:column;align-items:stretch;gap:8px;margin-top:24px;width:min(280px,100%)}#title nav button{text-align:left;padding-left:20px}
+#hero{position:fixed;right:max(4vw,0px);bottom:0;height:72vh;pointer-events:none}#hero img{height:100%;display:block}
+#hero{display:flex;align-items:flex-end}#hero .foto{height:100%;flex:none;filter:drop-shadow(0 0 30px #1c102699)}#hero .foto:first-child{height:93%;z-index:1;margin-right:-22vh}
+#title small{font-size:14px;position:relative;max-width:44ch}
+@media(max-width:700px){#hero{height:46vh;right:-30px}}
+</style>
+<div id="bg"></div><canvas id="hava" aria-hidden="true"></canvas><div id="mercek" aria-hidden="true"></div>
+<main id="title">
+  <div id="hero"></div>
+  <div><h1>Son Durak Sandy</h1><p>Bir valiz, bir resim, yarım kalmış bir hayat. Gerisini sen seçiyorsun.</p>
+  <nav><button id="devam" class="main" hidden>Devam et</button><button id="yeni" class="main">Yeni oyun</button><button id="arsiv">Arşiv</button><button id="ayarlar">Ayarlar</button><button id="cik" hidden>Oyundan çık</button></nav></div>
+  <small>Yetişkinler içindir: şiddet, ölüm, aldatma ve cinsellik içerir. 18 yaşından küçükler için uygun değildir. İlerlemen bu bilgisayarda saklanır.</small>
+</main>
+
+<style>
+#kur{position:fixed;inset:0;display:grid;place-items:safe center;padding:16px;background:#1c1026cc;overflow-y:auto}
+#kur form{display:grid;grid-template-columns:220px minmax(0,1fr);gap:24px;background:var(--night);border-radius:18px;padding:24px;max-width:720px;width:100%}
+#onizle{background:#c4506a;border-radius:12px;display:flex;align-items:flex-end;overflow:hidden}#onizle{min-height:250px;justify-content:center;background:linear-gradient(#7a4a6e,#3a2440)}#onizle img{height:270px;display:block}#onizle p{margin:auto;padding:18px;text-align:center}
+#kur h2{font-size:32px}#kur fieldset{border:0;padding:0;margin:16px 0 0}#kur legend,#kur label.t{font-weight:600;margin-bottom:6px;display:block;padding:0}
+#kur input[type=text]{width:100%;height:46px;border:2px solid #6b4b7c;border-radius:10px;background:#170d1f;padding:0 12px}
+.op{display:flex;flex-wrap:wrap;gap:8px}.op label{cursor:pointer}.op input{position:absolute;opacity:0}
+.op span{display:flex;align-items:center;gap:8px;min-height:44px;padding:6px 14px;border-radius:10px;background:#3b2549}
+.op input:checked+span{background:var(--sun);color:var(--ink);font-weight:800}.op input:focus-visible+span{outline:3px solid #8fe0d8}
+.op i{width:18px;height:18px;border-radius:50%}
+@media(max-width:600px){#kur form{grid-template-columns:1fr;padding:18px;gap:14px}#onizle{min-height:0;height:170px}#onizle img{height:170px}}
+</style>
+<div id="kur" hidden><form id="kurf">
+  <div id="onizle"></div>
+  <div><h2>Sen kimsin?</h2>
+  <label class="t" for="ad" style="margin-top:16px">Adın (soyadın Carter)</label><input type="text" id="ad" maxlength="14" value="Logan" autocomplete="off">
+  <fieldset><legend>Karakter</legend><div class="op"><label><input type="radio" name="cins" id="ce" value="e" checked><span>Erkek</span></label><label><input type="radio" name="cins" id="ck" value="k"><span>Kadın</span></label></div></fieldset>
+  <fieldset id="ilkask" hidden><legend>İlk aşkın</legend><div class="op"><label><input type="radio" name="ilk" id="il" value="logan" checked><span>Logan</span></label><label><input type="radio" name="ilk" id="ia" value="amila"><span>Amila</span></label></div></fieldset>
+  <p style="margin:18px 0 0">Bu hayatı sen yaşayacaksın. Verdiğin kararlar geri alınamaz.</p>
+  <div class="op" style="margin-top:22px"><button class="main">Hikâyeye başla</button><button type="button" id="vazgec">Geri</button></div></div>
+</form></div>
+
+<style>
+#oyun{position:fixed;inset:0;display:flex;flex-direction:column}
+#ust{display:flex;align-items:center;gap:6px 18px;padding:8px max(14px,2vw);background:#1c1026d9;font-size:15px;z-index:3}
+#ust dl{display:flex;flex-wrap:wrap;gap:2px 16px;margin:0;flex:1}#ust dl div{display:flex;gap:6px}#ust dd{margin:0;font-weight:800;color:var(--sun)}
+#ust button{padding:6px 14px}
+#ilerle{display:flex;align-items:center;gap:10px}#ilerle b{color:var(--sun)}#cubuk{width:clamp(70px,14vw,220px);height:10px;border-radius:6px;background:#ffffff26;overflow:hidden}#dolu{display:block;height:100%;width:0;border-radius:6px;background:var(--sun);transition:width .6s}
+#kutu,#ust{box-shadow:0 0 40px #0008}#sahne{flex:1;position:relative;min-height:0;cursor:pointer}
+.kisi{position:absolute;bottom:0;height:min(96%,620px);transition:opacity .25s,filter .25s,transform .25s;transform-origin:bottom}
+.kisi .foto{height:100%;display:block;animation:gel .35s}@keyframes gel{from{opacity:0}}
+.kisi{filter:drop-shadow(0 0 26px color-mix(in srgb,var(--isik,#fff) 45%,transparent)) drop-shadow(0 14px 22px #0009)}
+#sahne{transition:transform 1.6s;filter:brightness(var(--parlak,1))}#sahne.yakin{transform:scale(1.07);transform-origin:50% 100%}
+.sars{animation:sars .38s}@keyframes sars{20%{translate:-9px 4px}40%{translate:8px -4px}60%{translate:-6px 2px}80%{translate:4px 0}}
+#sol{left:max(1vw,calc(50% - 560px))}#sag{right:max(1vw,calc(50% - 560px))}
+#sol .foto{transform:scaleX(-1)}
+.kisi:has(img[src*="-cocuk"]){height:min(80%,515px)}.kisi.sus{filter:brightness(.5) saturate(.8);transform:scale(.95)}
+#kutu{position:relative;z-index:2;background:var(--night);padding:20px max(20px,calc(50% - 460px)) 22px;min-height:172px;cursor:pointer}
+#isim{position:absolute;top:-19px;left:max(16px,calc(50% - 464px));font:700 20px/1 "Zilla Slab",Georgia,serif;color:var(--ink);padding:9px 16px;border-radius:8px}
+#metin{font-size:var(--yazi,20px);line-height:1.5;margin:0;max-width:62ch;min-height:3em}
+#metin.an{color:#e9cfe0}
+#ileri{position:absolute;right:max(18px,calc(50% - 460px));bottom:12px;font-size:14px;opacity:.75}
+#onceki{float:right;margin:0 0 6px 14px;font-size:14px;padding:4px 12px;background:#46295a;opacity:.85}#onceki:disabled{visibility:hidden}.geride #metin{opacity:.72}.geride #sahne{filter:saturate(.55)}
+#sure{position:absolute;top:-76px;left:50%;translate:-50%;width:64px;height:64px;border-radius:50%;display:grid;place-items:center;font:700 23px/1 "Zilla Slab",Georgia,serif;color:var(--cream,#fff3dc);background:conic-gradient(var(--halka,#ffb55c) calc(var(--p,1)*360deg),#46295a 0);box-shadow:0 4px 16px #0008}#sure[hidden]{display:none}#sure b{display:grid;place-items:center;width:50px;height:50px;border-radius:50%;background:var(--night);font:inherit}#sure.az{--halka:#ff5d6c}@media(max-width:760px){#sure{position:static;float:right;clear:right;translate:none;margin:4px 0 6px 14px;width:48px;height:48px;font-size:18px}#sure b{width:36px;height:36px}}
+#sec{clear:both;display:grid;gap:8px;margin-top:12px}
+#sec button{text-align:left;background:#46295a;padding:11px 16px;font-size:calc(var(--yazi,20px) - 3px);line-height:1.35}
+#sec button:not(:disabled):hover{background:var(--sun);color:var(--ink)}
+#sec button:disabled{opacity:.55;cursor:not-allowed}#sec small{display:block;font-size:14px}
+#not{position:absolute;top:12px;left:50%;transform:translateX(-50%);display:grid;gap:6px;justify-items:center;z-index:4;pointer-events:none;width:max-content;max-width:92vw}
+#not p{margin:0;background:var(--sand);color:var(--ink);font-weight:800;font-size:15px;padding:6px 14px;border-radius:20px;animation:ucus 3s forwards}
+@keyframes ucus{0%{opacity:0;translate:0 -10px}10%,80%{opacity:1;translate:0}100%{opacity:0}}
+#bolum{position:fixed;inset:0;z-index:6;display:grid;place-content:center;justify-items:center;text-align:center;background:var(--rose);color:#2a1020;padding:20px;cursor:pointer;gap:12px}
+#bolum p{margin:0;font-weight:800;font-size:18px}#bolum h2{font-size:clamp(42px,8vw,92px)}
+#sahne .foto{transition:filter .5s,scale .5s;transform-origin:50% 100%}
+[data-ruh=kizgin] .foto{filter:contrast(1.12) saturate(1.15) brightness(.94);scale:1.05}[data-ruh=uzgun] .foto{filter:saturate(.62) brightness(.88)}[data-ruh=mutlu] .foto{filter:brightness(1.08) saturate(1.08)}[data-ruh=saskin] .foto{scale:1.03}
+.sade #bg *{animation:none!important}.sade #sahne.yakin{transform:none}
+@media(max-width:760px){#ust{flex-wrap:wrap}#ust dl{order:3;flex-basis:100%}#ilerle{flex:1}#ilerle span{font-size:0}#ilerle b{font-size:14px}#cubuk{flex:1;width:auto}.kisi{height:min(94%,460px)}#sol,#sag{left:50%;right:auto;translate:-50%}.sus{opacity:0}#metin{font-size:calc(var(--yazi,20px) - 2px)}#ust{font-size:14px}#ust dl{gap:0 12px}#kutu{padding-top:24px;max-height:68vh;overflow-y:auto;overflow-x:clip}#isim{position:static;display:inline-block;margin:-10px 0 10px}#kutu{padding-top:18px}}
+@media(max-height:560px){#kutu{min-height:120px}}
+</style>
+<section id="oyun" hidden>
+  <header id="ust"><dl id="puan"></dl><div id="ilerle"><span>Hikâye <b id="yuzde">%0</b></span><div id="cubuk" role="progressbar" aria-label="Hikâyede ilerleme" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i id="dolu"></i></div></div><button id="iliski">İlişkilerim</button><button id="menu">Menü</button></header>
+  <div id="sahne"><div id="sol" class="kisi"></div><div id="sag" class="kisi"></div><div id="not" aria-live="polite"></div></div>
+  <div id="kutu"><button id="onceki" type="button" title="Sol ok ya da fare tekerleği" hidden>Önceki söz</button><b id="isim" hidden></b><div id="sure" role="timer" aria-label="Seçim için kalan süre" hidden><b></b></div><p id="metin" aria-live="polite"></p><div id="sec"></div><span id="ileri">Devam için tıkla</span></div>
+</section>
+<div id="bolum" hidden><p id="bust"></p><h2 id="bad"></h2></div>
+
+<style>
+dialog{border:0;border-radius:18px;background:var(--night);color:var(--sand);padding:24px;width:min(760px,calc(100vw - 24px));max-height:88vh;overflow-y:auto}
+dialog::backdrop{background:#150b1dcc}
+dialog h2{font-size:32px;margin-bottom:16px}dialog h3{font-size:22px;margin:24px 0 10px}
+#dmenu .l{display:grid;gap:8px}
+#gecmis p{margin:0 0 10px}#gecmis b{color:var(--sun)}#gecmis .s{color:#8fe0d8}
+#izler{list-style:none;padding:0;margin:0;display:grid;gap:8px}#izler li{background:#3b2549;border-radius:10px;padding:12px 16px}#izler b{display:block;font:700 20px/1.2 "Zilla Slab",Georgia,serif;color:var(--sun)}#not .ipucu{background:#8fd0f0}
+.kapat{margin-top:20px}#mbil{margin:-8px 0 16px}
+#darsiv{width:min(860px,calc(100vw - 24px));min-height:min(640px,88vh)}
+.sekme{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px;border-bottom:2px solid #46295a;padding-bottom:12px}.sekme button[aria-selected=true]{background:var(--sun);color:var(--ink)}
+#arsivbilgi{margin:0 0 14px;opacity:.85}
+.satirlar{display:grid;gap:8px;list-style:none;padding:0;margin:0}.satirlar button{display:grid;grid-template-columns:136px minmax(0,1fr);column-gap:18px;align-content:center;text-align:left;padding:8px;min-height:92px;width:100%}.satirlar button i{grid-row:1/3;height:76px;border-radius:8px;background:#2a1a36 center/cover}.satirlar button b{align-self:end}.satirlar button span{align-self:start;font-size:15px;font-weight:400;opacity:.9}
+.satirlar b{font:700 21px/1.2 "Zilla Slab",Georgia,serif}.satirlar button:disabled{opacity:.5;cursor:default}.satirlar button:not(:disabled):hover{outline:3px solid var(--sun)}
+.satirlar li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:0 12px;align-items:center;background:#3b2549;border-radius:10px;padding:12px 16px}.satirlar li em{grid-row:1/3;font:700 22px/1 "Zilla Slab",Georgia,serif;opacity:.6}.satirlar li.kapali{opacity:.55}.satirlar li.ac{border-left:5px solid var(--sun)}
+#ydurum{min-height:1.5em;margin:12px 0 0;color:var(--sun);font-weight:800}
+#not .iyi{background:#8fdca8}#not .kotu{background:#f08a98}
+#diliski{width:min(980px,calc(100vw - 24px))}
+#iliste{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}#iliste button{padding:0;overflow:hidden;text-align:left;display:flex;flex-direction:column}#iliste button:hover{outline:3px solid var(--sun)}
+.yuz{display:block;overflow:hidden;background:linear-gradient(#7a4a6e,#3a2440);position:relative}.yuz img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 0}
+#iliste .yuz{height:150px}.yz{display:flex;flex-direction:column;align-items:flex-start;gap:4px;padding:10px 12px 12px;font-size:14px}.yz b,#idetay h3{font:700 20px/1.1 "Zilla Slab",Georgia,serif;margin:0}
+.drm{color:var(--ink);font-weight:800;font-size:14px;border-radius:6px;padding:2px 9px;display:inline-block}.oldu .yuz{filter:grayscale(1)}
+#idetay .ust{display:grid;grid-template-columns:170px minmax(0,1fr);gap:18px;align-items:center;margin:14px 0}#idetay .ust .yuz{height:190px;border-radius:12px}#idetay h3{font-size:32px}#idetay p{margin:6px 0}#idetay h4,#kararlar h3{font:700 21px/1.2 "Zilla Slab",Georgia,serif;margin:22px 0 8px}
+.olc{display:grid;grid-template-columns:92px minmax(0,1fr) 52px;gap:12px;align-items:center;min-height:32px}.olc b{text-align:right}.ray{height:12px;border-radius:7px;background:#ffffff1f;position:relative;overflow:hidden}.ray::after{content:"";position:absolute;left:50%;top:0;bottom:0;width:2px;background:var(--sand)}.ray.sifir::after{display:none}.ray i{position:absolute;top:0;bottom:0}
+.dus{margin:0;padding-left:20px}.dus li{margin:5px 0}.dus small,.gec small{display:block;font-size:14px;opacity:.75}.gec{list-style:none;margin:0;padding:0}.gec li{padding:9px 12px;background:#3b2549;border-radius:8px;margin-bottom:6px}.gec li.k{background:#5a2438}
+@media(max-width:600px){#idetay .ust{grid-template-columns:110px minmax(0,1fr)}#idetay .ust .yuz{height:130px}#idetay h3{font-size:25px}#iliste{grid-template-columns:repeat(2,minmax(0,1fr))}.olc{grid-template-columns:82px minmax(0,1fr) 46px;gap:8px}}
+.ay label{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:52px;cursor:pointer}.ay small{display:block;font-size:14px;opacity:.8}.ay input[type=checkbox]{width:26px;height:26px;accent-color:var(--sun)}.ay input[type=range]{width:min(260px,45vw);accent-color:var(--sun)}.ay select{font:inherit;color:var(--sand);background:#3b2549;border:0;border-radius:10px;min-height:44px;padding:0 12px}
+#son{position:fixed;inset:0;z-index:7;display:grid;place-content:center;justify-items:center;text-align:center;padding:24px;background:#1c1026d6;gap:14px;overflow-y:auto}
+#son h2{font-size:clamp(44px,8vw,92px)}#son p{margin:0;font-size:20px;max-width:40ch}#son nav{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:12px}
+</style>
+<div id="son" hidden><p id="sayi"></p><h2 id="sadi"></h2><p id="sacik"></p><p id="sbas"></p><nav><button class="main" id="syeni">Yeni bir hayat</button><button id="sana">Ana ekran</button></nav></div>
+<dialog id="dmenu" aria-labelledby="mb"><h2 id="mb">Menü</h2><p id="mbil"></p><div class="l"><button class="main" data-k>Oyuna dön</button><button id="mkaydet">Oyunu kaydet</button><button id="myukle">Kayıt yükle</button><button id="miz">Babamın izi</button><button id="mkarar">Karar defterim</button><button id="mlog">Konuşma geçmişi</button><button id="mayar">Ayarlar</button><button id="mson">Sonlar ve başarımlar</button><button id="mana">Ana ekrana çık</button></div></dialog>
+<dialog id="dyuva" aria-labelledby="yb"><h2 id="yb">Oyunu kaydet</h2><div id="yuvalar" class="satirlar"></div><p id="ydurum" role="status"></p><button class="main kapat" data-k>Kapat</button></dialog>
+<dialog id="darsiv" aria-labelledby="arb"><h2 id="arb">Arşiv</h2>
+<nav class="sekme" role="tablist"><button role="tab" data-s="kayit">Kayıtlar</button><button role="tab" data-s="bolumler">Bölümler</button><button role="tab" data-s="sonlar">Sonlar</button><button role="tab" data-s="basarim">Başarımlar</button></nav>
+<p id="arsivbilgi"></p><div id="arsivliste"></div><button class="main kapat" data-k>Kapat</button></dialog>
+<dialog id="dayar" aria-labelledby="ab"><h2 id="ab">Ayarlar</h2><div class="ay">
+<h3>Görüntü</h3>
+<label><span>Tam ekran</span><input type="checkbox" id="atam"></label>
+<label><span>Parlaklık <b id="aparlakd"></b></span><input type="range" id="aparlak" min="60" max="140" step="5"></label>
+<label><span>Yavaş yaklaşma<small>Resimler dururken çok yavaş yakınlaşır</small></span><input type="checkbox" id="akamera"></label>
+<label><span>Hareketli efektler<small>Kar, toz, kıvılcım ve ekran sarsıntısı</small></span><input type="checkbox" id="aefekt"></label>
+<h3>Ses</h3>
+<label><span>Müzik <b id="amuzikd"></b></span><input type="range" id="amuzik" min="0" max="100" step="5"></label>
+<label><span>Ortam ve efekt <b id="asesd"></b></span><input type="range" id="ases" min="0" max="100" step="5"></label>
+<h3>Yazı</h3>
+<label><span>Yazı boyutu</span><select id="aboyut"><option value="1">Küçük</option><option value="2">Normal</option><option value="3">Büyük</option><option value="4">Çok büyük</option></select></label>
+<label><span>Yazı hızı</span><select id="ahiz"><option value="1">Yavaş</option><option value="2">Normal</option><option value="3">Hızlı</option><option value="4">Anında</option></select></label>
+<label><span>Küfür filtresi<small>Açıkken küfürler yıldızlı görünür</small></span><input type="checkbox" id="akufur"></label>
+<h3>Seçimler</h3>
+<label><span>Seçim süresi<small>Süre dolarsa Logan son seçeneği yapar. Büyük kararlarda süre işlemez.</small></span><select id="asure"><option value="0">Süresiz</option><option value="20">20 saniye</option><option value="35">35 saniye</option><option value="60">60 saniye</option></select></label>
+<label><span>Otomatik ilerle<small>Sadece seçimlerde durur</small></span><input type="checkbox" id="aoto"></label>
+</div><button class="main kapat" data-k>Kapat</button></dialog>
+<dialog id="diliski" aria-labelledby="ib"><h2 id="ib">İlişkilerim</h2><p id="ibos">Henüz kimseyle tanışmadın.</p><div id="iliste"></div><div id="idetay" hidden></div><button class="main kapat" data-k>Oyuna dön</button></dialog>
+<dialog id="diz" aria-labelledby="izb"><h2 id="izb">Babamın izi</h2><p id="izbilgi"></p><ul id="izler"></ul><button class="main kapat" data-k>Kapat</button></dialog>
+<dialog id="dkarar" aria-labelledby="kb"><h2 id="kb">Karar defterim</h2><div id="kararlar"></div><button class="main kapat" data-k>Kapat</button></dialog>
+<dialog id="dlog" aria-labelledby="lb"><h2 id="lb">Konuşma geçmişi</h2><div id="gecmis"></div><button class="main kapat" data-k>Kapat</button></dialog>
+<script src="img/liste.js?s=1798125393970"></script><script src="kisiler.js?s=1798125393970"></script><script src="story.js?s=1798125393970"></script><script src="ses.js?s=1798125393970"></script><script src="iliski.js?s=1798125393970"></script><script src="game.js?s=1798125393970"></script>
+</body></html>
