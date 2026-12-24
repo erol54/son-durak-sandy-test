@@ -1686,6 +1686,7 @@ Onları görünce bir şeyin eksik olduğunu, ancak tamamlanınca anladın.
 [amilakapi mavi=ayrildi] amila: Ryan söyledi yerini. Ona kızma. İyi misin diye bakacaktım, o kadar. İyi görünüyorsun. Sinir bozucu.
 [amilakapi mavi=dost] amila(mutlu): Sana sürpriz yapalım dediler, ben de arabaya atladım. Altı saat Ryan'ın şarkısını dinledim. Bana borçlusun.
 [amilakapi mavi=uzak] amila(mutlu): İki yıl dedim ama iki yıl çok uzunmuş. Üç günlüğüne geldim. Yüzüne bakmaya.
+[amilakapi mesaj=yok] amila: Bu arada, mesajıma cevap vermedin. Kızmadım. Yalnız bir hafta telefonumun sesini açık bıraktım, bil diye söylüyorum.
 [amilakapi] @set amilageldi
 [amilakapi !ilk=logan] Bileğinde bir saç lastiği vardı. Yıllar önce lavaboda unuttuğun lastik.
 [amilakapi ilk=logan] Bileğinde bir saç lastiği vardı. Seninkiydi. Yıllar önce lavaboda unuttuğun lastik.
@@ -3074,13 +3075,17 @@ Bir gece saat ikide telefonun ışığı yandı. Kayıtlı olmayan bir numarayd�
 Altında ikinci bir mesaj vardı.
 [mavi=aldatti] amila(uzgun): Cevap verme. Hak etmediğimi biliyorum. Sadece bir saniye, sen de gülersin diye düşündüm.
 [!mavi=aldatti] amila: Cevap vermek zorunda değilsin. Sadece bir saniye, sen de gülersin diye düşündüm.
-Güldün. İşin kötü tarafı buydu.
+Ekranın ışığı tavana vuruyordu. Kimse senden bir şey yapmanı istemiyordu.
 ? "Fişi taktın mı bari?" yazarım. -> amila_mesaj2 ; kafa+2 amila.r+1 amila.a+1 mesaj=yazdi ; sehir=mt
 ? "Pembe gömleğim hâlâ duruyor," yazarım. -> amila_mesaj2 ; kafa+2 amila.r+1 amila.a+1 mesaj=yazdi ; sehir=la
 ? Yazarım, silerim, yazarım, silerim. -> amila_mesaj2 ; kafa+1 mesaj=sildi
+? Hiçbir şey yazmam. Telefonu ters çevirir, uyurum. -> amila_mesaj2 ; saygi+1 mesaj=yok
 ? Numarayı engellerim. -> amila_mesaj2 ; saygi+1 kafa-1 amila.a-2 mesaj=engel
 
 # amila_mesaj2
+[mesaj=yazdi] Yazarken gülüyordun. İşin kötü tarafı buydu.
+[mesaj=yok] Ekran karardı. Klima bir yandan üfledi, bir yandan inledi. Cevap vermemek de bir cevaptı, o da bunu bilirdi.
+[mesaj=yok] Sabah telefonda yeni bir şey yoktu. Israr etmemişti. Kahveni içip işine baktın.
 [mesaj=yazdi] Üç nokta belirdi, kayboldu, belirdi. Sonra tek bir mavi kalp geldi. Sabaha kadar tavana baktın.
 [mesaj=sildi] Ekranda "yazıyor" ibaresini onun da gördüğünü sabah fark ettin. İki saat boyunca görmüştü.
 [mesaj=engel] Engelledin. Ama numarayı silmedin. Aradaki farkı kendine açıklayamadın.
