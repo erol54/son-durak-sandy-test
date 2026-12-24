@@ -25,7 +25,7 @@ const ILISKI = (() => {
       if (t.startsWith("iz:")) { (S.iz ||= []).push({ t: t.slice(3), m: neden, b: S.bolumAd || "Montana" }); continue; }
       if (t.startsWith("ip_")) { if (!S.v[t]) { S.v[t] = true; S.v.ipuc = (S.v.ipuc || 0) + 1; bil.push({ ipucu: t }); } continue; } // babanın izi: ipuçları
       const m = t.match(/^([\w.]+)([+-]\d+)$/);
-      if (!m) { const [k, x] = t.split("="); if (k === "ask" && x === "bitti" && S.v.eski) deg[S.v.eski] = { ...deg[S.v.eski], r: -7, son: "Yollarınız ayrıldı." }; S.v[k] = x || true; continue; }
+      if (!m) { const [k, x] = t.split("="); if (k === "ask" && x === "bitti" && S.v.eski) deg[S.v.eski] = { ...deg[S.v.eski], r: -7, son: "Yollarınız ayrıldı." }; S.v[k] = x === "0" ? "" : x || true; continue; }
       const ad = m[1] === "guven" ? "sev.g" : m[1], n = +m[2], [k, x] = ad.split(".");
       if (!x) { S.v[k] = (S.v[k] || 0) + n; bil.push({ puan: k, n }); continue; }
       const i = kim(k, S.v); if (i) (deg[i] ||= {})[x] = (deg[i][x] || 0) + n;
@@ -56,7 +56,7 @@ const ILISKI = (() => {
     const p = kisi(S, i), v = S.v, o = ortalama(S, i);
     if (i === "clara") return "Annen"; if (i === "ethan") return "Baban"; if (i === "kane") return "Düşmanın";
     if (i === "kyle") return v.kiminle === i ? "Eski dostun, seni aldattı" : v.kyle === "dost" ? "Dostun" : "Okuldan tanıdığın"; if (i === "derek") return "Galerinin sahibi, seni aldattı";
-    if (v.ask === i) return "Sevgilin"; if (i === "ryan" && v.ihanet && !v.affetti) return "Sana ihanet etti"; if (i === "amila" && v.mavi === "aldatti") return "İlk aşkın, seni aldattı"; if (v.eski === i) return "Eski sevgilin"; if (i === "amila" && v.s_amila_gece) return !v.mavi || v.mavi === "birlikte" ? "Sevgilin" : v.mavi === "uzak" && !v.ask ? "Uzaktaki sevgilin" : v.mavi === "dost" ? "İlk aşkın, dostun" : "İlk aşkın";
+    if (v.ask === i) return v.yavas === "evet" ? "Görüşüyorsunuz" : "Sevgilin"; if (v.arkadas === i && v.ask === "yok" && i !== "amila") return "Arkadaş kaldınız"; if (i === "ryan" && v.ihanet && !v.affetti) return "Sana ihanet etti"; if (i === "amila" && v.mavi === "aldatti") return "İlk aşkın, seni aldattı"; if (v.eski === i) return "Eski sevgilin"; if (i === "amila" && v.s_amila_gece) return !v.mavi || v.mavi === "birlikte" ? "Sevgilin" : v.mavi === "uzak" && !v.ask ? "Uzaktaki sevgilin" : v.mavi === "dost" ? "İlk aşkın, dostun" : "İlk aşkın";
     if (v.ikili && !v.gizlibitti && v.flort === i) return "Gizli ilişkin"; if (v.flort === i && !v.ask) return "Aranızda bir şey başladı"; if (i === "dana" && v.danagece) return "Bir gece yaşandı"; if (i === "lydia" && v.lydiagece) return "Gizli ilişkin"; if (v.hain === i && !v.affetti) return "Sana ihanet etti";
     if (o <= -5) return "Düşmanın"; if (o <= -2) return "Aranız bozuk"; if (p.r >= 2) return "Karmaşık"; if (o >= 6) return "Yakın dostun"; if (o >= 2) return "Arkadaşın"; return "Tanıdığın";
   }

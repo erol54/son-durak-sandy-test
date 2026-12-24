@@ -67,10 +67,12 @@ const { parca } = ILISKI, kosul = t => ILISKI.kosul(t, S), uygun = q => ILISKI.u
 const KUFUR = /(?<![\p{L}])(siktir|sikti\p{L}*|orospu|piç|şerefsiz\p{L}*|götü|düzdü\p{L}*|düzüyorum|boktan|lan|lanet)(?![\p{L}])/giu;
 // Kadın oynarken arkadaşlar Adriana ve Valerie'dir; ilk aşk Logan seçildiyse onun ve çevresinin adı da değişir. Ekler yeni ada göre kurulur.
 const CEV = { ryan: ["Adriana", "adriana"], samuel: ["Valerie", "valerie"], amila: ["Logan", "ben"], kyle: ["Kylie", "kylie"], derek: ["Delia", "delia"] };
-const cevKisi = k => S?.v?.cins === "k" && CEV[k] && (k === "ryan" || k === "samuel" || S.v.ilk === "logan") ? CEV[k] : null;
-const EKLER = { Logan: ["ı", "a", "ın", "la", "dan", "da", "dı"], Adriana: ["yı", "ya", "nın", "yla", "dan", "da", "ydı"], Delia: ["yı", "ya", "nın", "yla", "dan", "da", "ydı"], Valerie: ["yi", "ye", "nin", "yle", "den", "de", "ydi"], Kylie: ["yi", "ye", "nin", "yle", "den", "de", "ydi"] };
+// Erkek oynarken kasabanın doktoru Daniela'dır.
+const CEV_E = { daniel: ["Daniela", "daniela"] };
+const cevKisi = k => S?.v?.cins !== "k" ? (S && CEV_E[k]) || null : CEV[k] && (k === "ryan" || k === "samuel" || S.v.ilk === "logan") ? CEV[k] : null;
+const EKLER = { Logan: ["ı", "a", "ın", "la", "dan", "da", "dı"], Adriana: ["yı", "ya", "nın", "yla", "dan", "da", "ydı"], Daniela: ["yı", "ya", "nın", "yla", "dan", "da", "ydı"], Delia: ["yı", "ya", "nın", "yla", "dan", "da", "ydı"], Valerie: ["yi", "ye", "nin", "yle", "den", "de", "ydi"], Kylie: ["yi", "ye", "nin", "yle", "den", "de", "ydi"] };
 const EKTUR = [/^y?[ıiuü]$/, /^y?[ae]$/, /^n?[ıiuü]n$/, /^y?l[ae](yd[ıi]m)?$/, /^[dt][ae]n$/, /^[dt][ae]$/, /^y?d[ıi]$/];
-const cevir = s => S?.v?.cins !== "k" || typeof s !== "string" ? s : s.replace(/(?<![\p{L}])(Ryan|Samuel|Amila|Kyle|Derek)(?:'(\p{L}+))?(?![\p{L}])/gu, (h, a, e) => {
+const cevir = s => !S || typeof s !== "string" ? s : s.replace(/(?<![\p{L}])(Ryan|Samuel|Amila|Kyle|Derek|Daniel)(?:'(\p{L}+))?(?![\p{L}])/gu, (h, a, e) => {
   const y = cevKisi(a.toLowerCase())?.[0]; if (!y) return h; if (!e) return y; const i = EKTUR.findIndex(r => r.test(e)); return i < 0 ? y : y + "'" + EKLER[y][i] + (/yd[ıi]m$/.test(e) ? (EKLER[y][3].endsWith("e") ? "ydim" : "ydım") : "");
 });
 const kisiAd = k => k === "ben" ? S.ad : cevKisi(k)?.[0] || CHARS[k].ad;
