@@ -1450,7 +1450,7 @@ Para sıcaktı. Gece boyunca sıcak kaldı. Uyuyamadın.
 -> polis_yol
 
 # polis2_geri
-kane: Gurur pahalı bir hobidir. Babanı da pahalıya patlamıştı.
+kane: Gurur pahalı bir hobidir. Babana da pahalıya patlamıştı.
 Söylediği şeyi o kapıdan çıktıktan sonra anladın.
 -> polis_yol
 
