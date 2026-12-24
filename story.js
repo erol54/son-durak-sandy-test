@@ -3309,9 +3309,17 @@ Amila resim okuyordu. Hızlı konuşur, uzun susardı. İlk ay sadece kapanışt
 amila: Sen hiç kimseden söz etmiyorsun. Ben sana dişçimi bile anlattım.
 ben: Alışkanlık.
 amila: Kötü bir alışkanlık. Sigara gibi. Bırakması zor, yanındakine de zararı var.
-Arkadaşlarınla tanıştığı gece Ryan'ı bilardoda yendi. Samuel'in kitabının kenarına küçük bir balina çizdi. Her resmini öyle imzalardı.
-samuel(mutlu): Normalde buna kızardım.
-Üçüncü ay ona Montana'yı anlattın. Kar sesini, ahırı, on iki çiviyi. Amila bitene kadar elini tuttu.
+@bg yurt
+İkinci ay Amila'yı arkadaşlarınla tanıştırdın. Yurdun ortak salonunda eski bir bilardo masası vardı.
+ryan(mutlu): Kaybeden pizzayı ısmarlar. Baştan söyleyeyim, ben hiç kaybetmem.
+On dakika sonra pizzayı Ryan ısmarlıyordu.
+amila(mutlu): Bilardo oynamayı bilip bilmediğimi hiç sormadın ki.
+Pizza beklerken Amila, Samuel'in kitabının kenarına küçük bir balina çizdi.
+samuel(saskin): Kitabıma balina mı çizdin?
+amila: O benim imzam. Resimlerime adımı yazmam, bir balina çizerim.
+samuel(mutlu): Normalde buna kızardım. Güzel olmuş.
+@bg kampus
+Üçüncü ay bir akşam ona Montana'yı anlattın. Kar sesini, ahırı, on iki çiviyi. Amila bitene kadar elini tuttu.
 ? "Bunu burada kimse böyle dinlemedi." -> amila_gece ; vicdan+1 ilgi+1 amila.g+2 amila.r+2 tepki=amila_tani1
 ? "Şimdi sıra sende. En kötü günün?" -> amila_gece ; dost+1 ilgi+2 amila.a+2 amila.r+1 tepki=amila_tani2
 ? Konuyu değiştiririm. Fazla açıldım. -> amila_gece ; saygi+1 ilgi-1 amila.q+1 tepki=amila_tani3
@@ -3662,7 +3670,7 @@ Ekranın ışığı tavana vuruyordu. Kimse senden bir şey yapmanı istemiyordu
 {sev} dolapta yer açıyordu. Eski valizinin astarından katlanmış bir kâğıt düştü.
 Kurşun kalem bir çizim. Çitin yanında oturan biri. Yüzü yoktu ama ellerin çok iyi çizilmişti.
 sev: Bu sensin. Sol elin böyle durur, bir şey düşünürken. Ben bunu altı ayda fark ettim.
-Kâğıdın köşesinde küçük bir balina vardı.
+Kâğıdın köşesinde küçük bir balina vardı. Amila'nın imzası.
 sev: Bunu çizen ne kadar zamanda fark etmiş?
 ? "İlk haftada," derim. Doğruyu söylerim. -> amila_kutu2 ; vicdan+1 guven+1 sev.q+1 kafa+1 cizim=dogru
 ? "Eski bir şey. Atabilirsin." -> amila_kutu2 ; guven-1 kafa+1 cizim=at

@@ -262,7 +262,7 @@ function bak(yon) {
   Object.assign(S, { bg: x.bg, sag: x.sag, sol: x.sol, son: { k: x.k, t: x.t } }); $("sec").replaceChildren(); hazir = []; $("sure").hidden = true;
   arka(S.bg); kisiler(); etiket(x.k); $("metin").textContent = filtre(x.t); $("ileri").hidden = false; Object.assign(S, simdi); oncekiDugme();
 }
-function oncekiDugme() { const n = S.gec.length; $("onceki").hidden = n < 2; $("onceki").disabled = bakis >= n - 1; $("ileri").textContent = bakis ? "İleri için tıkla" : "Devam için tıkla"; }
+function oncekiDugme() { const n = S.gec.length; $("onceki").hidden = n < 2; $("onceki").disabled = bakis >= n - 1; $("ileri").textContent = (bakis ? "İleri" : "Devam") + (matchMedia("(pointer:coarse)").matches ? " için dokun" : " için tıkla"); }
 const BOLUMBG = { Montana: "montana", "Los Angeles": "la", Mavi: "kutuphane", "Kurul Kararı": "mahkeme", Kurul: "kurul", Missoula: "kampus", "Mavi Duvar": "duvar", Sandy: "otobus", "Yol Ayrımı": "yol", Yıldız: "serif", "Gece İşi": "garaj", "Tozlu Büro": "buro", Toprak: "ciftlik", "Panayır Gecesi": "panayir", "İki Kişilik": "ev", "Tek Kişilik": "ev", "Kane'in Karısı": "bar", Hesap: "ev_gece", "S.C.": "kule", Ateş: "yangin", "Son Durak": "yol_gece", "Sonra ne oldu?": "gunbatimi" };
 function bolum(a, b) { $("bust").textContent = a; $("bad").textContent = b; $("bolum").hidden = false; S.bekle = [a, b]; S.bolumAd = b; S.gec = []; puanlar(); SES.efekt("bolum"); const x = oku(BKEY) || {}; x[b] = { ust: a, bg: BOLUMBG[b] || S.bg, veri: JSON.stringify({ ...S, gec: [], log: [] }) }; yaz(BKEY, x); kaydet(); }
 function bolumKapat() { $("bolum").hidden = true; S.bekle = null; ilerle(); }
@@ -389,7 +389,7 @@ $("mlog").onclick = () => { $("gecmis").replaceChildren(...S.log.map(([k, t]) =>
 document.querySelectorAll("[data-k]").forEach(b => b.onclick = () => b.closest("dialog").close());
 document.querySelectorAll("dialog").forEach(d => d.addEventListener("close", () => { if (S && !$("oyun").hidden && !yazi) otoKur(); }));
 // Telefon uygulaması: geri tuşu önce açık pencereyi kapatır, sonra menüyü açar; ana ekrandaysa uygulama kapanır (false)
-if (window.SandyApp) { document.querySelector(".masaustu").hidden = true; $("ileri").textContent = "Devam için dokun"; }
+if (window.SandyApp) { document.querySelector(".masaustu").hidden = true; }
 window.geriTusu = () => {
   const d = [...document.querySelectorAll("dialog[open]")].pop(); if (d) { d.close(); return true; }
   if (!$("kur").hidden) { ana(); return true; } if (!$("oyun").hidden) { if ($("bolum").hidden && $("son").hidden) $("menu").click(); else if (!$("son").hidden) ana(); return true; }
