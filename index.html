@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 <html lang="tr"><head><meta charset="utf-8">
-<title>Sandy Test 3.5.0</title><meta name="robots" content="noindex,nofollow"><link rel="stylesheet" href="panel.css">
+<title>Sandy Test 3.5.1</title><meta name="robots" content="noindex,nofollow"><link rel="stylesheet" href="panel.css">
 <meta name="claude:search" content="Türkçe, seçimlere dayalı bir görsel roman oyunu. Oyuncu, çöl kasabası Sandy'ye gelen genç karakterin işini, sevgilisini ve kaderini seçer; hikâye 17 farklı sona ulaşabilir. Fotoğraf gerçekliğinde sahneler ve karakterler, kayıt, geçmiş, son seçime dönme ve başarımlar içerir. Visual novel, interactive fiction, choice game.">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="stylesheet" href="font/font.css">
 <style>
 :root{color-scheme:dark;--night:#23162f;--sand:#fff0d4;--sun:#ffb55c;--rose:#e2566b;--ink:#2a1732}
@@ -45,7 +45,7 @@ html.kamera #bg img{animation:kamera 45s linear infinite alternate!important}htm
   <div id="hero"></div>
   <div><h1>Son Durak Sandy</h1><p>Bir valiz, bir resim, yarım kalmış bir hayat. Gerisini sen seçiyorsun.</p>
   <nav><button id="devam" class="main" hidden>Devam et</button><button id="yeni" class="main">Yeni oyun</button><button id="arsiv">Arşiv</button><button id="ayarlar">Ayarlar</button><button id="cik" hidden>Oyundan çık</button></nav></div>
-  <small>Yetişkinler içindir: şiddet, ölüm, aldatma ve cinsellik içerir. 18 yaşından küçükler için uygun değildir. İlerlemen bu bilgisayarda saklanır.</small>
+  <small>Yetişkinler içindir: şiddet, ölüm, aldatma ve cinsellik içerir. 18 yaşından küçükler için uygun değildir. İlerlemen bu cihazda saklanır.</small>
 </main>
 
 <style>
@@ -94,7 +94,7 @@ html.kamera #bg img{animation:kamera 45s linear infinite alternate!important}htm
 #sure{position:absolute;top:-76px;left:50%;translate:-50%;width:64px;height:64px;border-radius:50%;display:grid;place-items:center;font:700 23px/1 "Zilla Slab",Georgia,serif;color:var(--cream,#fff3dc);background:conic-gradient(var(--halka,#ffb55c) calc(var(--p,1)*360deg),#46295a 0);box-shadow:0 4px 16px #0008}#sure[hidden]{display:none}#sure b{display:grid;place-items:center;width:50px;height:50px;border-radius:50%;background:var(--night);font:inherit}#sure.az{--halka:#ff5d6c}@media(max-width:760px){#sure{position:static;float:right;clear:right;translate:none;margin:4px 0 6px 14px;width:48px;height:48px;font-size:18px}#sure b{width:36px;height:36px}}
 #sec{clear:both;display:grid;gap:8px;margin-top:12px}
 #sec button{text-align:left;background:#46295a;padding:11px 16px;font-size:calc(var(--yazi,20px) - 3px);line-height:1.35}
-#sec button:not(:disabled):hover{background:var(--sun);color:var(--ink)}
+@media(hover:hover){#sec button:not(:disabled):hover{background:var(--sun);color:var(--ink)}}#sec button:not(:disabled):active{background:var(--sun);color:var(--ink)}
 #sec button:disabled{opacity:.55;cursor:not-allowed}#sec small{display:block;font-size:14px}
 #not{position:absolute;top:12px;left:50%;transform:translateX(-50%);display:grid;gap:6px;justify-items:center;z-index:4;pointer-events:none;width:max-content;max-width:92vw}
 #not p{margin:0;background:var(--sand);color:var(--ink);font-weight:800;font-size:15px;padding:6px 14px;border-radius:20px;animation:ucus 3s forwards}
@@ -106,6 +106,15 @@ html.kamera #bg img{animation:kamera 45s linear infinite alternate!important}htm
 .sade #bg *{animation:none!important}.sade #sahne.yakin{transform:none}
 @media(max-width:760px){#ust{flex-wrap:wrap}#ust dl{order:3;flex-basis:100%}#ilerle{flex:1}#ilerle span{font-size:0}#ilerle b{font-size:14px}#cubuk{flex:1;width:auto}.kisi{height:min(94%,460px)}#sol,#sag{left:50%;right:auto;translate:-50%}.sus{opacity:0}#metin{font-size:calc(var(--yazi,20px) - 2px)}#ust{font-size:14px}#ust dl{gap:0 12px}#kutu{padding-top:24px;max-height:68vh;overflow-y:auto;overflow-x:clip}#isim{position:static;display:inline-block;margin:-10px 0 10px}#kutu{padding-top:18px}}
 @media(max-height:560px){#kutu{min-height:120px}}
+@media(max-width:760px){#sure{position:static;translate:none;float:right;width:46px;height:46px;font-size:17px;margin:0 0 6px 10px}#kutu{padding-bottom:calc(18px + env(safe-area-inset-bottom))}}
+/* yan tutulan telefon: solda sahne, sağda söz ve seçimler */
+@media(orientation:landscape) and (max-height:520px){
+#oyun{display:grid;grid-template:auto minmax(0,1fr)/42% minmax(0,1fr)}#ust{grid-column:1/-1;padding-block:4px;font-size:14px}#ust button{min-height:40px;padding:6px 14px}
+#kutu{max-height:none;min-height:0;overflow-y:auto;overflow-x:clip;padding:14px max(16px,env(safe-area-inset-right)) 14px 18px}#isim{position:static;display:inline-block;margin:0 0 8px}#metin{font-size:calc(var(--yazi,20px) - 2px)}#sec button{padding:8px 14px}
+#sol,#sag{left:50%;right:auto;translate:-50%}.kisi{height:min(96%,460px)}.sus{opacity:0}#sure{position:static;translate:none;float:right;width:44px;height:44px;font-size:16px;margin:0 0 6px 10px}
+#bg img[src*="sahne_"]{top:48px;width:42%;height:calc(100% - 48px)}
+#title{padding-block:18px}#title h1{font-size:40px;max-width:none}#title p{margin-top:6px;font-size:16px}#title nav{margin-top:12px;width:min(420px,52%);display:grid;grid-template-columns:1fr 1fr}#title small{max-width:52%;font-size:12px;margin-top:10px}#hero{height:88vh}
+}
 </style>
 <section id="oyun" hidden>
   <header id="ust"><dl id="puan"></dl><div id="ilerle"><span>Hikâye <b id="yuzde">%0</b></span><div id="cubuk" role="progressbar" aria-label="Hikâyede ilerleme" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i id="dolu"></i></div></div><button id="iliski">İlişkilerim</button><button id="menu">Menü</button></header>
@@ -151,7 +160,7 @@ dialog h2{font-size:32px;margin-bottom:16px}dialog h3{font-size:22px;margin:24px
 <p id="arsivbilgi"></p><div id="arsivliste"></div><button class="main kapat" data-k>Kapat</button></dialog>
 <dialog id="dayar" aria-labelledby="ab"><h2 id="ab">Ayarlar</h2><div class="ay">
 <h3>Görüntü</h3>
-<label><span>Tam ekran</span><input type="checkbox" id="atam"></label>
+<label class="masaustu"><span>Tam ekran</span><input type="checkbox" id="atam"></label>
 <label><span>Parlaklık <b id="aparlakd"></b></span><input type="range" id="aparlak" min="60" max="140" step="5"></label>
 <label><span>Yavaş yaklaşma<small>Resimler dururken çok yavaş yakınlaşır</small></span><input type="checkbox" id="akamera"></label>
 <label><span>Hareketli efektler<small>Kar, toz, kıvılcım ve ekran sarsıntısı</small></span><input type="checkbox" id="aefekt"></label>
@@ -170,5 +179,5 @@ dialog h2{font-size:32px;margin-bottom:16px}dialog h3{font-size:22px;margin:24px
 <dialog id="diz" aria-labelledby="izb"><h2 id="izb">Babamın izi</h2><p id="izbilgi"></p><ul id="izler"></ul><button class="main kapat" data-k>Kapat</button></dialog>
 <dialog id="dkarar" aria-labelledby="kb"><h2 id="kb">Karar defterim</h2><div id="kararlar"></div><button class="main kapat" data-k>Kapat</button></dialog>
 <dialog id="dlog" aria-labelledby="lb"><h2 id="lb">Konuşma geçmişi</h2><div id="gecmis"></div><button class="main kapat" data-k>Kapat</button></dialog>
-<script src="img/liste.js?s=1798136072690"></script><script src="kisiler.js?s=1798136072690"></script><script src="story.js?s=1798136072690"></script><script src="ses.js?s=1798136072690"></script><script src="iliski.js?s=1798136072690"></script><script src="game.js?s=1798136072690"></script>
+<script src="img/liste.js?s=1798142049866"></script><script src="kisiler.js?s=1798142049866"></script><script src="story.js?s=1798142049866"></script><script src="ses.js?s=1798142049866"></script><script src="iliski.js?s=1798142049866"></script><script src="game.js?s=1798142049866"></script>
 </body></html>

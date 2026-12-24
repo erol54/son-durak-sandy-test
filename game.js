@@ -365,7 +365,7 @@ $("mkarar").onclick = () => {
   $("dkarar").showModal();
 };
 function onizle() { $("onizle").innerHTML = img($("ck").checked ? IMG.kisi.kadin : IMG.kisi.ben, "foto"); const k = $("ck").checked, a = $("ad"); $("ilkask").hidden = !k; if (["Logan", "Elena", ""].includes(a.value.trim())) a.value = k ? "Elena" : "Logan"; }
-$("yeni").onclick = () => { $("kur").hidden = false; onizle(); $("ad").focus(); };
+$("yeni").onclick = () => { $("kur").hidden = false; onizle(); if (!matchMedia("(pointer:coarse)").matches) $("ad").focus(); };
 $("vazgec").onclick = () => $("kur").hidden = true;
 $("kurf").onchange = onizle;
 $("kurf").onsubmit = e => {
@@ -385,6 +385,13 @@ $("mana").onclick = $("sana").onclick = ana;
 $("mlog").onclick = () => { $("gecmis").replaceChildren(...S.log.map(([k, t]) => { const p = document.createElement("p"); if (k === "*") { p.className = "s"; p.textContent = "Seçimin: " + filtre(t); } else { if (k) { const b = document.createElement("b"); b.textContent = kisiAd(k) + ": "; p.append(b); } p.append(filtre(t)); } return p; })); $("dlog").showModal(); $("dlog").scrollTop = 1e6; };
 document.querySelectorAll("[data-k]").forEach(b => b.onclick = () => b.closest("dialog").close());
 document.querySelectorAll("dialog").forEach(d => d.addEventListener("close", () => { if (S && !$("oyun").hidden && !yazi) otoKur(); }));
+// Telefon uygulaması: geri tuşu önce açık pencereyi kapatır, sonra menüyü açar; ana ekrandaysa uygulama kapanır (false)
+if (window.SandyApp) document.querySelector(".masaustu").hidden = true;
+window.geriTusu = () => {
+  const d = [...document.querySelectorAll("dialog[open]")].pop(); if (d) { d.close(); return true; }
+  if (!$("kur").hidden) { ana(); return true; } if (!$("oyun").hidden) { if ($("bolum").hidden && $("son").hidden) $("menu").click(); else if (!$("son").hidden) ana(); return true; }
+  return false;
+};
 addEventListener("keydown", e => {
   if (e.repeat || document.querySelector("dialog[open]") || $("oyun").hidden || !$("son").hidden) return;
   if (e.key === "Escape") { e.preventDefault(); return $("menu").click(); }

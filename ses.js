@@ -9,7 +9,7 @@ const SES = (() => {
   // bir kanal aynı anda tek parça çalar; değişirken ve parça sona gelince yumuşakça geçer
   function kanal(duzey, gecis) {
     let ad = "", calan = []; // e: çalar, n: parça, g: şimdiki düzey, h: hedef
-    const ekle = n => { if (yok.has(n)) n = YEDEK[n]; const e = new Audio("ses/" + n + ".ogg"); e.onerror = () => { if (!YEDEK[n] || yok.has(n)) return; yok.add(n); calan = calan.filter(p => p.e !== e); }; e.volume = 0; calan.push({ e, n, g: 0, h: 1 }); e.play().catch(() => {}); };
+    const ekle = n => { if (yok.has(n)) n = YEDEK[n]; const e = new Audio("ses/" + n + ".ogg"); e.onerror = () => { if (!YEDEK[n] || yok.has(n)) return; yok.add(n); calan = calan.filter(p => p.e !== e); }; e.volume = 0; const pr = { e, n, g: 0, h: 1 }; calan.push(pr); e.onended = () => { pr.h = pr.g = 0; }; e.play().catch(() => {}); };
     return {
       cal(n) { if (n === ad) return; ad = n; for (const p of calan) p.h = 0; if (n && acik) ekle(n); },
       adim(dt) {
