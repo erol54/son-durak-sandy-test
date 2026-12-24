@@ -90,7 +90,7 @@ clara: Elini dikenli tele öyle tutma. Bir elin daha yok, siparişi uzun sürer.
 @bg mutfak
 O sonbahar bankadan bir mektup geldi. Annen onu tuzluğun altına koydu. Üç gün orada kaldı.
 clara(uzgun): Babanın kamyonetini satarsak kışı çıkarırız.
-? "Satalım. O da olsa satardı." -> okul ; para+1 clara.g+1 kamyonet=satildi
+? "Satalım. O da olsa satardı." -> okul ; para+300 clara.g+1 kamyonet=satildi
 ? "Satmayalım. Okuldan sonra Harlan'a çalışırım." -> okul ; saygi+1 clara.s+2 clara.a+1 kamyonet=kaldi iz:soz
 ? "Sen nasıl istersen anne." -> okul ; clara.a+1 kamyonet=satildi
 
@@ -99,7 +99,18 @@ clara(uzgun): Babanın kamyonetini satarsak kışı çıkarırız.
 [kamyonet=satildi] Kamyonet köşeyi dönene kadar arkasından baktınız. Annen torpidodaki haritayı almıştı. Neden aldığını söylemedi.
 [kamyonet=kaldi] İki kış boyunca akşamları Harlan'ın odununu yardın. Kamyonet ahırda kaldı. Bazen içinde oturuyordun.
 @bg okul_koridor
-Lisede az konuşan biriydin. Bir kişiye, Cole'a, babanı anlattın. Bir hafta sonra bütün okul biliyordu.
+Lisede az konuşan biriydin. Öğle arasında yanına oturan tek kişi Cole'du. Bir gün sordu.
+cole: Baban hakkında bir şeyler söylüyorlar. Doğrusu ne?
+? Anlatırım. Birine anlatmam gerek. -> okul_anlat ; cole_bildi
+? "Konuşmak istemiyorum." -> okul_sus ; saygi+1 okul=anlatmadi
+
+# okul_sus
+Cole omuz silkti ve sandviçinin yarısını uzattı. Bir daha sormadı.
+Okulda fısıltılar bitmedi. Ama kimse senin ağzından tek bir kelime duymadı.
+-> lise
+
+# okul_anlat
+Babanı anlattın. Bir hafta sonra bütün okul biliyordu.
 @off
 Cole omuz silkti.
 cole: Sır olduğunu söylemedin ki.
@@ -171,7 +182,7 @@ Güldün. Babanın sesi, yıllar sonra bir öğrenci yurdunda, bir tornavidanın
 [sehir=mt] Şubatta bir cuma eve geldiğinde anneni yerde, iki kovanın arasında buldun. Beli tutulmuştu. İki saattir oradaydı.
 [sehir=mt] clara: Bağırdım ama inekler yardım etmedi. Kaldır beni, süt dökülüyor.
 ? Dönem bitmeden bir ay eve giderim. -> la_gece ; anne=geldi vicdan+2 clara.g+3 clara.a+2 samuel.a-1
-? Bir yardımcı tutarız, parasını ben çalışırım. -> la_gece ; anne=para saygi+1 para-1 clara.s+2
+? Bir yardımcı tutarız, parasını ben çalışırım. -> la_gece ; anne=para saygi+1 para-150 clara.s+2
 ? "İyiyim" diyorsa inanırım. -> la_gece ; anne=inandi clara.a-1 clara.q+1
 
 # la_ihanet
@@ -210,13 +221,15 @@ O geceyi hatırladın. Seni uzun süre uyutmayan şey gördüğün kapı değil,
 @bg ev_gece
 @muzik veda
 O gece Ryan'ın koltuğunda uyudun. Daha doğrusu uzandın.
-Dışarıda yağmur başladı. İlk geceniz geldi aklına.
-[cins=e] @bg sahne_ilkgece
-[cins=k ilk=logan] @bg sahne_ilkgece
-[cins=k !ilk=logan] @bg sahne_ilkgece_k
+Dışarıda yağmur başladı.
+[ilksoz] İlk geceniz geldi aklına.
+[!ilksoz] Çamaşırhanedeki ilk öpücük geldi aklına.
+[ilksoz cins=e] @bg sahne_ilkgece
+[ilksoz cins=k ilk=logan] @bg sahne_ilkgece
+[ilksoz cins=k !ilk=logan] @bg sahne_ilkgece_k
 @muzik veda
-[!ilk=logan] Omzunda ağlayışı, alnını boynuna saklayışı. "Bir gün gidersen kaybeden sen olursun," demişti.
-[ilk=logan] Omzunda ağlayışın, kolunu sana doladığı an. "Bir gün gidersem kaybeden ben olurum," demişti.
+[ilksoz !ilk=logan] Omzunda ağlayışı, alnını boynuna saklayışı. "Bir gün gidersen kaybeden sen olursun," demişti.
+[ilksoz ilk=logan] Omzunda ağlayışın, kolunu sana doladığı an. "Bir gün gidersem kaybeden ben olurum," demişti.
 @bg ev_gece
 @muzik veda
 [mavi=aldatti ilksoz=soz] Sen gitmemiştin. Sözünü tutmuştun. Yine de kaybeden sendin.
@@ -230,17 +243,23 @@ Dışarıda yağmur başladı. İlk geceniz geldi aklına.
 [mavi=dost|ayrildi] ben: Bana.
 samuel: Çorba yaptım. Tuzu fazla kaçtı ama ye. Bu gece aç yatmak yok.
 Üç hafta o koltukta kaldın. Kimse ne zaman gideceğini sormadı.
-[mavi=aldatti] Bir sabah kalktın ve kendine bir söz verdin: Bir daha âşık olmayacaktın.
-[mavi=aldatti] @set yemin
+[mavi=aldatti] Üçüncü haftanın sonunda bir sabah erken uyandın. Aynada kendine uzun uzun baktın.
 [mavi=dost|ayrildi] Bir sabah kalktın. Acıyordu ama kirli değildi. Bunun da bir teselli olduğunu sonradan anladın.
-? İkisine de teşekkür ederim. Yüzlerine bakarak. -> mezuniyet ; dost+1 ryan.g+2 samuel.g+2 tepki=la_amila1
-? "Bunu kimse bilmesin." -> mezuniyet ; saygi+1 ryan.g+1 iz:sir tepki=la_amila2
-? Kendimi derslere gömerim. -> mezuniyet ; akd+1 samuel.q+1 samuel.s+1 tepki=la_amila3
+? İkisine de teşekkür ederim. Yüzlerine bakarak. -> la_yemin ; dost+1 ryan.g+2 samuel.g+2 tepki=la_amila1
+? "Bunu kimse bilmesin." -> la_yemin ; saygi+1 ryan.g+1 iz:sir tepki=la_amila2
+? Kendimi derslere gömerim. -> la_yemin ; akd+1 samuel.q+1 samuel.s+1 tepki=la_amila3
 
-# mezuniyet
+# la_yemin
 [tepki=la_amila1] Ryan gözünü kaçırdı, Samuel gözlüğünü sildi. İkisi de bir şey demedi. Gerek yoktu.
 [tepki=la_amila2] ryan: Neyi kimse bilmesin? Ben hiçbir şey görmedim. Samuel de kör zaten, gözlüğe bak.
 [tepki=la_amila3] samuel: Çalışmak iyi. Ama her akşam 19.00'da bu kapıyı çalacağım. Açacaksın, yemek yiyeceksin.
+[!mavi=aldatti] -> mezuniyet
+O gece Ryan sordu: "Yeniden âşık olur musun?"
+? "Hayır. Bir daha asla." Kendime söz veririm. -> mezuniyet ; yemin saygi+1
+? "Olurum. Herkes Amila değil." -> mezuniyet ; vicdan+1 ryan.a+1
+? "Bilmiyorum. Şimdi sorma." -> mezuniyet ; samuel.a+1
+
+# mezuniyet
 @ch Bölüm 4 | Kurul
 [sehir=la] @bg la
 [sehir=mt] @bg kampus
@@ -355,7 +374,7 @@ clara(uzgun): Çok yakıştı. Hiç sevmedim. Çok yakıştı.
 Bir gece kaçak sigara satan bir çocuğu çevirdiniz. Marsh çocuğun cebindeki dört yüz doları aldı, yarısını sana uzattı.
 marsh: Tutanak yazarsak çocuk içeri girer, para da depoya. Yazmazsak çocuk eve gider, biz de kahve içeriz. Buna denge denir.
 ? Parayı çocuğa geri verir, tutanağı yazarım. -> ilk_yil2 ; rozet=iyi vicdan+2 saygi+1 adalet=umut
-? Parayı alırım. Herkes böyle yapıyor. -> ilk_yil2 ; rozet=kotu para+1 vicdan-2 adalet=kirik iz:sir
+? Parayı alırım. Herkes böyle yapıyor. -> ilk_yil2 ; rozet=kotu para+200 vicdan-2 adalet=kirik iz:sir
 ? Almam, ama susarım. -> ilk_yil2 ; vicdan-1 adalet=dost iz:sir
 
 # ilk_yil2
@@ -674,6 +693,8 @@ Tek kelimeydi. Söylemesi çok kolay oldu. Seni en çok bu korkuttu.
 # mavi_duvar
 [!s_yabanci !ikili] -> yabanci
 [ask=amila] -> lydia
+[!amilakapi] -> duvar_iz
+[mesaj=engel] -> duvar_iz
 @ch Ara Bölüm | Mavi Duvar
 @bg duvar
 Belediye depo duvarına resim yaptırmaya karar verdi. Parayı Kane veriyordu. Bir sabah iskelede tulumlu birini gördün. Saçları maviydi.
@@ -682,7 +703,8 @@ Belediye depo duvarına resim yaptırmaya karar verdi. Parayı Kane veriyordu. B
 [mavi=dost] amila(mutlu): Boş, büyük, çirkin bir duvar. Nasıl hayır derdim? Biraz da senin yüzünden başvurdum.
 [mavi=ayrildi] amila: Buraya senin için gelmedim. Yani, çoğunlukla. İyi para veriyorlar.
 [mavi=aldatti] amila(uzgun): Kaçmayacaksan aşağı ineyim. Kaçacaksan arkamı döneyim, sen git. Bunu hak ediyorsun.
-İlk aşkındı. Aradan zaman geçmişti. Kalbin bunu bilmiyordu.
+[!amiladost] İlk aşkındı. Aradan zaman geçmişti. Kalbin bunu bilmiyordu.
+[amiladost] Eski bir dosttu. Bir akşam daha fazlası olabilirdi, sen istememiştin. Şimdi onu görünce o akşamı hatırladın.
 [!ask=yok] {sev} geldi aklına. Sonra bir çamaşırhane, bir makine sesi. İkisi aynı anda.
 ? "Seni görmek güzel. Ama artık bir hayatım var." -> mavi_sinir ; vicdan+1 guven+1 amila.s+2 amila.r-1
 ? "Bir kahve. Sadece kahve." -> mavi_kahve ; amila.a+2 amila.r+1
@@ -705,13 +727,17 @@ Selam verdiniz. Her sabah. Bazı sabahlar o selam gereğinden bir saniye uzun s�
 @bg duvar_gece
 @muzik ask
 Kahve iki saat sürdü. Sonra iskeleye oturdunuz. Üç basamak. Fazlasına çıkamadığını hâlâ hatırlıyordu.
-amila: Bir şey söyleyeceğim, cevap verme. İlk sevdiğin insan bir ev gibi oluyor. Taşınıyorsun ama anahtarı hâlâ cebinde.
-ben: Kilidi değiştirmek lazım.
-amila(uzgun): Değiştirdin mi?
+[!amiladost] amila: Bir şey söyleyeceğim, cevap verme. İlk sevdiğin insan bir ev gibi oluyor. Taşınıyorsun ama anahtarı hâlâ cebinde.
+[!amiladost] ben: Kilidi değiştirmek lazım.
+[!amiladost] amila(uzgun): Değiştirdin mi?
+[amiladost] amila: Ben sana âşıktım, biliyorsun. "Arkadaş kalalım" dedin, ben de kaldım.
+[amiladost] ben: Biliyorum.
+[amiladost] amila(uzgun): Hiç pişman oldun mu?
 Eli elinin yanındaydı. Arada bir fırça kalınlığında boşluk vardı.
-? O boşluğu kapatırım. Onu öperim. -> mavi_opucuk ; amilaopus amila.r+4
-? "Değiştirdim." Ayağa kalkarım. -> mavi_ev ; vicdan+1 guven+1 amila.s+2 amila.r-2
-? "Bilmiyorum. Kafam karışık." -> mavi_ev ; amilakafa amila.g+1 amila.r+1
+? O boşluğu kapatırım. Onu öperim. -> mavi_opucuk ; amilaopus amilayakin amila.r+4
+? "Değiştirdim." Ayağa kalkarım. -> mavi_ev ; vicdan+1 guven+1 amila.s+2 amila.r-2 ; !amiladost
+? "Olmadım. İyi ki dostumsun." -> mavi_ev ; vicdan+1 guven+1 amila.s+2 amila.a+2 amila.r-2 ; amiladost
+? "Bilmiyorum. Kafam karışık." -> mavi_ev ; amilakafa amilayakin amila.g+1 amila.r+1
 
 # mavi_opucuk
 Boya kokuyordu. Terebentin, kahve, yirmi üç yaşın. Bir an nerede olduğunu unuttun.
@@ -725,16 +751,20 @@ amila(uzgun): Evde biri var, değil mi? Yüzünden belli. Ben o yüzü bir kere 
 
 # mavi_karar
 Cevap bekliyordu. Fırçayı elinden bırakmıştı.
-? "Hata değil. Sevgilim ol, baştan başlayalım." -> mavi_evet ; amila.r+2
-? "Hata değildi. Ama yeniden sevgili olamam." -> mavi_hayir ; amila.r-3 amila.s+2
+? "Hata değil. Sevgilim ol, baştan başlayalım." -> mavi_evet ; amila.r+2 ; !amiladost
+? "Hata değil. Sevgilim ol." -> mavi_evet ; amila.r+2 ; amiladost
+? "Hata değildi. Ama yeniden sevgili olamam." -> mavi_hayir ; amila.r-3 amila.s+2 ; !amiladost
+? "Hata değildi. Ama dost kalalım." -> mavi_hayir ; amila.r-3 amila.s+2 ; amiladost
 
 # mavi_evet
-amila(mutlu): Baştan. Ama bu kez içine kapanırsan kapını çalarım, haberin olsun.
+[amiladost] amila(mutlu): Olurum. Yıllardır bu cümleyi bekliyordum.
+[!amiladost] amila(mutlu): Baştan. Ama bu kez içine kapanırsan kapını çalarım, haberin olsun.
 O geceden sonra ikinci sandalyeyi aldın. Amila daha ilk hafta bir duvarı maviye boyadı. Sormadı.
 @set ask=amila eski=amila guven+3 amilakapi
 -> mavi_harf
 
 # mavi_hayir
+@set amilayakin=0
 amila(uzgun): Tamam. Doğruyu söylediğin için kızamıyorum. Keşke kızabilsem.
 İskeleden önce o indi. Boya kutusunu sen taşıdın. Arabaya kadar başka bir şey konuşmadınız.
 -> mavi_harf
@@ -743,10 +773,20 @@ amila(uzgun): Tamam. Doğruyu söylediğin için kızamıyorum. Keşke kızabils
 [ask=yok] -> mavi_harf
 @bg ev_gece
 Eve girdiğinde {sev} elindeki mavi boyaya baktı. Sonra yüzüne.
-sev: Kasabada herkes konuşuyor. İlk aşkın gelmiş. Saçı da seninkiyle aynı maviymiş. Ben bunu senden duymak isterdim.
+[amiladost] sev: Kasabada herkes konuşuyor. Eski bir arkadaşın gelmiş. Saçı seninkiyle aynı maviymiş. Bana hiç anlatmadın.
+[!amiladost] sev: Kasabada herkes konuşuyor. İlk aşkın gelmiş. Saçı da seninkiyle aynı maviymiş. Ben bunu senden duymak isterdim.
 ? Her şeyi olduğu gibi anlatırım. -> mavi_harf ; vicdan+1 guven+1 sev.r+1 mavisoyledi
 ? "Eski bir arkadaş. Kahve içtik." -> mavi_harf ; guven-1 sev.q+3 mavisakladi iz:yalan
 ? "Kıskanıyor musun?" Şakaya vururum. -> mavi_harf ; guven-1 sev.a-1 sev.q+2 mavisakladi
+
+# duvar_iz
+@bg duvar
+@kisi yok
+Belediye eski depo duvarını boyatmaya karar verdi. İki işçi eski boyayı kazırken durdu ve seni çağırdı.
+Duvara çiviyle bir şey kazınmıştı: "E.C." Yanında 2013 yazıyordu. Altında yukarıyı gösteren bir ok vardı.
+Babanın harfleriydi. Okun gösterdiği yerde yalnızca gökyüzü ve su kulesi vardı.
+@set ipucu ip_ok
+-> lydia
 
 # mavi_harf
 [mavisoyledi amilaopus] sev(uzgun): Öptün. Ve gelip söyledin. İkisini aynı cümleye nasıl koyacağımı bilmiyorum. Bana biraz zaman ver.
@@ -754,9 +794,12 @@ sev: Kasabada herkes konuşuyor. İlk aşkın gelmiş. Saçı da seninkiyle ayn�
 [mavisoyledi amilakafa !amilaopus] sev: Kafan karışıkmış. Benim de karışıktı, seni tanımadan önce. Düşün. Ama yanımda düşün.
 [mavisoyledi !amilakafa !amilaopus] sev(mutlu): Tamam. Yarın ona kurabiye götürelim. Tanışmak istiyorum. Merak ettim, ne var yani.
 @bg duvar
-Bir hafta sonra Amila seni duvarın dibine çağırdı. Eski boyayı kazırken bir şey bulmuştu.
+[!amilayakin !ask=amila] Bir hafta sonra duvar bitti. Amila giderken sana uğradı, elinde küçük bir kâğıt vardı.
+[!amilayakin !ask=amila] amila: Ben gidiyorum, iyi ol. Ama önce buna bak. Eski boyayı kazırken buldum, kaybolmasın diye çizdim.
+[amilayakin !ask=amila] Bir hafta sonra Amila seni duvarın dibine çağırdı. Eski boyayı kazırken bir şey bulmuştu.
+[ask=amila] Bir hafta sonra Amila seni duvarın dibine çağırdı. Eski boyayı kazırken bir şey bulmuştu.
 amila: Bak. Birisi çiviyle kazımış. "E.C." Yanında bir tarih, 2013. Ve bir ok. Yukarıyı gösteriyor.
-Babanın harfleriydi. Parmağını üzerinde gezdirdin. Okun gösterdiği yerde yalnızca gökyüzü ve su kulesi vardı.
+Babanın harfleriydi. Duvara gidip parmağını üzerinde gezdirdin. Okun gösterdiği yerde yalnızca gökyüzü ve su kulesi vardı.
 @set ipucu ip_ok
 -> lydia
 
@@ -772,6 +815,7 @@ sev: Bana doğru cevabı verme. Gerçek cevabı ver. O mu, ben mi?
 ? "Bilmiyorum." -> mavi_yok ; saygi-1
 
 # mavi_sen
+@set amilayakin=0
 @bg duvar
 Amila son fırçayı yıkıyordu. Yüzünü görünce anladı.
 amila(uzgun): Söyleme. Ben söyleyeyim. "Seni sevdim, doğruydu, bitti."
@@ -791,7 +835,8 @@ sev(uzgun): Teşekkür ederim. Yalan söylemek daha kolaydı. Bugün ilk kez kol
 @off
 @bg motel
 Amila'nın moteldeki kapısını çaldığında elinde o gömlek vardı.
-amila(uzgun): Emin misin? Ben kolay biri değilim. Geçmişimiz de kolay değil.
+[!amiladost] amila(uzgun): Emin misin? Ben kolay biri değilim. Geçmişimiz de kolay değil.
+[amiladost] amila(uzgun): Emin misin? Bunu dostluğumuza rağmen mi yapıyoruz, onun yüzünden mi?
 ben: Emin değilim. Buradayım.
 -> ozur
 
@@ -848,7 +893,7 @@ O sonbahar Dana'nın dizi tuttu, sokaklar sana kaldı. Rozetin ne anlama gelece�
 Bir gece bakkal Pete dükkânını soyan çocuğu gösterdi. Kanıt yoktu. Ama elinde bir zarf vardı.
 pete: Zahmetiniz için. Küçük bir teşekkür.
 ? Zarfı geri iter, çocuğu evine kadar takip ederim. -> polis_iyi ; rozet=iyi vicdan+2 iz:yardim
-? Zarfı alır, çocuğun cebine bir kanıt koyarım. -> polis_kotu ; rozet=kotu kirliel para+2 vicdan-3 iz:sir
+? Zarfı alır, çocuğun cebine bir kanıt koyarım. -> polis_kotu ; rozet=kotu kirliel para+500 vicdan-3 iz:sir
 
 # polis_iyi
 @off
@@ -856,7 +901,7 @@ pete: Zahmetiniz için. Küçük bir teşekkür.
 Ertesi gün faturayı sen ödedin. Çocuk cumartesileri Pete'in dükkânında çalışmaya başladı. Pete ikisini de sana borçlu olduğunu söyledi, sen saymadın.
 dana(mutlu): Bütçemi Kane kesti, benzinimiz yok, bir de sen fatura ödüyorsun. Batacağız. Güzel batacağız.
 @olay dana.g+2 dana.a+1 | Kendi cebinden bir ailenin faturasını ödedin.
-@set para-1
+@set para-150
 -> dana_gece
 
 # polis_kotu
@@ -1071,7 +1116,7 @@ Kane'in bakışı sana kaydı. Bir an fazla uzun kaldı.
 kane(saskin): Sen kimsin?
 ? "Carter. {ad} Carter. Konuşarak çözelim bunu." -> kane_konus ; vicdan+1 saygi+1 walt.g+2 june.g+1 kane.a-1
 ? Küreği elime alır, Walt'ın yanına geçerim. -> kane_kurek ; saygi+2 walt.a+2 june.a+1 kane.a-2
-? Karışmam. Bu benim kavgam değil. -> kane_sus ; para+1 walt.g-2 june.g-2
+? Karışmam. Bu benim kavgam değil. -> kane_sus ; walt.g-2 june.g-2
 
 # kane_konus
 kane: Carter... Demek öyle.
@@ -1116,10 +1161,10 @@ S.C.
 @bg motel
 Motele döndüğünde saat 23.10'du. Tommy tezgâhın arkasında uyumamak için bozuk para diziyordu.
 tommy: Walt'ı duydum. İyiymiş. Şey... bir de oda meselesi var. Haftalık yetmiş dolar, peşin.
-Cebindeki para kasabaya bir hafta yeterdi, iki hafta yetmezdi.
-? "Buyur, bir haftalık." Parayı öderim. -> hafta_cit ; para-1 tommy.s+1
+İş bulana kadar cebindeki parayı dikkatli harcaman gerekiyordu.
+? "Buyur, bir haftalık." Parayı öderim. -> hafta_cit ; para-70 tommy.s+1
 ? "Geceleri resepsiyona ben bakayım. Oda karşılığı." -> hafta_gece ; tommy.g+1 tommy.a+2
-? "Cumaya kadar bekler misin? İlk yevmiyemle öderim." -> hafta_cit ; tommy.g+1 iz:soz
+? "Cumaya kadar bekler misin? İlk yevmiyemle öderim." -> hafta_cit ; para-70 tommy.g+1 iz:soz
 
 # hafta_gece
 O gece tezgâhta sen oturdun. Tommy hayatında ilk kez sekiz saat uyudu.
@@ -1307,7 +1352,7 @@ Kartta düzgün bir el yazısı: "Sandy'ye hoş geldin. Uzun kalmayı düşünü
 Oda numaranı kimseye söylememiştin.
 ? Kartı saklar, sepeti Tommy'nin annesine yollarım. -> hafta_kart ; dost+1 tommy.a+1 ip_kart
 ? Sepeti olduğu gibi konağın kapısına bırakırım. -> hafta_iade ; saygi+1 kane.a-2
-? Şarabı açarım. Bedava şarap bedava şaraptır. -> hafta_sarap ; para+1 kane.a+1
+? Şarabı açarım. Bedava şarap bedava şaraptır. -> hafta_sarap ; kane.a+1
 
 # hafta_kart
 [itiraz] Kartı valize koyarken elin durdu. Ret kâğıdının kopyasını çıkardın, yan yana tuttun. Kurulun okunmayan imzasıyla karttaki "V" aynı elden çıkmıştı.
@@ -1327,6 +1372,8 @@ Konağın kapısını açan olmadı. Ama üst katta bir perde kımıldadı. Erte
 @ch Bölüm 6 | Yol Ayrımı
 @bg motel
 İki ay geçti. Çit onarıldı, kasabanın yarısı adını öğrendi. Ve bir hafta içinde dört ayrı teklif aldın.
+Walt'ın verdiği yevmiyelerden 900 dolar biriktirmiştin.
+@set para+900
 @bg serif
 [veda=tayin] dana: Kadron bu sabah onaylandı. Yıldız iki aydır çekmecede seni bekliyor. Ama bu iki ayda kasabayı gördün. Hâlâ istiyor musun, onu sen söyle.
 [!akademi=kazandi] dana: Yardımcı şerif arıyorum. Akademinin seni neden elediği umurumda değil. Ben kurul değilim, burada imza benim.
@@ -1350,7 +1397,7 @@ walt: Ben yaşlandım. Ortağım ol. Zengin olmazsın ama aç da kalmazsın.
 [adalet=dost] Ryan'a yazdın. Cevap hemen geldi: "Hangisini seçersen seç, bana indirim yap."
 Sabaha kadar uyumadın. Gün doğarken kararını vermiştin.
 ? Yıldızı takarım. Hayalim buydu. -> polis1 ; is=polis vicdan+1 dana.g+2 silas.g-1
-? Simon'un kapısını çalarım. Kurallar bana ne verdi ki? -> illegal1 ; is=illegal para+2 silas.g+2 dana.g-2
+? Simon'un kapısını çalarım. Kurallar bana ne verdi ki? -> illegal1 ; is=illegal para+800 silas.g+2 dana.g-2
 ? Büronun tozunu alırım. Adalete son bir şans. -> avukat1 ; is=avukat vicdan+1 vera.g+1
 ? Walt'la el sıkışırım. Toprak yalan söylemez. -> ciftci1 ; is=ciftci dost+1 walt.a+2 june.a+1
 
@@ -1445,11 +1492,13 @@ june(mutlu): Kötü bir şerif olacaksın. Çok yumuşaksın. İyi bir şey bu, 
 
 # polis2
 @bg serif
+Maaşın düzenli yatıyordu. Kirayı ödedikten sonra kenara 1.000 dolar koymuştun.
+@set para+1000
 Bir akşam masanda bir zarf buldun. Beş bin dolar. Altında bir not: "Depo devriyesi yorucu olmalı. V. Kane."
 [kopya] Kâğıdın arkasında ikinci bir satır vardı: "Sınav sorularını beğenmiş miydiniz?" Bunu yalnızca Brandt bilebilirdi. Ve kurulda oturan biri.
 dana: Bana da gelmişti bir tane. On yıl önce. Geri gönderdim, tekerleklerimi kestiler.
 ? Zarfı delil torbasına koyarım. -> polis2_delil ; vicdan+2 delil dana.g+2
-? Zarfı cebime atarım. Bu parayı bana borçlular. -> polis2_al ; para+3 vicdan-2 rusvet iz:sir
+? Zarfı cebime atarım. Bu parayı bana borçlular. -> polis2_al ; para+5000 vicdan-2 rusvet iz:sir
 ? Kane'e gidip zarfı masasına bırakırım. -> polis2_geri ; saygi+2 dana.a+1 kane.a-2
 
 # polis2_delil
@@ -1482,8 +1531,8 @@ Suç hayatın dört yüz tekerlek gravyerle başladı. Üçüncü ayda işler pe
 Bir gece şoför direksiyonda kaldı. Yaşlıydı, elleri havadaydı, titriyordu.
 sofor(uzgun): Evde torunum bekliyor. Kamyonu alın, beni bırakın.
 ? "Kimse zarar görmeyecek." Sakinleştiririm. -> illegal1_sakin ; saygi+2 vicdan+1 silas.g+2
-? Bağırır, korkuturum. İş hızlı bitsin. -> illegal1_sert ; para+2 vicdan-1 silas.g-2
-? Kamyonu bırakır, adamı evine götürürüm. -> illegal1_birak ; vicdan+2 para-1 silas.a+1 iz:yardim
+? Bağırır, korkuturum. İş hızlı bitsin. -> illegal1_sert ; para+600 vicdan-1 silas.g-2
+? Kamyonu bırakır, adamı evine götürürüm. -> illegal1_birak ; vicdan+2 para-200 silas.a+1 iz:yardim
 
 # illegal1_sakin
 Adama su verdin, yükü aldın. Ertesi hafta onu barda gördün. Sana kahve ısmarladı.
@@ -1514,7 +1563,7 @@ Kalbini göğsünde hissettin. Kendi kalbin miydi, onunki miydi, ayırt edemedin
 vera(kizgin): Barımı bu işe sokma demiştim Simon'a. Bir borcum daha oldu, bu sefer kendime.
 ? "Borç bende. Nasıl ödeyeyim?" -> yakin_illegal1b ; vera.r+2 vera.a+2 iz:soz
 ? "Bir daha seni tehlikeye atmam." -> yakin_illegal1b ; vera.g+3 vera.r+1 vicdan+1 iz:soz
-? Kasayı barda bırakır, payını veririm. -> yakin_illegal1b ; para+1 vera.a+1 vera.q+2 vicdan-1
+? Kasayı barda bırakır, payını veririm. -> yakin_illegal1b ; para+400 vera.a+1 vera.q+2 vicdan-1
 
 # yakin_illegal1b
 [s_bar_kavga] vera(mutlu): Aynanın parası, mahzenin kirası. Sen bana ömür boyu borçlusun.
@@ -1524,6 +1573,8 @@ Cumartesileri bulaşık yıkadın. En kötü bardakları bile iki kez kuruladı,
 
 # illegal2
 @bg garaj
+Simon payını her cuma zarfla veriyordu. Kenarda 1.600 dolar birikmişti.
+@set para+1600
 Dana seni kenara çekti. Elinde fotoğraflar vardı. Hepsinde sen vardın.
 dana: Derdim sen değilsin, Kane. Bana içeriden bilgi ver, bu fotoğrafları yakayım.
 Aynı akşam Simon sana bir anahtar uzattı. Garajın yedek anahtarı. Bunu daha önce kimseye vermemişti.
@@ -1531,7 +1582,7 @@ Babanın sözünü duydun: Kilidi güvenli yapan, anahtarı kime verdiğin.
 [kilit=kapali] Sen çocukken iki anahtarı da kendine saklamıştın. Karşındaki adam bunu yapmıyordu.
 ? Dana'ya hayır derim. Dost dediğime ihanet etmem. -> illegal2_sadik ; dost+2 saygi+1 sadik silas.g+3 dana.g-2
 ? Dana'yla gizlice anlaşırım. Hedef sadece Kane. -> illegal2_kostebek ; vicdan+1 kostebek dana.g+2 iz:sir iz:ihanet
-? Fotoğrafları Simon'a gösterir, payımı artırırım. -> illegal2_pay ; para+3 vicdan-1 hirs silas.g-2 silas.a-1
+? Fotoğrafları Simon'a gösterir, payımı artırırım. -> illegal2_pay ; para+1500 vicdan-1 hirs silas.g-2 silas.a-1
 
 # illegal2_sadik
 dana: Pişman olacaksın.
@@ -1558,7 +1609,7 @@ tommy: Alacaklılar gelince "yok" derim. Çok inandırıcı derim.
 Hâkim sana baktı. Boğazın kurudu. Sonra babanın sesini duydun: Zor olanı söyle.
 ? Suçu kabul eder, nedenini anlatırım. -> avukat1_durust ; vicdan+2 tommydost tommy.g+2 iz:yardim
 ? Delildeki usul hatasından davayı düşürürüm. -> avukat1_usul ; saygi+2 tommydost tommy.g+2 iz:yardim
-? Savcıyla kapı arkasında pazarlık yaparım. -> avukat1_pazarlik ; para+1 dost-1 tommyhapis tommy.g-3 tommy.a-2
+? Savcıyla kapı arkasında pazarlık yaparım. -> avukat1_pazarlik ; para+500 dost-1 tommyhapis tommy.g-3 tommy.a-2
 
 # avukat1_durust
 Salon sessizdi. Hâkim dosyayı kapattı.
@@ -1599,10 +1650,12 @@ Ertesi akşam yine geldi. Sonraki akşam da. Büronun ikinci sandalyesi artık o
 
 # avukat2
 @bg buro
+Müvekkiller geç ödüyordu ama ödüyordu. Kenara 1.000 dolar koymuştun.
+@set para+1000
 Kane kapıdan girince odanın havası değişti. Masana bir çek bıraktı. Üzerinde sıfırlar vardı.
 kane: Çiftçiler beni su için dava edecek. Seni istiyorlar. Ben de seni istiyorum. Ben daha çok ödüyorum.
-? Çeki yırtarım. Çiftçilerin avukatıyım. -> avukat2_yirt ; vicdan+2 para-1 delil walt.g+2 june.g+2 kane.a-3
-? Çeki alırım. İdealler kira ödemiyor. -> avukat2_al ; para+4 vicdan-2 rusvet walt.g-3 june.g-3 vera.g-1 kane.a+2 iz:ihanet
+? Çeki yırtarım. Çiftçilerin avukatıyım. -> avukat2_yirt ; vicdan+2 delil walt.g+2 june.g+2 kane.a-3
+? Çeki alırım. İdealler kira ödemiyor. -> avukat2_al ; para+6000 vicdan-2 rusvet walt.g-3 june.g-3 vera.g-1 kane.a+2 iz:ihanet
 ? "Düşüneyim" der, onu konuştururum. -> avukat2_konus ; saygi+1 delil kane.a-1
 
 # avukat2_yirt
@@ -1664,10 +1717,12 @@ june(mutlu): Yüzün kıpkırmızı. Güneş daha doğmadı bile.
 
 # ciftci2
 @bg ciftlik_gece
+Walt yevmiyeni hiç aksatmadı. Kenara 900 dolar koymuştun.
+@set para+900
 Kane bu kez yalnız geldi. Şapkası elindeydi.
 kane: Walt ölünce borçları sana kalacak. Bana şimdi sat, zengin git. Kimse seni suçlamaz.
 ? "Bu toprak satılık değil." -> ciftci2_hayir ; vicdan+1 saygi+1 walt.a+1 kane.a-1
-? Walt'a söylemeden ön anlaşma imzalarım. -> ciftci2_sat ; para+4 dost-1 vicdan-1 rusvet kane.a+1 iz:sir iz:ihanet
+? Walt'a söylemeden ön anlaşma imzalarım. -> ciftci2_sat ; para+6000 dost-1 vicdan-1 rusvet kane.a+1 iz:sir iz:ihanet
 ? Teklifi masada Walt ve June'a okurum. -> ciftci2_anlat ; dost+1 vicdan+1 walt.g+3 june.g+2
 
 # ciftci2_hayir
@@ -1702,8 +1757,8 @@ Onları görünce bir şeyin eksik olduğunu, ancak tamamlanınca anladın.
 [amilakapi mavi=uzak] amila(mutlu): İki yıl dedim ama iki yıl çok uzunmuş. Üç günlüğüne geldim. Yüzüne bakmaya.
 [amilakapi mesaj=yok] amila: Bu arada, mesajıma cevap vermedin. Kızmadım. Yalnız bir hafta telefonumun sesini açık bıraktım, bil diye söylüyorum.
 [amilakapi] @set amilageldi
-[amilakapi !ilk=logan] Bileğinde bir saç lastiği vardı. Yıllar önce lavaboda unuttuğun lastik.
-[amilakapi ilk=logan] Bileğinde bir saç lastiği vardı. Seninkiydi. Yıllar önce lavaboda unuttuğun lastik.
+[amilakapi !amiladost !ilk=logan] Bileğinde bir saç lastiği vardı. Yıllar önce lavaboda unuttuğun lastik.
+[amilakapi !amiladost ilk=logan] Bileğinde bir saç lastiği vardı. Seninkiydi. Yıllar önce lavaboda unuttuğun lastik.
 @off
 Orkestra yavaş bir parçaya geçti. Bütün kasaba ortaya çıktı.
 [yemin] Amila'dan sonra kendine ettiğin yemin geldi aklına: Bir daha kimseye âşık olmayacaktın.
@@ -1742,10 +1797,12 @@ daniel(mutlu): Bütün gün insanlara "geçecek" diyorum. Bunu bugün ilk kez ke
 @muzik ask
 [mavi=aldatti] amila: Bunu hak etmiyorum.
 [mavi=aldatti] ben: Hak etmek değil bu. Denemek.
-[!mavi=aldatti] amila(mutlu): Çamaşırhaneyi hatırlıyor musun? Makine sıkmaya geçmişti.
-[!mavi=aldatti] ben: Hiçbir şey duymamıştım. Hâlâ duymuyorum.
+[!mavi=aldatti !amiladost] amila(mutlu): Çamaşırhaneyi hatırlıyor musun? Makine sıkmaya geçmişti.
+[!mavi=aldatti !amiladost] ben: Hiçbir şey duymamıştım. Hâlâ duymuyorum.
+[amiladost] amila(mutlu): Bir akşam çamaşırhanede seni öpecektim. "Arkadaş kalalım" demiştin. Şimdi dansa kaldırdın. Kafam karıştı.
+[amiladost] ben: Benimki de.
 [mavi=uzak] amila: Sözleşmeyi bozdum. İki yılı bekleyemedim. Duvarımı göster bana.
-amila(uzgun): Bu kez kaçmayacağım. Sen de susup içine kapanma. Bir şey olursa bana söyle.
+[!amiladost] amila(uzgun): Bu kez kaçmayacağım. Sen de susup içine kapanma. Bir şey olursa bana söyle.
 Ryan uzaktan sana baktı, kaşını kaldırdı, sonra başını salladı.
 -> ask_soru
 
@@ -1782,7 +1839,8 @@ Işıklar tek tek sönmeye başladı. Orkestra toplanıyordu ama {sev} hâlâ ka
 [ask=vera] vera: Dans bitti. Yarın gündüz gözüyle de yanımda duracak mısın, yoksa bu gecelik miydi?
 [ask=daniel] daniel: Ben işaretlerden anlamam, açık sorayım. Biz şimdi neyiz?
 [ask=amila mavi=uzak] amila: İki yıl telefonda konuştuk. Şimdi karşındayım. Hâlâ sevgili miyiz?
-[ask=amila !mavi=uzak] amila: Bir dansla barışmış sayılmayız. Yeniden denemek istiyor musun? Bunu senden duymam lazım.
+[ask=amila amiladost] amila: Yıllar önce "arkadaş kalalım" demiştin. Şimdi ne diyorsun?
+[ask=amila !mavi=uzak !amiladost] amila: Bir dansla barışmış sayılmayız. Yeniden denemek istiyor musun? Bunu senden duymam lazım.
 ? "Sevgilim ol. Kimseden saklamayalım." -> ask_evet ; yavas=tamam sev.r+3 guven+2
 ? "Senden hoşlanıyorum ama acele etmeyelim." -> ask_yavas ; yavas=evet sev.r+1 sev.s+1
 ? "Güzel bir danstı. Arkadaş kalalım." -> ask_arkadas ; sev.r-4 sev.s+1
@@ -1791,7 +1849,8 @@ Işıklar tek tek sönmeye başladı. Orkestra toplanıyordu ama {sev} hâlâ ka
 [ask=june] june(mutlu): Söyledin, duydum. Geri alamazsın.
 [ask=vera] vera(mutlu): Yarın bütün kasaba bunu konuşur. Konuşsunlar. Bara müşteri gelir.
 [ask=daniel] daniel(mutlu): Evet. Yani tamam. Yani evet. Bir kere söylesem yeterdi, değil mi?
-[ask=amila] amila(mutlu): Tamam. Ama bu kez canımızı sıkan her şeyi konuşacağız. Söz mü?
+[ask=amila amiladost] amila(mutlu): Yıllar sürdü ama söyledin. Tamam. Evet.
+[ask=amila !amiladost] amila(mutlu): Tamam. Ama bu kez canımızı sıkan her şeyi konuşacağız. Söz mü?
 Elini tuttun. Meydandan herkesin önünde, el ele geçtiniz.
 -> flort_hesap
 
@@ -1865,7 +1924,7 @@ ben: Baksınlar.
 @bg kasaba_gece
 Panayırın sonunda Ryan'ı kaldırımda tek başına buldun. İlk kez şaka yapmıyordu.
 ryan(uzgun): İşimi kaybettim. Borca girdim. Yanlış adamlara. Samuel bilmiyor.
-? Neyim varsa veririm. -> borc_ver ; dost+2 para-2 ryandost ryan.g+3 ryan.a+2 iz:yardim ; para>=2
+? "Al, 1.500 dolar. Kenarda duruyordu." -> borc_ver ; dost+2 para-1500 ryandost ryan.g+3 ryan.a+2 iz:yardim ; para>=1500
 ? Samuel'i çağırırım. Bunu üçümüz çözeriz. -> borc_uc ; dost+1 vicdan+1 ryandost ryan.g+2 ryan.a+2 samuel.g+2 iz:yardim
 ? "Şu an kendi derdim bana yeter." -> borc_yok ; dost-2 ryankus ryan.g-6 ryan.a-5 samuel.a-1 iz:ihanet
 
@@ -2275,9 +2334,9 @@ Walt cebinden bir elma çıkardı, bıçağıyla ortadan böldü. Büyük yarıs
 Ertesi hafta garajın kapısında bir çocuk bekliyordu. On altısında ya var ya yoktu. Ayakkabısının altı bantlıydı.
 "İş istiyorum," dedi. "Ne iş olursa. Annem hasta."
 silas: Ben de bu kapıda böyle beklemiştim. Bana "gel" dediler. Keşke "git" deselerdi. Sen söyle.
-? Cebimdeki parayı veririm. "Al, eve git. Buraya bir daha gelme." -> illegal4_yolla ; vicdan+2 para-1 silas.g+2 iz:yardim
+? Cebimdeki parayı veririm. "Al, eve git. Buraya bir daha gelme." -> illegal4_yolla ; vicdan+2 para-200 silas.g+2 iz:yardim
 ? Tamir işini öğretirim. Geceleri değil, sadece gündüzleri. -> illegal4_ogret ; dost+1 saygi+1 silas.a+2
-? Kane'in kamyonlarını gözlesin diye para veririm. -> illegal4_goz ; para+1 vicdan-2 silas.g-1
+? Kane'in kamyonlarını gözlesin diye para veririm. -> illegal4_goz ; para+400 vicdan-2 silas.g-1
 
 # illegal4_yolla
 Parayı iki kere saydı. Sonra yarısını geri uzattı. "Bu kadarı yeter ilaca."
@@ -2354,7 +2413,7 @@ kane: İyi konuştun. İki aylık maaş. Ben o parayı bir öğle yemeğinde bı
 kane: Kanunu sevdiğini görüyorum. Ben de severim. Kanun, tarlanın çevresindeki çit gibidir. Küçük hayvanı içeride tutar.
 ? "Bir gün o sandalyede sen oturacaksın." -> avukat4_koridor ; saygi+1 koridor=sen
 ? "Bu kahvenin suyu hangi kuyudan?" -> avukat4_koridor ; vicdan+1 saygi+1 koridor=su kane.q+1
-? Elini sıkarım. Herkes bize bakıyor. -> avukat4_koridor ; para+1 saygi-1 koridor=el
+? Elini sıkarım. Herkes bize bakıyor. -> avukat4_koridor ; saygi-1 koridor=el
 
 # avukat4_koridor
 [koridor=sen] kane(mutlu): Babana da bir sandalye göstermiştim. O oturmadı. Bakalım sen oturtabilecek misin?
@@ -2370,8 +2429,8 @@ Bin iki yüz kilo yüklemiştiniz. Kantar dokuz yüz gösterdi.
 walt(kizgin): Yirmi yıldır böyle tartar. Herkes bilir, herkes susar.
 june: Susmayalım o zaman.
 ? Hurdalıktan eski bir kantar alır, kendimiz kurarız. -> ciftci4_kantar ; saygi+1 dost+1 june.a+1 walt.s+1
-? Dokuz yüz kiloya razı olurum. Paraya bugün ihtiyacımız var. -> ciftci4_razi ; para+1 saygi-1
-? Satmam. Mısırı meydanda bedava dağıtırım. -> ciftci4_bedava ; vicdan+2 para-1 dost+1 iz:yardim
+? Dokuz yüz kiloya razı olurum. Paraya bugün ihtiyacımız var. -> ciftci4_razi ; para+900 saygi-1
+? Satmam. Mısırı meydanda bedava dağıtırım. -> ciftci4_bedava ; vicdan+2 para-300 dost+1 iz:yardim
 
 # ciftci4_kantar
 Kantar paslıydı, ibresi takılıyordu. June bir geceyi altında geçirdi. Sabah çenesinde yağ, yüzünde gülümseme vardı.
@@ -2519,7 +2578,7 @@ silas: Kane bu gece ikimizi de bitirmeye geliyor. Bana yıllardır herkes akıl 
 Kasa açıldı. İçinde bir ömürlük para vardı. Sonra sirenler başladı. Simon'un bacağı yaralıydı.
 silas(uzgun): Koş. Ben yaşayacağımı yaşadım.
 ? Simon'u sırtlarım. Dostumu bırakmam. -> son_hapis ; son=hapis dost+2
-? Parayı alır, kaçarım. -> son_kral ; son=kral para+4 vicdan-2
+? Parayı alır, kaçarım. -> son_kral ; son=kral para+20000 vicdan-2
 
 # son_saygin
 @bg kasaba
@@ -2569,7 +2628,7 @@ Kane'in tehdidinden beş saat sonra karar duruşması başladı. Sandy halkı Ka
 ? Babamın defterini delil olarak sunarım. -> son_adalet ; son=adalet ; defter
 ? Ses kaydını ve su raporunu sunar, tanıkları konuştururum. -> son_adalet ; son=adalet ; delil vicdan>=11
 ? Taraf değiştiririm. Kane'in dosyalarını masaya koyarım. -> avukat_doner ; vicdan+2 ; rusvet
-? Kane'in uzlaşma teklifini kabul ederim. -> son_seytan ; son=seytan para+3
+? Kane'in uzlaşma teklifini kabul ederim. -> son_seytan ; son=seytan para+15000
 ? Duruşma bitmeden Kane'in arabasının yanında beklerim. -> son_kan ; son=kan
 
 # avukat_doner
@@ -2610,7 +2669,7 @@ Kane tehdidini o gün yerine getirdi. Sahibi olduğu banka çiftliğin bütün b
 ? Birliği toplarım. On iki aile borcu birlikte öder. -> son_toprak ; son=toprak ; birlik !rusvet
 ? Birikimimi ve dostlarımın yardımını masaya koyarım. -> son_toprak ; son=toprak ; dost>=11 !rusvet
 ? June'a ön anlaşmayı itiraf eder, onunla savaşırım. -> ciftci_itiraf ; vicdan+2 ; rusvet
-? İmzalarım. Yoruldum. -> son_kuyu ; son=kuyu para+3
+? İmzalarım. Yoruldum. -> son_kuyu ; son=kuyu para+15000
 ? Tüfeği alır, Kane'in evine yürürüm. -> son_kan ; son=kan
 
 # ciftci_itiraf
@@ -2692,7 +2751,7 @@ clara(uzgun): Sözünü sen tuttun.
 [ask=june son=kan] June kapısını bir hafta açık bıraktı. Sonra kapattı.
 [ask=vera son=kan] Mady taburen için kimseye izin vermiyor. Geri gelmeyeceğini de biliyor.
 [ask=daniel son=kan] Daniel telefonunu hâlâ sessize almıyor. Belki ararsın diye.
-[ask=amila son=kan] Amila bu kez terk eden taraf değildi. Bunun nasıl bir his olduğunu öğrendi.
+[ask=amila son=kan !amiladost] Amila bu kez terk eden taraf değildi. Bunun nasıl bir his olduğunu öğrendi.
 [!ask=yok !ask=bitti son=kral] {sev} bir sabah not bırakmadan gitti. Peşinden adam göndermedin. Bu, yaptığın son iyi şeydi.
 [!ask=yok !ask=bitti son=kirli] {sev} yıldızına baktı, sonra sana. İkisini de tanımadı.
 [!ask=yok !ask=bitti son=seytan] {sev} karar günü salondaydı. Çıkarken seni beklemedi.
@@ -2701,8 +2760,8 @@ clara(uzgun): Sözünü sen tuttun.
 [seattle=git !ask=amila] Amila Seattle'dan bir kartpostal yolladı. Kocaman bir duvar, en üstte senin istediğin balina.
 [amilabekler ask=yok|bitti !son=kan !son=kuyu !son=montana !son=hapis] Amila duvardaki boşluğu doldurmadı. Her akşam geçerken "Hâlâ boş," diyorsun. "Hâlâ bekliyor," diyor.
 [seattle=kal ask=june|vera|daniel] Amila gitti sonunda. {sev} mavi bir şey gördüğünde sana bakıyor. Sen başka yere bakıyorsun.
-[s_mavi_duvar !ask=amila !mavi=aldatti] Amila'nın duvarı kasabanın kartpostalı oldu. Köşesinde imzası duruyor: küçük bir balina.
-[s_mavi_duvar !ask=amila mavi=aldatti] Amila duvarı bitirdi ve gitti. Boyası solmadı. Siz de artık solsun istemiyorsunuz.
+[s_mavi_harf !ask=amila !mavi=aldatti] Amila'nın duvarı kasabanın kartpostalı oldu. Köşesinde imzası duruyor: küçük bir balina.
+[s_mavi_harf !ask=amila mavi=aldatti] Amila duvarı bitirdi ve gitti. Boyası solmadı. Siz de artık solsun istemiyorsunuz.
 [biraktin=june] June sokakta selam veriyor. Durup konuşmuyor.
 [biraktin=vera] Mady kahveyi hâlâ dolduruyor. İki dolar. Artık indirim yok.
 [biraktin=daniel] Daniel reçeteni yazarken gözlerine bakmıyor. Yazısı ilk kez okunuyor.
@@ -2750,6 +2809,7 @@ clara(uzgun): İkisini de aynı kasaba aldı benden. İkisi de doğru olanı yap
 
 # lise
 [okul=yuzlesti] Cole özür dilemedi. Ama o günden sonra insanlar sana bir şey anlatırken seslerini alçalttı. Sır tutacağını anlamışlardı.
+[okul=anlatmadi] Cole yıl sonuna kadar her öğlen yanına oturdu. Babanı hiç sormadı. Bazen arkadaşlık buydu.
 [okul=sustu] O yıl kimseye bir şey anlatmadın. Soran da olmadı. Kolaydı, biraz da ıssız.
 [okul=anladi] Cole şaşırdı. Yıllar sonra bile sana selam verirken gözünü yere indirdi.
 @bg montana_kis
@@ -2854,6 +2914,8 @@ Ryan yine de pizza kutusunun kapağına bir şey yazdı: "Kimse kimseyi kaybetme
 [kyle=dost] Kyle kısa sürede dördüncünüz oldu. Taşınırken kamyonet buldu, hastalanınca ilaç getirdi. Ona da "dostum" dedin.
 [kyle=uzak] Kyle bir iki kez daha uğradı, sonra başka bir masa buldu.
 Dördüncü yıl kütüphanede gece vardiyası aldın. Her salı aynı kişi kapanıştan beş dakika önce geliyordu. Saçları maviydi, seninkiyle aynı mavi.
+Aldığın paranın bir kısmını kenara koyuyordun. Yaz gelene kadar 400 dolar biriktirdin.
+@set para+400
 amila: Fotokopi makinesi benden nefret ediyor. Sende bir çözümü vardır.
 ben: Fişe takılı değil.
 amila(mutlu): Demek nefret değilmiş, ilgisizlikmiş. Bu daha kötü.
@@ -2885,7 +2947,39 @@ samuel(mutlu): Normalde buna kızardım.
 [tepki=amila_tani3] amila: Tamam. Kapıyı kapattın. Ben eşikte otururum, acelem yok.
 @bg camasirhane
 @muzik ask
-İlk öpücük bir çamaşırhanede oldu, makine sıkmaya geçtiği sırada. İkiniz de gürültüden bir şey duymadınız ve aynı anda güldünüz.
+Bir akşam çamaşırhanede yan yana oturuyordunuz. Makine sıkmaya geçti. Amila yüzünü sana çevirdi ve bekledi.
+? Onu öperim. -> amila_opucuk ; amila.r+2
+? "Dur. Senden hoşlanıyorum ama önce konuşalım." -> amila_konus ; amila.g+2 vicdan+1
+? Geri çekilirim. "Arkadaş kalalım." -> amila_arkadas ; mavi=dost amiladost amilakapi amila.r-3 amila.s+1
+
+# amila_konus
+amila: Makinenin sesini bastırarak mı konuşacağız? Peki. Sen beni nasıl görüyorsun? Arkadaşın mıyım, sevgilin mi?
+? "Sevgilim ol." -> amila_opucuk ; amila.r+2 amila.g+1
+? "Arkadaşım. Seni kaybetmek istemiyorum." -> amila_arkadas ; mavi=dost amiladost amilakapi amila.r-2 amila.g+1
+
+# amila_arkadas
+amila(uzgun): Tamam. Arkadaş. Bunu şimdi duymam daha iyi.
+@bg kutuphane
+İki hafta kütüphaneye uğramadı. Üçüncü salı geldi ve masana bir kahve bıraktı.
+amila(mutlu): Arkadaşlar kahve getirir. Kural bu. Haftaya sıra sende.
+Son sınıfta bir cuma ilk sergisi açılıyordu. Aynı gün polis akademisi hazırlık kursunun deneme sınavı vardı.
+? Sergiye giderim. -> amila_arkadas2 ; amila.a+3 amila.g+1 sergi=gitti
+? Sınava girer, sergiye sonra uğrarım. -> amila_arkadas2 ; akd+2 amila.a-1 sergi=gec
+? Önceden söylerim: "Sınavım var, gelemem." -> amila_arkadas2 ; akd+2 vicdan+1 amila.g+1 sergi=soyledi
+
+# amila_arkadas2
+[sergi=gitti] @bg galeri
+[sergi=gitti] amila(mutlu): Geldin! Şu tabloya bak. Çitin yanındaki sensin. Arkadaşlarımı da çizerim ben.
+[sergi=gec] @bg galeri
+[sergi=gec] amila: Kapanışa beş dakika var. Neyse, geldin. En sevdiğin tabloyu söyle, çabuk.
+[sergi=soyledi] amila: Söylemen iyi oldu. Sana resimlerin fotoğrafını çektim. Hepsinde Ryan var, çerçeveye girip durdu.
+O yıl çabuk geçti. Ryan, Samuel, Amila ve sen aynı masada ders çalıştınız. Aranızda söylenmemiş bir şey kalmadı.
+-> mezuniyet
+
+# amila_opucuk
+@bg camasirhane
+@muzik ask
+İlk öpücüğünüz makinenin gürültüsünde oldu. İkiniz de hiçbir şey duymadınız ve aynı anda güldünüz.
 @bg yurt
 @muzik ask
 Bir ay sonra yağmurlu bir geceydi. Ryan ile Samuel hafta sonu için şehir dışına çıkmıştı. Oda ilk kez yalnız ikinizindi.
@@ -2912,9 +3006,10 @@ Yağmur cama vuruyordu. İkiniz de yere bakıp güldünüz.
 # logan_bekle
 @kisi yok
 O gece giyinik uyudunuz. Kolu altında uyuştu, sabaha kadar söylemedi.
-İki hafta sonra yine yağdı. Bu kez kapıyı sen çaldın. Saçların sırılsıklamdı, kararın kuruydu.
-ben: Artık istiyorum. Korkuyorum da. İkisi bir arada oluyormuş.
--> logan_an
+İki hafta sonra yine yağdı. Bu kez kapıyı sen çaldın. Saçların sırılsıklamdı.
+amila: Islanmışsın. Gir içeri. Bir şey mi oldu?
+? "Artık istiyorum. Korkuyorum da." -> logan_an ; amila.r+2
+? "Hayır. Yalnız yanında uyumak istedim." -> amila_acele ; amila.g+2
 
 # logan_an
 @bg yurt
@@ -2953,8 +3048,15 @@ amila: O zaman bir gün gidersem kaybeden ben olurum. Bunu biliyorum. Unutmam.
 @kisi yok
 O gece giyinik uyudunuz. Başı göğsündeydi. Yağmuru dinlediniz, o arada bir kalbini sayıp yanlış çıktığını iddia etti.
 İki hafta sonra yine yağdı. Bu kez kapıyı o çaldı. Saçları sırılsıklamdı, gözleri kararlıydı.
-amila(mutlu): Bekledin. Sormadın bile. Artık korkmuyorum. Yani korkuyorum ama istiyorum.
--> amila_an
+amila(mutlu): Bekledin. Sormadın bile. Artık korkmuyorum. Yani korkuyorum ama istiyorum. Sen istiyor musun?
+? "İstiyorum." Kapıyı arkamızdan kapatırım. -> amila_an ; amila.r+2
+? "Ben daha hazır değilim." -> amila_acele ; amila.g+2 vicdan+1
+
+# amila_acele
+@bg yurt
+amila: Tamam. Acelemiz yok ki. Kay biraz, yastığın yarısı benim.
+Yağmur sabaha kadar sürdü. Yan yana uyudunuz. O yıl acele etmediniz, bundan da hiç söz etmek zorunda kalmadınız.
+-> amila_ev
 
 # amila_ilk
 [ilkgece=ikimiz] amila(saskin): Sen de mi? Bunca zamandır bilmiş bilmiş konuşan sen?
@@ -3009,8 +3111,36 @@ amila(uzgun): Kaybetmedim ben. Sana verdim. Bir gün gidersen kaybeden sen olurs
 [ilksoz=agladi ilk=logan] Babandan beri kimsenin önünde ağlamamıştın. O gece bir daha sormadı. Gözlerini gömleğinin koluyla sildi.
 [ilksoz=dugme] amila(mutlu): Dünyanın en ucuz yüzüğü. Bunu saklayacağım, haberin olsun.
 Sabah saçları yastığındaydı ve ilk kez hiçbir yere yetişmek istemiyordun. İki mavi birbirine karışmıştı, hangisi kimin belli değildi.
+-> amila_ev
+
+# amila_ev
+@bg yurt
+Altıncı ay Amila elinde bir ilanla geldi.
+amila: Küçük bir ev. Duvarları gri, mutfağı var. Birlikte tutalım mı?
+? "Tutalım." -> amila_ev2 ; ilgi+1 amila.r+1
+? "Daha erken. Ben yurtta kalayım." -> amila_evsiz ; saygi+1 amila.r-1
+
+# amila_evsiz
 @bg ev_gri
-Altıncı ay küçük bir ev tuttunuz. Duvarları griydi.
+amila: Peki. Ben tutuyorum ama. Anahtarın biri sende dursun.
+O yıl yurtla o ev arasında gidip geldin. Önce her akşam, sonra hafta sonları, sonra yalnız pazarları.
+amila(uzgun): Anahtarı hiç kullanmadın. Kapıyı hep çaldın, misafir gibi. Biz ne yapıyoruz?
+? "Haklısın. Yarın eşyalarımı getiriyorum." -> amila_ev2 ; amila.g+2 ilgi+1
+? "Seni seviyorum ama arkadaş kalsak daha iyi." -> amila_evsiz2 ; mavi=dost amilakapi akd+1 amila.r-2 amila.g+1
+? "Ayrılalım." -> amila_evsiz2 ; mavi=ayrildi akd+1 amila.r-3
+
+# amila_evsiz2
+@muzik veda
+[mavi=dost] amila(uzgun): Arkadaş. Bunu öğrenmem biraz sürer. Ama öğrenirim.
+[mavi=ayrildi] amila(uzgun): Bunu bu kadar kısa söylemene kızmalıyım. Kızamıyorum bile.
+Anahtarı masaya bıraktın. Kapıda bir kere sarıldınız, sonra o kapıyı kapattı.
+@bg yurt
+O gece yurda yürüyerek döndün. Ryan bir şey sormadı, yatağının ucuna oturdu. Samuel çorba ısıttı.
+-> mezuniyet
+
+# amila_ev2
+@bg ev_gri
+Eve taşındınız. İlk akşam yerde, kutuların arasında yemek yediniz.
 amila: Söz ver. Bir gün bu duvarı maviye boyayacağız. Kiracıyız diye korkmadan.
 ? "Söz." Ve ciddiyim. -> la_ask2 ; soz vicdan+1 ilgi+1 amila.r+2 iz:soz
 ? "Bu renge boyacı bulamayız." -> la_ask2 ; dost+1 amila.a+1
@@ -3152,6 +3282,7 @@ Ekranın ışığı tavana vuruyordu. Kimse senden bir şey yapmanı istemiyordu
 
 # amila_kutu
 [ask=amila] -> yildonumu
+[kafa<1] -> yildonumu
 @bg ev
 {sev} dolapta yer açıyordu. Eski valizinin astarından katlanmış bir kâğıt düştü.
 Kurşun kalem bir çizim. Çitin yanında oturan biri. Yüzü yoktu ama ellerin çok iyi çizilmişti.
@@ -3162,9 +3293,27 @@ sev: Bunu çizen ne kadar zamanda fark etmiş?
 ? "Eski bir şey. Atabilirsin." -> amila_kutu2 ; guven-1 kafa+1 cizim=at
 ? "İstersen birlikte atalım." -> amila_kutu2 ; guven+2 sev.r+1 kafa-1 cizim=attik
 
+# amila_kutu3
+@bg ev_gece
+{sev} çizimi çöpe attı. Gece su içmeye kalktın. Kâğıt çöpün en üstünde duruyordu, ucu dışarı sarkmıştı.
+? Alırım, düzeltir, dolabın arkasına saklarım. -> yildonumu ; cizim=geri kafa+1 iz:sir
+? Çöpte bırakırım. -> amila_kutu4 ; cizim=atti kafa-1
+? Sabah {seve} anlatırım: "Gece az kalsın geri alıyordum." -> amila_kutu5 ; cizim=itiraf guven+1 vicdan+1
+
+# amila_kutu4
+Suyunu içtin, ışığı kapattın. Sabah çöp boşalmıştı. Bunu fark ettin ama üzülmedin.
+-> yildonumu
+
+# amila_kutu5
+@bg ev
+sev: Az kalsın mı? Almadın mı yani?
+ben: Almadım. Ama baktım.
+sev(mutlu): Bakmak serbest. Söylemen daha güzel.
+-> yildonumu
+
 # amila_kutu2
 [cizim=dogru] {sev} resmi katlamadı. Buzdolabına astı. "Güzel çizilmiş," dedi. "Kızamadım. Kızmak isterdim."
-[cizim=at] Çöpe attı. Gece su içmeye kalktığında kendini çöpün başında buldun. Kâğıdı düzeltip geri koydun. Kimse görmedi.
+[cizim=at] -> amila_kutu3
 [cizim=attik] Lavaboda yaktınız. Balina en son yandı. İkiniz de bir şey söylemediniz ama o gece daha yakın uyudunuz.
 -> yildonumu
 
@@ -3172,6 +3321,7 @@ sev: Bunu çizen ne kadar zamanda fark etmiş?
 [lydiagece !ask=yok !s_yasak_davet] -> yasak_davet
 [ask=amila] -> hesap
 [ask=yok] -> hesap
+[!amilayakin] -> hesap
 @bg duvar_gece
 O gece yağmur başladı. Boyanın akacağını düşündün. Ayakların seni duvara götürdü, sen götürmedin.
 Amila iskelenin altında naylon germeye çalışıyordu. Tek kelime etmeden öbür ucundan tuttun.
@@ -3240,7 +3390,7 @@ Masada bir kamyoncu, bir rahibe ve Tommy vardı. Rahibe herkesi soydu.
 tommy(uzgun): Annemin ilaç parasıydı. Yarısı. Tamam, hepsi.
 ? Kazandığımı ona veririm. -> aksam_don ; dost+1 vicdan+1 tommy.a+2 iz:yardim
 ? "Kumar masasına ilaç parası konmaz." -> aksam_don ; saygi+1 tommy.g+1 tommy.a-1
-? Rahibeyle çift ya da hiç oynarım. -> aksam_rahibe ; para+1 tommy.a+1
+? Rahibeyle çift ya da hiç oynarım. -> aksam_rahibe ; para+150 tommy.a+1
 
 # aksam_rahibe
 Rahibe kartlarına baktı, haç çıkardı ve blöf yaptı. Gördün. Parayı Tommy'nin önüne ittin, çoğunu.
@@ -3318,6 +3468,8 @@ ben: Çok.
 
 # polis3
 @bg serif
+O ay fazla mesai yazdın. Maaşına 1.200 dolar eklendi.
+@set para+1200
 Telsiz gece 03.00'te cızırdadı. Kasabanın çıkışında bir ev, bağıran bir adam, içeride iki çocuk.
 dana: Ben yirmi dakika uzaktayım. Tek başınasın.
 @bg kasaba_gece
@@ -3376,11 +3528,13 @@ Tüfekli adamın evinden döndüğün gece ellerin hâlâ titriyordu. Eve gitmed
 
 # illegal3
 @bg yol_gece
+O ay iki yük sorunsuz gitmişti. Payına 1.500 dolar düştü.
+@set para+1500
 Kane'in adamları yolu kapattı. Farlar yüzünüze vurdu. Simon'un eli torpido gözüne gitti.
 silas: Altı kişiler. Biz ikiyiz. Fikrin var mı?
 ? İner, konuşurum. Onlar da maaşını alamıyor. -> illegal3_konus ; saygi+2 vicdan+1 silas.g+2
-? Gaza basarım. -> illegal3_gaz ; saygi+1 para+1 silas.a+2
-? Yükü bırakır, geri döneriz. -> illegal3_don ; para-1 dost+1 silas.a+2
+? Gaza basarım. -> illegal3_gaz ; saygi+1 para+800 silas.a+2
+? Yükü bırakır, geri döneriz. -> illegal3_don ; para-300 dost+1 silas.a+2
 
 # illegal3_konus
 ben: Kane size üç aydır ödemiyor. Biz bu akşam ödüyoruz.
@@ -3413,7 +3567,7 @@ vera: Bir gece dönmeyeceksin. Biliyorum. Radyodan duyacağım.
 ben: Döneceğim.
 vera(uzgun): Hepsi öyle der. Ben de her seferinde ışığı açık bırakırım, aptal gibi.
 ? "Bu gece dönmem gerekmiyor. Zaten buradayım." -> yakin_illegal2b ; flort=vera vera.r+4 vera.g+1
-? Müzik kutusuna bir bozukluk daha atar, dansa kaldırırım. -> yakin_illegal2b ; flort=vera vera.r+3 vera.a+2
+? Dansa kaldırırım. Sonra üst kata birlikte çıkarız. -> yakin_illegal2b ; flort=vera vera.r+3 vera.a+2
 ? "Işığı kapat Mady. Benim için bekleme." -> yakin_illegal2b ; vicdan+1 vera.s+1 vera.r-2
 
 # yakin_illegal2b
@@ -3424,11 +3578,13 @@ vera(uzgun): Hepsi öyle der. Ben de her seferinde ışığı açık bırakırı
 
 # avukat3
 @bg buro
+Kazandığın iki küçük davanın parası sonunda yattı: 1.200 dolar.
+@set para+1200
 Kapıyı maden işçisi bir kadın çaldı. Elinde oğlunun röntgeni vardı. Çocuk altı yaşındaydı ve öksürüyordu.
 Kasabada böyle on bir çocuk vardı. On biri de aynı sudan içiyordu.
 daniel(uzgun): Raporları iki yıldır eyalete yolluyorum. Hepsi kayboluyor.
-? Dava açarım. Para almadan. -> avukat3_dava ; vicdan+2 para-1 delil daniel.g+2 iz:yardim ; !rusvet
-? Önce Kane'le tazminat konuşurum. Çocukların ilaca ihtiyacı var. -> avukat3_para ; para+1 saygi+1 daniel.g-2 iz:sir
+? Dava açarım. Para almadan. -> avukat3_dava ; vicdan+2 para-400 delil daniel.g+2 iz:yardim ; !rusvet
+? Önce Kane'le tazminat konuşurum. Çocukların ilaca ihtiyacı var. -> avukat3_para ; para+1000 saygi+1 daniel.g-2 iz:sir
 ? Raporu gazeteye veririm. -> avukat3_basin ; saygi+2 daniel.g+1 kane.a-2
 
 # avukat3_dava
@@ -3461,13 +3617,15 @@ ben: Neden?
 vera: Eski kocam beni severken bile saatine bakardı. Sen üç gecedir saatine bakmadın.
 Çakmak söndü. İkiniz de yeniden yakmadınız.
 ? Karanlıkta onu öperim. -> yakin_avukat2b ; flort=vera vera.r+4 vera.g+1
-? Elini tutar, öyle beklerim. -> yakin_avukat2b ; flort=vera vera.r+2 vera.g+2 vicdan+1
+? Elini tutar, öyle beklerim. -> yakin_avukat2b ; flort=vera verayavas vera.r+2 vera.g+2 vicdan+1
 ? "Mady, biz birlikte çalışıyoruz." -> yakin_avukat2b ; vera.s+2 vera.r-1 saygi+1
 
 # yakin_avukat2b
-[flort=vera] Önce masanın kenarına oturdu, sonra seni bacaklarının arasına çekti. Karanlıkta yalnız nefesleriniz ve yere düşen dosyaların sesi vardı.
-[flort=vera] Işık geldiğinde saçı dağılmıştı, senin yakan da. Dosyaların yarısı yerdeydi.
-[flort=vera] vera(mutlu): Bunu bara gelenlere anlatmam. Ama yüzümden anlarlar, uyarayım.
+[flort=vera !verayavas] Önce masanın kenarına oturdu, sonra seni bacaklarının arasına çekti. Karanlıkta yalnız nefesleriniz ve yere düşen dosyaların sesi vardı.
+[flort=vera !verayavas] Işık geldiğinde saçı dağılmıştı, senin yakan da. Dosyaların yarısı yerdeydi.
+[flort=vera !verayavas] vera(mutlu): Bunu bara gelenlere anlatmam. Ama yüzümden anlarlar, uyarayım.
+[verayavas] Elini çekmedi. Işık gelene kadar öyle oturdunuz, el ele, karanlıkta.
+[verayavas] vera(mutlu): Kimse bana bu kadar sabırlı davranmamıştı. Alışırım, dikkat et.
 [!flort=vera] vera: Haklısın. Çorba tenceresini yarın alırım.
 [!flort=vera] Ertesi gün tencereyi almaya Tommy'yi yolladı.
 [rusvet] Ertesi gün hâkim davayı kabul etti. Karar duruşması bir yıldan uzun sürecekti. Sen Kane'in masasında oturuyordun.
@@ -3476,10 +3634,12 @@ vera: Eski kocam beni severken bile saatine bakardı. Sen üç gecedir saatine b
 
 # ciftci3
 @bg ciftlik
+Yazın ilk ürününü pazarda sattınız. Payına 1.000 dolar düştü.
+@set para+1000
 Yaz ortasında kuraklık geldi. Mısırların boynu büküldü. Su yalnız tarlanın yarısına yetiyordu.
 walt: Ya bizim yarımız ya komşunun tamamı. Kırk yıldır böyle bir yaz görmedim.
 ? Suyu komşuyla bölüşürüz. -> ciftci3_bol ; dost+2 vicdan+1 walt.g+1 june.g+1 iz:yardim
-? Önce kendi tarlamız. -> ciftci3_biz ; para+2 june.g-1
+? Önce kendi tarlamız. -> ciftci3_biz ; para+900 june.g-1
 ? Gece Kane'in borusundan su çekerim. -> ciftci3_cal ; saygi+2 vicdan-1 walt.a+1
 
 # ciftci3_bol
@@ -3510,21 +3670,24 @@ june(mutlu): Bütün yaz bir damla düşmedi! Bir damla! Bugünü mü buldu?
 Gülmekten dizlerinin üstüne çöktü. Sonra gülmesi durdu. Sana bakıyordu.
 june: Ben lafı dolandırmam. Senden hoşlanıyorum. Sen de benden hoşlanıyorsan şimdi tam sırası, çünkü dedem on dakikaya gelir.
 ? On dakikayı boşa harcamam. -> yakin_ciftci2b ; flort=june june.r+4 june.a+1
-? "Ben de. Ama yavaş gidelim." -> yakin_ciftci2b ; flort=june june.r+2 june.g+3 iz:soz
+? "Ben de. Ama yavaş gidelim." -> yakin_ciftci2b ; flort=june juneyavas june.r+2 june.g+3 iz:soz
 ? "Sana bakarken evi görüyorum. O kadarını göze alamam." -> yakin_ciftci2b ; june.g+1 june.r-2 vicdan+1
 
 # yakin_ciftci2b
-[flort=june] Islak gömleği omuzlarından sıyrıldı. Saman sırtınıza battı, ikiniz de aldırmadınız. "Sekiz dakika," dedi ağzı ağzındayken. Sonra saymayı bıraktı.
-[flort=june] Walt geldiğinde saçınızda saman vardı. Hiçbir şey söylemedi. Kapıyı geri kapattı ve dışarıda, yağmurun altında bir sigara içti.
+[flort=june !juneyavas] Islak gömleği omuzlarından sıyrıldı. Saman sırtınıza battı, ikiniz de aldırmadınız. "Sekiz dakika," dedi ağzı ağzındayken. Sonra saymayı bıraktı.
+[juneyavas] june(mutlu): Yavaş. Olur. Ben inek beklemiş insanım, seni de beklerim.
+[juneyavas] Seni bir kere öptü, sonra yan yana oturup yağmuru izlediniz. Walt geldiğinde ikinize bir termos kahve bıraktı.
+[flort=june !juneyavas] Walt geldiğinde saçınızda saman vardı. Hiçbir şey söylemedi. Kapıyı geri kapattı ve dışarıda, yağmurun altında bir sigara içti.
 [!flort=june] june(uzgun): Dürüst oldun. Kızamam. Ama biraz uzakta kızacağım.
 -> festival
 
 # birlikte
 [yavas=evet !ask=yok] -> birlikte_karar
 [ask=yok] -> yalniz
+[!evkarar] -> birlikte_ev
 @ch Bölüm 10, birlikte | İki Kişilik
 @bg ev
-Üç ay sonra küçük bir ev tuttunuz. Bir masa, iki sandalye, sabah güneşi alan küçük bir mutfak.
+Eve taşındınız. Bir masa, iki sandalye, sabah güneşi alan küçük bir mutfak.
 [ask=june] Mutfakta hep bir yavru hayvan vardı. June iyileşene kadar hepsini eve getiriyordu.
 [ask=vera] Mady gece 03.00'te işten dönüyor, ayakkabılarını kapıda bırakıp parmak uçlarında yürüyordu. Hep aynı tahta gıcırdıyordu.
 [ask=daniel] Daniel buzdolabına notlar yapıştırıyordu. Reçete gibi yazdığı için hiçbirini okuyamıyordun.
@@ -3532,9 +3695,28 @@ june: Ben lafı dolandırmam. Senden hoşlanıyorum. Sen de benden hoşlanıyors
 [ask=amila !soz] Amila duvarın birini maviye boyadı. Sana sormadı, sen de yıkamadın.
 O akşam elektrikler kesildi. Tek bir mum. Yağmur, çok uzun zamandan sonra ilk kez Sandy'ye yağıyordu.
 sev(mutlu): Bu kadar sessiz olunca ne düşünüyorsun?
-? "Seni kaybetmekten korkuyorum." -> birlikte_gece ; guven+1 vicdan+1 sev.r+1
+? "Seni kaybetmekten korkuyorum." -> birlikte_korku ; guven+1 vicdan+1 sev.r+1
 ? Cevap vermem, öperim. -> birlikte_gece ; guven+1 sev.r+2
 ? "İşi düşünüyordum, pardon." -> birlikte_is ; guven-1
+
+# birlikte_ev
+@bg kasaba
+Üç ay sonra {sevle} yürürken kiralık bir evin önünden geçtiniz. {sev} durdu, camdan içeri baktı.
+sev: Mutfağı küçük ama sabah güneşi alıyor. Birlikte tutalım mı?
+? "Tutalım." -> birlikte ; evkarar guven+1 sev.r+1
+? "Daha erken. Biraz bekleyelim." -> birlikte_bekle ; sev.r-1 sev.s+1
+? "Ben yalnız yaşamak istiyorum." -> birlikte_yalniz ; sev.r-2
+
+# birlikte_bekle
+sev: Peki. Kaçarsa kaçar, başka ev buluruz.
+Ev kaçmadı. Bir ay sonra ilan hâlâ camdaydı. {sev} bu kez bir şey söylemedi, yalnızca sana baktı.
+? "Hadi, anahtarı alalım." -> birlikte ; evkarar sev.r+2
+? "Ben yalnız yaşamak istiyorum." -> birlikte_yalniz ; sev.r-2
+
+# birlikte_yalniz
+sev(uzgun): Yalnız yaşamak mı istiyorsun, yoksa benimle yaşamamak mı? İkisi aynı şey değil.
+? "Haklısın. Korktum. Tutalım o evi." -> birlikte ; evkarar guven+1 sev.r+1
+? "Seninle olmuyor. Arkadaş kalalım." -> birlikte_dost ; evkarar sev.r-4 sev.s+1
 
 # birlikte_karar
 @bg kasaba_gece
@@ -3549,8 +3731,8 @@ O gece kapı önünde vedalaşmadınız. İçeri birlikte girdiniz.
 -> birlikte
 
 # birlikte_dost
-sev(uzgun): Haftalarca bekledim. Yine de sorduğum iyi oldu.
-Kapı yavaşça kapandı. Ertesi hafta sokakta sana selam verdi. Eskisinden daha kısa bir selamdı.
+sev(uzgun): Sorduğum iyi oldu. Keşke daha önce sorsaydım.
+Arkasını döndü ve yürüdü. Ertesi hafta sokakta sana selam verdi. Eskisinden daha kısa bir selamdı.
 [ikili] {giz} haberi iki gün sonra aldı. Ona da bir söz vermedin. Bir süre sonra o da aramayı bıraktı.
 [ikili] @olay giz.r-4 giz.g-1 | Ona hiçbir zaman açık bir söz vermedin.
 [ask=june] @set arkadas=june
@@ -3559,6 +3741,17 @@ Kapı yavaşça kapandı. Ertesi hafta sokakta sana selam verdi. Eskisinden daha
 [ask=amila] @set arkadas=amila
 @set ask=yok ikili=0
 -> birlikte
+
+# birlikte_korku
+sev(uzgun): Ben de korkuyorum. Söylemiyordum, sen de korkma diye.
+Mumun ışığında elini tuttu. Yağmur hızlandı.
+? Onu öperim. -> birlikte_gece ; sev.r+2
+? Başımı omzuna koyarım. Öyle kalırız. -> birlikte_saril ; guven+2
+
+# birlikte_saril
+{sev} battaniyeyi ikinizin üstüne çekti. Mum bitene kadar konuştunuz, sonra yağmuru dinlediniz.
+sev(mutlu): Böyle de güzel.
+-> amila_kutu
 
 # birlikte_gece
 @muzik ask
@@ -3570,7 +3763,8 @@ Düğmeler, gülüşler, yarım kalan cümleler. Elbiseleriniz kapıdan yatağa 
 [ask=vera] vera: Yavaş. Yirmi yıldır herkes acele etti. Sen etme.
 [ask=daniel] daniel(mutlu): Nabzın yüz kırk. Doktor olarak endişelenmem lazım. Sonra endişelenirim.
 [ask=amila ilksoz] amila: İlk seferki gibi titriyorum. O zaman bilmediğim için titriyordum. Şimdi bildiğim için.
-[ask=amila] amila: Unutmuşum. Seni nerenden öpünce nefesini tuttuğunu. Dur, hatırladım.
+[ask=amila !ilksoz] amila(mutlu): Bunu yıllardır düşünüyorum. Sakın gülme, ellerim titriyor.
+[ask=amila ilksoz] amila: Unutmuşum. Seni nerenden öpünce nefesini tuttuğunu. Dur, hatırladım.
 @kisi yok
 Mum ışığı çıplak omzunda titriyordu. Dudakların omzundan beline indi, orada oyalandı. Adını bir kez söyledi, ikincisini tamamlayamadı.
 sev: Durma sakın. Ne yapıyorsan, durma.
@@ -3583,7 +3777,7 @@ sev: Durma sakın. Ne yapıyorsan, durma.
 Alnını alnına dayadı. Kalbi avucunun altında deli gibi atıyordu. Gömleğini yakasından tutup kendin çektin.
 [ask=daniel] daniel(mutlu): Nabzım yüz kırk. Doktor olarak endişelenmem lazım. Sonra endişelenirim.
 [ask=amila ilksoz] amila: İlk seferki gibi titriyorum. O zaman bilmediğim için titriyordum. Şimdi bildiğim için.
-[ask=amila !ilksoz] amila: Unutmuşum. Seni nerenden öpünce nefesini tuttuğunu. Dur, hatırladım.
+[ask=amila !ilksoz] amila(mutlu): Bunu yıllardır düşünüyorum. Sakın gülme, ellerim titriyor.
 @kisi yok
 Elbisen ayaklarının dibine düştü. Baktı ve bir an ne diyeceğini unuttu. Bu hoşuna gitti.
 sev: Ne istiyorsun? Söyle.
@@ -3658,7 +3852,7 @@ Tam çatalı aldığında telefon çaldı.
 [is=avukat] tommy: Tanık konuşmak istiyor! Ama bu gece, sabaha cayar!
 [is=ciftci] walt: Pompa patladı evlat. Sabaha kadar tarla kurur.
 sev: Gidecek misin?
-? Telefonu kapatırım. Bu gece onun. -> yil_kal ; guven+2 para-1 sev.r+1
+? Telefonu kapatırım. Bu gece onun. -> yil_kal ; guven+2 para-300 sev.r+1
 ? "Bir saate dönerim." Giderim. -> yil_git ; guven-2 saygi+1
 ? Giderim, Ryan'dan ona eşlik etmesini isterim. -> yil_ryan ; guven-1 saygi+1 yakin ryan.a+1
 
@@ -3724,7 +3918,7 @@ Geri aradığında sesi düzdü. Fazla düz.
 [ask=amila] amila(uzgun): Annemi hastaneye kaldırdılar. Oradayım. Tek başıma.
 ? Her şeyi bırakır, yanına giderim. -> ara_git ; guven+2 dost+1 sev.r+1 iz:yardim
 ? "Yarın konuşuruz, söz." -> ara_yarin ; guven-2 iz:soz
-? Çiçek yollarım. -> ara_cicek ; guven-1 para-1
+? Çiçek yollarım. -> ara_cicek ; guven-1 para-40
 
 # ara_git
 Kapıyı açınca konuşmadı, sarıldı. Paltonun üstünde kar vardı, erimesini beklediniz.
@@ -3772,7 +3966,7 @@ Yıldızların altında yattınız. Bu kez on yediyi geçti, kırk dörtte uyuya
 Uyanınca ilk söylediği şey bir sayı oldu.
 ? "Kırk beş," derim ve onu öperim. -> ozel_son ; sev.r+3 guven+1 tepki=ozel_june1
 ? "Burada bir ev yapalım. Tam buraya." -> ozel_son ; sev.r+2 guven+2 iz:soz tepki=ozel_june2
-? "İşe geç kalıyorum." -> ozel_son ; saygi+1 guven-2 tepki=ozel_june3
+? "İşe geç kalıyorum." -> ozel_uzak ; saygi+1 guven-2 tepki=ozel_june3
 
 # ozel_daniel
 @bg klinik
@@ -3783,15 +3977,16 @@ Hiçbir yere gitmediniz. Bekleme salonunda radyoyu açtı, sen bir sandalyeyi ke
 daniel: Bir gün seni bu sedyede görmekten korkuyorum. Her siren sesinde önce adını düşünüyorum.
 ? "Ben de her gece ışığına bakıyorum." -> ozel_son ; sev.r+3 guven+1 tepki=ozel_daniel1
 ? "O zaman sedyeyi boş bırakacağıma söz." -> ozel_son ; guven+3 sev.r+1 iz:soz tepki=ozel_daniel2
-? "Beni düşünme. Hastalarını düşün." -> ozel_son ; saygi+1 guven-1 sev.r-1 tepki=ozel_daniel3
+? "Beni düşünme. Hastalarını düşün." -> ozel_uzak ; saygi+1 guven-1 sev.r-1 tepki=ozel_daniel3
 
 # ozel_amila
 @bg camasirhane
 @muzik plak
 Amila seni gece yarısı kasabanın çamaşırhanesine götürdü. Kimse yoktu. Bir makineye jeton attı, içine hiçbir şey koymadı.
-amila(mutlu): Seni ilk öptüğümde makine sıkmaya geçmişti. O sesi yanımda sen varken bir daha duymak istedim.
+[amiladost] amila(mutlu): Yıllar önce çamaşırhanede seni öpecektim, makine sıkmaya geçmişti. O akşamı baştan yaşayalım istedim.
+[!amiladost] amila(mutlu): Seni ilk öptüğümde makine sıkmaya geçmişti. O sesi yanımda sen varken bir daha duymak istedim.
 Parmağını boyaya batırdı, burnuna mavi bir nokta koydu. Sen de onunkine koydun.
-amila: Şehirde herkese seni anlatırken "bir ara" diyordum. "Bir ara biri vardı." Artık öyle demek istemiyorum.
+[!amiladost] amila: Şehirde herkese seni anlatırken "bir ara" diyordum. "Bir ara biri vardı." Artık öyle demek istemiyorum.
 ? Yüzümü yıkamam. Yarın da öyle gezerim. -> ozel_son ; sev.r+3 guven+1 tepki=ozel_amila1
 ? "Bu kez hiçbir akşamı kaçırmayacağım." -> ozel_son ; guven+3 iz:soz tepki=ozel_amila2
 ? "Geçmişe mi âşığız, birbirimize mi?" -> ozel_son ; vicdan+1 sev.r-1 sev.g+1 tepki=ozel_amila3
@@ -3802,23 +3997,31 @@ amila: Şehirde herkese seni anlatırken "bir ara" diyordum. "Bir ara biri vard�
 [tepki=ozel_amila3] amila: İkisine de. Ama geçmiştekiler çocuktu. Ben bu yaşımızı daha çok beğendim.
 [tepki=ozel_daniel1] daniel: Demek o farlar sendin. Ben de her gece kim bu deli diyordum.
 [tepki=ozel_daniel2] daniel(uzgun): Tutamayacağın sözü verme. Ver ama. Bu gece ver.
-[tepki=ozel_daniel3] daniel: Yapamıyorum işte. Doktorlar da insan, maalesef.
 [tepki=ozel_june1] june(mutlu): Kırk altı diyecektim ben. Sen de saymışsın demek. Neyse, öpücük geçerli.
 [tepki=ozel_june2] june: Buraya mı? Buradan ahırı görürüz. Dedem de bizi görür. Olsun, ağaç dikeriz.
-[tepki=ozel_june3] june(uzgun): Tabii. İş kaçar çünkü. Ben burada dururum, malum.
 [tepki=ozel_vera1] vera(uzgun): Bir daha söyle. Yavaş söyle, ezberleyeceğim.
 [tepki=ozel_vera2] vera(mutlu): İşte bu. Eski kocamın söyleyemediği cümlenin devamı buymuş.
 [tepki=ozel_vera3] Karanlıkta merdiveni üç kez şaşırdınız. İkisinde bilerek.
-{sev} o gece ışığı söndürmedi. "Görmek istiyorum," dedi.
-@kisi yok
-Gömleğini kendi çıkardı. Utanmadan durdu önünde. Seni de aynı şekilde bekledi.
+Eve döndüğünüzde {sev} ışığı söndürmedi. "Seni görmek istiyorum," dedi ve bekledi.
 ? Önce uzun uzun bakarım. "Dön. Yavaşça." -> ozel_bak ; sev.r+2
 ? Kapıya kadar bile bekleyemem. Duvara yaslarım. -> ozel_duvar ; sev.r+3
 ? Banyoya çekerim. "Su sıcakken gel." -> ozel_su ; sev.r+2 guven+1
+? "Bu gece yalnız sarılalım." -> ozel_saril ; guven+2
+
+# ozel_saril
+sev(mutlu): Olur. Ama ayakların soğuksa bana değdirme.
+Ayakların soğuktu. Yine de değdirdin. Sabaha kadar yerinizden kıpırdamadınız.
+-> ozel_sabah
+
+# ozel_uzak
+[tepki=ozel_daniel3] daniel: Yapamıyorum işte. Doktorlar da insan, maalesef.
+[tepki=ozel_june3] june(uzgun): Tabii. İş kaçar çünkü. Ben burada dururum, malum.
+O günün geri kalanında az konuştunuz. Akşam yemeğinde {sev} radyoyu açtı, sen de kapatmadın.
+-> ozel_sabah
 
 # ozel_bak
 @kisi yok
-Döndü. Yavaşça. Omzunun üstünden sana baktığında sabrın bitti.
+Gömleğini kendi çıkardı ve döndü. Yavaşça. Omzunun üstünden sana baktığında sabrın bitti.
 sev(mutlu): Bakmak yetiyor muydu sana?
 Yetmiyordu. Yatağa uzandınız. Her öptüğün yeri adıyla söylettin. Sonunda ikiniz de kelimeleri kaybettiniz.
 -> ozel_sabah
@@ -4236,7 +4439,7 @@ Bir gece eve geç geldin. Işık yanıyordu. Kapının önünde durdun, içeride
 [askyalan] ben: Neden kaldın o zaman?
 [askyalan] sev: Çünkü yalan söylerken gözlerini kaçırdın. İyi yalancılar kaçırmaz.
 sev(mutlu): Orada durma, üşüyeceksin. Yemek var. Bu sefer yanmadı.
-[cizim=at] sev: O çizimi çöpten geri almışsın. Dolabın arkasında buldum. Sormadım. Şimdi de sormuyorum, söylüyorum.
+[cizim=geri] sev: O çizimi çöpten geri almışsın. Dolabın arkasında buldum. Sormadım. Şimdi de sormuyorum, söylüyorum.
 [mavisakladi !amilaopus] sev: Amila'yla o gün iki saat oturmuşsunuz. Kahveye kızmadım. Bana "eski bir arkadaş" demene kızdım. Geçti. Ama bil.
 [flort_bitti] sev: Panayır gecesi {gizi} geri çevirdiğini bana o anlattı. Sen anlatmadın. Keşke senden duysaydım.
 [gizliitiraf] sev: O fotoğraflara hiç bakmadım. Senden duymuştum, yetti.
@@ -4441,7 +4644,7 @@ ben: Söyledi.
 sev(uzgun): İyi. Ben söyleyemezdim. Utandım. Sonra düşündüm, en azından biri bana baktı. Beni geri çevirirken bile baktı.
 ben: Buradayım.
 sev(kizgin): Şu an buradasın! Çünkü gidiyorum! Hep kapıdayken mi fark edeceksin beni?
-? "Kal. İşi bırakmam gerekirse bırakırım." -> haber_kal ; guven+3 para-2
+? "Kal. İşi bırakmam gerekirse bırakırım." -> haber_kal ; guven+3 para-600
 ? "Git. Sana iyi gelmiyorum." -> haber_git ; vicdan+1 umut
 
 # haber_kal
@@ -4627,8 +4830,8 @@ Yağmur yağmadı. Sandy böyle günlerde bile yağmur vermezdi.
 [waltoldu] june(kizgin): Sana telefon ettiğimde yanıyordu orası! Nereye gittin sen? Bana cevap ver, nereye gittin?
 [waltoldu] ben: Motelde iki kişi vardı.
 [waltoldu] june(uzgun): Biliyorum. Lanet olsun, biliyorum.
-[s_mavi_duvar !ask=amila !s_mavi_yok] @kisi amila
-[s_mavi_duvar !ask=amila !s_mavi_yok] Kalabalığın en arkasında mavi bir saç vardı. Yaklaşmadı. Giderken toprağa boyalı bir fırça bıraktı, sapında senin adın yazıyordu.
+[amilayakin s_mavi_harf !ask=amila !s_mavi_yok] @kisi amila
+[amilayakin s_mavi_harf !ask=amila !s_mavi_yok] Kalabalığın en arkasında mavi bir saç vardı. Yaklaşmadı. Giderken toprağa boyalı bir fırça bıraktı, sapında senin adın yazıyordu.
 @off
 Yine geç kalmıştın. Yine bir masada bir tabak boş kalacaktı.
 ? Ağlarım. Herkesin önünde. -> kane_yikinti ; vicdan+2 tepki=cenaze1
@@ -4715,12 +4918,20 @@ Ve son gece geldi. Yarın her şey bitecekti, bir şekilde. Sandy hiç bu kadar 
 ? Dostlarımla bara giderim. -> songece_dost ; dost+1 samuel.a+1
 ? Annemi ararım. -> songece_anne ; vicdan+1 clara.a+1
 ? Tek başıma babamın deposuna giderim. -> songece_depo ; saygi+1
-? Mavi duvarın önünden geçerim. İskelede ışık var. -> songece_mavi ; kafa+1 ; s_mavi_duvar !ask=amila !s_mavi_yok
+? Mavi duvarın önünden geçerim. İskelede ışık var. -> songece_mavi ; kafa+1 ; amilayakin s_mavi_harf !ask=amila !s_mavi_yok
 
 # songece_ask
 @bg ev_gece
 @muzik ask
-Uyumadınız. Konuşmadınız da pek. Son gece gibi değil, ilk gece gibi seviştiniz: ağır ağır, her yeri yeniden öğrenerek. Parmaklarıyla sırtına harfler yazdı, sen tahmin ettin.
+Uyumadınız. Konuşmadınız da pek. {sev} yüzünü sana döndü.
+sev: Yarın ne olursa olsun, bu gece buradayız.
+? Onu öperim. Bu gece uyumayız. -> songece_ask2 ; sev.r+2 songeceask=opucuk
+? Sıkıca sarılırım. Kalbini dinlerim. -> songece_ask2 ; guven+2 songeceask=saril
+
+# songece_ask2
+[songeceask=opucuk] İlk gece gibi seviştiniz: ağır ağır, her yeri yeniden öğrenerek.
+[songeceask=saril] Kalbi önce hızlıydı, sonra seninkine uydu. İkiniz de saymayı bıraktınız.
+Parmaklarıyla sırtına harfler yazdı, sen tahmin ettin.
 sev: Bu neydi?
 ben: "Dön."
 sev(uzgun): Bildin.
@@ -4865,6 +5076,14 @@ Cip gitti. Tozu uzun süre havada kaldı. Ellerin titremiyordu.
 # yan
 @ch Bölüm 9 | Kapı Komşuları
 @bg kasaba
+[is=polis] Maaşın yine yattı. Kenardaki parana 1.000 dolar daha ekledin.
+[is=polis] @set para+1000
+[is=illegal] Simon'dan yine dolu bir zarf geldi: 1.500 dolar.
+[is=illegal] @set para+1500
+[is=avukat] Büroya artık daha çok insan geliyordu. O ay 1.100 dolar kazandın.
+[is=avukat] @set para+1100
+[is=ciftci] Süt ve yumurta satışından payına 900 dolar düştü.
+[is=ciftci] @set para+900
 Panayırdan sonra kasaba sana başka gözle bakmaya başladı. Bir hafta içinde dört kişi yardım istedi. Yalnız birine yetişebilirdin.
 ? Mady: Eski kocası geri dönmüş. -> yan_vera
 ? Daniel: On bir çocuk aynı sudan hasta. -> yan_daniel

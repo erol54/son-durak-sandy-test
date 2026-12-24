@@ -43,6 +43,7 @@ const IPUC = {
 };
 const PUAN = { para: "Para", vicdan: "Vicdan", saygi: "Saygı", dost: "Dostluk" };
 const EK = { june: ["June'u", "June'a", "June'un", "June'la", "June'dan"], vera: ["Mady'yi", "Mady'ye", "Mady'nin", "Mady'yle", "Mady'den"], daniel: ["Daniel'ı", "Daniel'a", "Daniel'ın", "Daniel'la", "Daniel'dan"], amila: ["Amila'yı", "Amila'ya", "Amila'nın", "Amila'yla", "Amila'dan"] };
+const dolar = n => (n || 0).toLocaleString("tr-TR") + " $", deger = (k, n) => k === "para" ? dolar(n) : n || 0;
 const BASARIM = [
   ["Aşağı bakma", "Su kulesine kendin çıktın.", v => v.cesur],
   ["Çan sesi", "Yangında herkesi kurtardın.", v => v.herkes],
@@ -55,7 +56,7 @@ const BASARIM = [
   ["Herkesin dostu", "Beş kişiyle ilişkin “Çok iyi” oldu.", () => ILISKI.taninan(S).filter(i => ILISKI.durum(S, i).n === 5).length >= 5],
   ["Dürüst ağız", "Hiç yalan söylemeden bitirdin.", () => !(S.iz || []).some(x => x.t === "yalan")],
   ["Babanın izi", "Gerçeği kimse söylemeden kendin buldun.", v => v.cozdu],
-  ["Boş cep", "Oyunu parasız bitirdin.", v => v.para <= 0],
+  ["Boş cep", "Oyunu cebinde 3.000 dolardan az parayla bitirdin.", v => v.para < 3000],
   ["Altı numara", "Bir yabancıyla tek bir gece geçirdin.", v => v.yabancigece]
 ];
 
@@ -85,7 +86,7 @@ const ham = s => { const e = S.v.eski, b = EK[e] || [], z = S.v.flort, y = EK[z]
 function etki(q, neden) {
   for (const b of ILISKI.etki(q, S, neden)) {
     if (b.ipucu) { bildir("Yeni ipucu: " + IPUC[b.ipucu][0], "ipucu"); continue; }
-    if (b.puan) { if (PUAN[b.puan]) bildir(`${PUAN[b.puan]} ${b.n > 0 ? "+" : "−"}${Math.abs(b.n)}`); continue; }
+    if (b.puan) { if (PUAN[b.puan]) bildir(`${PUAN[b.puan]} ${b.n > 0 ? "+" : "−"}${deger(b.puan, Math.abs(b.n))}`); continue; }
     if (b.kisi === "ethan" || b.n === 0) continue; const a = CHARS[b.kisi].ad;
     bildir(b.yeni ? `${a}: ilişkiniz artık “${b.yeni}”` : b.n > 0 ? `${a} bunu hatırlayacak` : `${a} bunu unutmayacak`, b.n > 0 ? "iyi" : "kotu");
     SES.efekt(b.n > 0 ? "iyi" : "kotu");
@@ -156,7 +157,7 @@ function kisiler() {
   const konusan = S.son?.k;
   $("sag").classList.toggle("sus", konusan === "ben"); $("sol").classList.toggle("sus", !!konusan && konusan !== "ben" || !konusan && !!S.sag);
 }
-function puanlar() { $("puan").replaceChildren(...Object.entries(PUAN).map(([k, a]) => { const d = document.createElement("div"), t = document.createElement("dt"), e = document.createElement("dd"); t.textContent = a; e.textContent = S.v[k] || 0; d.append(t, e); return d; })); const y = yuzde(); $("dolu").style.width = yuzde(S, true) + "%"; $("yuzde").textContent = "%" + y; $("cubuk").setAttribute("aria-valuenow", y); }
+function puanlar() { $("puan").replaceChildren(...Object.entries(PUAN).map(([k, a]) => { const d = document.createElement("div"), t = document.createElement("dt"), e = document.createElement("dd"); t.textContent = a; e.textContent = deger(k, S.v[k]); d.append(t, e); return d; })); const y = yuzde(); $("dolu").style.width = yuzde(S, true) + "%"; $("yuzde").textContent = "%" + y; $("cubuk").setAttribute("aria-valuenow", y); }
 
 // bir sonraki satıra kadar ilerle
 function ilerle() {
@@ -205,7 +206,7 @@ function otoKur() { clearTimeout(otoZ); if (AYAR.oto) otoZ = setTimeout(() => { 
 function sonra() { otoKur(); let i = S.i; const L = SAHNE[S.id]; while (L[i]?.startsWith("[") && !uygun(L[i].match(/^\[(.*?)\]/)[1])) i++; if (L[i]?.startsWith("? ")) { S.i = i; secimler(); } }
 let hazirZ = [];
 // süre dolunca seçilecek olan: kimseye zarar vermeyen, hikâyeyi en az değiştiren seçenek
-const zarar = e => (e || "").split(/\s+/).filter(Boolean).reduce((n, x) => n + (x.startsWith("tepki=") ? 0 : /^iz:(yalan|ihanet)/.test(x) || /^(flort|dev)=/.test(x) ? 3 : /^iz:sir/.test(x) ? 1 : /-\d+$/.test(x) ? +x.match(/\d+$/)[0] : /\.q\+\d+$/.test(x) ? +x.match(/\d+$/)[0] : /^[a-z_]+$/.test(x) ? .5 : 0), 0);
+const zarar = e => (e || "").split(/\s+/).filter(Boolean).reduce((n, x) => n + (x.startsWith("tepki=") ? 0 : /^para-/.test(x) ? 1 : /^iz:(yalan|ihanet)/.test(x) || /^(flort|dev)=/.test(x) ? 3 : /^iz:sir/.test(x) ? 1 : /-\d+$/.test(x) ? +x.match(/\d+$/)[0] : /\.q\+\d+$/.test(x) ? +x.match(/\d+$/)[0] : /^[a-z_]+$/.test(x) ? .5 : 0), 0);
 function secimler() {
   if ($("sec").children.length) return;
   $("ileri").hidden = true; hazir = []; hazirZ = []; const acildi = performance.now(); // hızlı tıklarken yanlış seçime basılmasın
@@ -215,7 +216,7 @@ function secimler() {
     const eksik = parca(sart).filter(t => !kosul(t)), puanli = eksik.map(t => t.match(/^(\w+)>=(\d+)$/));
     if (eksik.length && !puanli.every(m => m && PUAN[m[1]])) continue;
     const d = document.createElement("button"); d.textContent = metin(a);
-    if (eksik.length) { d.disabled = true; const s = document.createElement("small"); s.textContent = puanli.map(m => `${PUAN[m[1]]} ${m[2]} gerekli`).join(", "); d.append(s); }
+    if (eksik.length) { d.disabled = true; const s = document.createElement("small"); s.textContent = puanli.map(m => m[1] === "para" ? `En az ${dolar(+m[2])} gerekli` : `${PUAN[m[1]]} ${m[2]} gerekli`).join(", "); d.append(s); }
     else { const f = () => { if (!az && performance.now() - acildi < 450) return; sec(metin(a), git, etk); }; d.onclick = e => { e.stopPropagation(); f(); }; hazir.push(f); hazirZ.push([zarar(etk), metin(a)]); }
     $("sec").append(d);
   }
@@ -267,7 +268,8 @@ function bitir() {
 function kaydet() { yaz(KEY, S); }
 
 // eski sürüm kayıtlarını yeni ilişki sistemine taşır
-function tasi() { const e = S.v; if (e.s_la_ihanet && !e.mavi) Object.assign(e, { mavi: "aldatti", kiminle: "kyle", yemin: true, sehir: "la", akademi: "red" }); S.r ||= {}; S.iz ||= []; if (e.kiminle && !S.r[e.kiminle]) { // 3.2.1 öncesi kayıtlar: aldatma ilişkilere tam işlenmemişti
+function tasi() { const e = S.v; if (!e.dolar) { e.para = Math.max(0, e.para || 0) * 300; e.dolar = true; } // 3.4.0 öncesi kayıtlarda para puandı
+  if (e.s_la_ihanet && !e.mavi) Object.assign(e, { mavi: "aldatti", kiminle: "kyle", yemin: true, sehir: "la", akademi: "red" }); S.r ||= {}; S.iz ||= []; if (e.kiminle && !S.r[e.kiminle]) { // 3.2.1 öncesi kayıtlar: aldatma ilişkilere tam işlenmemişti
     ILISKI.etki(`${e.kiminle}.g-9 ${e.kiminle}.a-8 ${e.kiminle}.s-3`, S, "Seni sevgilinle aldattı."); const a = S.r.amila; if (a && a.g > -4 && e.ask !== "amila") { a.gec.push({ m: "Seni aldattı, güven kırıldı.", d: { g: -4 - a.g }, b: "Los Angeles" }); a.g = -4; } } if (S.v.guven !== undefined) { if (S.v.eski) ILISKI.kisi(S, S.v.eski).g = S.v.guven; delete S.v.guven; } delete S.geri; if (!Array.isArray(S.gec)) S.gec = S.son ? [{ ...S.son, bg: S.bg, sag: S.sag, sol: S.sol }] : []; }
 function ac(aninda) {
   tasi(); bakis = 0; $("oyun").classList.remove("geride");
@@ -365,7 +367,7 @@ $("kurf").onchange = onizle;
 $("kurf").onsubmit = e => {
   e.preventDefault();
   const kadin = $("ck").checked, logan = kadin && $("il").checked; let ad = $("ad").value.trim() || (kadin ? "Elena" : "Logan"); if (logan && ad.toLocaleLowerCase("tr") === "logan") ad = "Elena"; // iki Logan karışmasın
-  S = { ad, id: "basla", i: 0, bg: "montana", v: { para: 1, vicdan: 2, saygi: 0, dost: 1, cins: kadin ? "k" : "e", ...(kadin ? { ilk: logan ? "logan" : "amila" } : {}) }, log: [], gec: [] };
+  S = { ad, id: "basla", i: 0, bg: "montana", v: { para: 200, dolar: true, vicdan: 2, saygi: 0, dost: 1, cins: kadin ? "k" : "e", ...(kadin ? { ilk: logan ? "logan" : "amila" } : {}) }, log: [], gec: [] };
   ac();
 };
 $("devam").onclick = () => { S = oku(KEY); ac(true); };
@@ -413,7 +415,7 @@ function pyol(hedef, ist) {
   const erken = v => (!ist.is || !v.is || v.is === ist.is); let n = 0;
   while (performance.now() - bas < 2500) {
     n++; const c = ist.cins || (Math.random() < .5 ? "e" : Math.random() < .5 ? "ka" : "kl");
-    const s = { ad: c === "e" ? "Logan" : "Elena", id: "basla", i: 0, bg: "montana", v: { para: 1, vicdan: 2, saygi: 0, dost: 1, cins: c[0], ...(c === "e" ? {} : { ilk: c === "kl" ? "logan" : "amila" }) }, r: {}, iz: [], log: [], gec: [] };
+    const s = { ad: c === "e" ? "Logan" : "Elena", id: "basla", i: 0, bg: "montana", v: { para: 200, dolar: true, vicdan: 2, saygi: 0, dost: 1, cins: c[0], ...(c === "e" ? {} : { ilk: c === "kl" ? "logan" : "amila" }) }, r: {}, iz: [], log: [], gec: [] };
     for (let a = 0; a < 420; a++) {
       if (s.id === hedef && a) { if (uy(s.v)) return s; if (!erken(s.v)) break; }
       if (s.id === hedef && hedef === "basla") return s;
@@ -516,7 +518,7 @@ async function ptaraYap() {
   await Promise.all(D.map(f => new Promise(r => { const i = new Image(); i.onload = () => { n++; r(); }; i.onerror = () => { ek(1, `Resim açılmıyor: ${f}`); r(); }; i.src = "img/" + f; }))); dur(`${n} resim açıldı. Hikâye oynanıyor…`);
   const gor = new Set, son = {}, N = 1500; let tak = 0;
   for (let r = 0; r < N; r++) {
-    const c = Math.random(), s = { v: { para: 1, vicdan: 2, saygi: 0, dost: 1, cins: c < .5 ? "e" : "k", ...(c < .5 ? {} : { ilk: c < .75 ? "logan" : "amila" }) }, r: {}, iz: [] }; let id = "basla", bit = false, a = 0;
+    const c = Math.random(), s = { v: { para: 200, dolar: true, vicdan: 2, saygi: 0, dost: 1, cins: c < .5 ? "e" : "k", ...(c < .5 ? {} : { ilk: c < .75 ? "logan" : "amila" }) }, r: {}, iz: [] }; let id = "basla", bit = false, a = 0;
     while (!bit) { if (a++ > 420) { tak++; ek(1, "Oyun burada dönüp duruyor", id); break; } gor.add(id); s.v["s_" + id] = true; let git = null; const o = [];
       for (let l of SAHNE[id]) { const m = l.match(/^\[(.*?)\]\s*(.*)$/); if (m) { if (!ILISKI.uygun(m[1], s)) continue; l = m[2]; } if (l.startsWith("-> ")) { git = l.slice(3).trim(); break; } if (l.startsWith("? ")) { const [t, e, q] = l.split(" -> ")[1].split(";").map(x => x.trim()); if (ILISKI.uygun(q, s)) o.push([t, e]); } else if (l.startsWith("@set ")) ILISKI.etki(l.slice(5), s); else if (l.startsWith("@olay ")) ILISKI.etki(l.slice(6).split("|")[0], s); else if (l === "@end") bit = true; }
       if (bit) { son[s.v.son] = (son[s.v.son] || 0) + 1; break; } if (!git) { if (!o.length) { tak++; ek(1, "Burada seçilecek hiçbir şey çıkmadı", id); break; } let p = o; if (id === "karar" && Math.random() < .8) p = o.slice(0, 1); p = p[Math.random() * p.length | 0]; ILISKI.etki(p[1], s); git = p[0]; } if (!SAHNE[git]) break; id = git; }
