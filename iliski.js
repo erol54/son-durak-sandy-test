@@ -17,6 +17,8 @@ const ILISKI = (() => {
     let m; if (m = t.match(/^([\w.]+)(>=|<)(-?\d+)$/)) return m[2] === "<" ? oku(S, m[1]) < +m[3] : oku(S, m[1]) >= +m[3];
     const n = t[0] === "!"; if (n) t = t.slice(1); const [k, x] = t.split("="), r = x ? x.split("|").includes(S.v[k]) : !!S.v[k]; return n ? !r : r;
   }
+  // aşk yalnız kadın-erkek arasında: kadın oynarken bu karakterler arkadaş kalır (eski kayıtta süren ilişki bozulmaz)
+  const askOlur = (S, i) => S.v.cins !== "k" || !["june", "vera", "dana", "lydia"].includes(i) || S.v.ask === i || S.v.eski === i || S.v.flort === i;
   const uygun = (q, S) => parca(q).every(t => kosul(t, S));
   // değişiklikleri uygular; ekranda gösterilecek bildirimleri döndürür
   function etki(q, S, neden = "") {
@@ -28,7 +30,7 @@ const ILISKI = (() => {
       if (!m) { const [k, x] = t.split("="); if (k === "ask" && x === "bitti" && S.v.eski) deg[S.v.eski] = { ...deg[S.v.eski], r: -7, son: "Yollarınız ayrıldı." }; S.v[k] = x === "0" ? "" : x || true; continue; }
       const ad = m[1] === "guven" ? "sev.g" : m[1], [k, x] = ad.split("."); let n = +m[2]; if (k === "para" && !x) { n = Math.max(n, -(S.v.para || 0)); if (!n) continue; } // cepte olmayan para harcanmaz
       if (!x) { S.v[k] = (S.v[k] || 0) + n; bil.push({ puan: k, n }); continue; }
-      const i = kim(k, S.v); if (i) (deg[i] ||= {})[x] = (deg[i][x] || 0) + n;
+      const i = kim(k, S.v); if (x === "r" && i && !askOlur(S, i) && n > 0) continue; if (i) (deg[i] ||= {})[x] = (deg[i][x] || 0) + n;
     }
     for (const [i, d] of Object.entries(deg)) {
       const p = kisi(S, i), once = durum(S, i).ad, y = {}; let top = 0;
@@ -94,6 +96,6 @@ const ILISKI = (() => {
   const yon = (S, i) => { const s = kisi(S, i).gec.at(-1); return aldatti(S, i) ? -1 : s ? Math.sign(toplam(s.d)) : 0; };
   const toplam = d => Object.entries(d).reduce((a, [k, n]) => a + (k === "q" ? -n : n), 0); // şüphe artışı olumsuz sayılır
   const taninan = S => KISI.filter(i => S.r?.[i]?.tan);
-  return { SINIR, ALAN, IZ, KISI, parca, kosul, uygun, etki, kisi, oku, durum, tur, dusunce, baglar, taninan, oldu, toplam, duzey, yon };
+  return { askOlur, SINIR, ALAN, IZ, KISI, parca, kosul, uygun, etki, kisi, oku, durum, tur, dusunce, baglar, taninan, oldu, toplam, duzey, yon };
 })();
 if (typeof module !== "undefined") module.exports = ILISKI;

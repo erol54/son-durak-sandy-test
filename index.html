@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="tr"><head><meta charset="utf-8">
-<title>Sandy Test 3.6.0</title><meta name="robots" content="noindex,nofollow"><link rel="stylesheet" href="panel.css">
+<title>Sandy Test 3.7.0</title><meta name="robots" content="noindex,nofollow"><link rel="stylesheet" href="panel.css">
 <meta name="claude:search" content="Türkçe, seçimlere dayalı bir görsel roman oyunu. Oyuncu, çöl kasabası Sandy'ye gelen genç karakterin işini, sevgilisini ve kaderini seçer; hikâye 17 farklı sona ulaşabilir. Fotoğraf gerçekliğinde sahneler ve karakterler, kayıt, geçmiş, son seçime dönme ve başarımlar içerir. Visual novel, interactive fiction, choice game.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="stylesheet" href="font/font.css">
@@ -44,28 +44,28 @@ html.kamera #bg img{animation:kamera 45s linear infinite alternate!important}htm
 <main id="title">
   <div id="hero"></div>
   <div><h1>Son Durak Sandy</h1><p>Bir valiz, bir resim, yarım kalmış bir hayat. Gerisini sen seçiyorsun.</p>
-  <nav><button id="devam" class="main" hidden>Devam et</button><button id="yeni" class="main">Yeni oyun</button><button id="arsiv">Arşiv</button><button id="ayarlar">Ayarlar</button><button id="cik" hidden>Oyundan çık</button></nav></div>
+  <nav><button id="devam" class="main" hidden>Devam et</button><button id="yeni" class="main">Yeni oyun</button><button id="arsiv">Arşiv</button><button id="ayarlar">Ayarlar</button><button id="nasil">Nasıl oynanır</button><button id="hakkinda">Hakkında</button><button id="cik" hidden>Oyundan çık</button></nav></div>
   <small>Yetişkinler içindir: şiddet, ölüm, aldatma ve cinsellik içerir. 18 yaşından küçükler için uygun değildir. İlerlemen bu cihazda saklanır.</small>
 </main>
 
 <style>
 #kur{position:fixed;inset:0;display:grid;place-items:safe center;padding:16px;background:#1c1026cc;overflow-y:auto}
 #kur form{display:grid;grid-template-columns:220px minmax(0,1fr);gap:24px;background:var(--night);border-radius:18px;padding:24px;max-width:720px;width:100%}
-#onizle{background:#c4506a;border-radius:12px;display:flex;align-items:flex-end;overflow:hidden}#onizle{min-height:250px;justify-content:center;background:linear-gradient(#7a4a6e,#3a2440)}#onizle img{height:270px;display:block}#onizle p{margin:auto;padding:18px;text-align:center}
+#onizle{background:#c4506a;border-radius:12px;display:flex;align-items:flex-end;overflow:hidden}#onizle{min-height:250px;justify-content:center;background:linear-gradient(#7a4a6e,#3a2440)}#onizle{position:relative}#onizle img{position:absolute;bottom:0;left:50%;translate:-50%;height:min(100%,440px);display:block}#onizle p{margin:auto;padding:18px;text-align:center}
 #kur h2{font-size:32px}#kur fieldset{border:0;padding:0;margin:16px 0 0}#kur legend,#kur label.t{font-weight:600;margin-bottom:6px;display:block;padding:0}
 #kur input[type=text]{width:100%;height:46px;border:2px solid #6b4b7c;border-radius:10px;background:#170d1f;padding:0 12px}
 .op{display:flex;flex-wrap:wrap;gap:8px}.op label{cursor:pointer}.op input{position:absolute;opacity:0}
 .op span{display:flex;align-items:center;gap:8px;min-height:44px;padding:6px 14px;border-radius:10px;background:#3b2549}
 .op input:checked+span{background:var(--sun);color:var(--ink);font-weight:800}.op input:focus-visible+span{outline:3px solid #8fe0d8}
+.ikiad{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}.ikiad input{width:100%;min-width:0;box-sizing:border-box}
 .op i{width:18px;height:18px;border-radius:50%}
-@media(max-width:600px){#kur form{grid-template-columns:1fr;padding:18px;gap:14px}#onizle{min-height:0;height:170px}#onizle img{height:170px}}
+@media(max-width:600px){#kur form{grid-template-columns:1fr;padding:18px;gap:14px}#onizle{min-height:0;height:170px}#onizle img{height:100%}}
 </style>
 <div id="kur" hidden><form id="kurf">
   <div id="onizle"></div>
   <div><h2>Sen kimsin?</h2>
-  <label class="t" for="ad" style="margin-top:16px">Adın (soyadın Carter)</label><input type="text" id="ad" maxlength="14" value="Logan" autocomplete="off">
+  <div class="ikiad"><div><label class="t" for="ad">Adın</label><input type="text" id="ad" maxlength="14" value="Logan" autocomplete="off"></div><div><label class="t" for="soyad">Soyadın</label><input type="text" id="soyad" maxlength="16" value="Carter" autocomplete="off"></div></div>
   <fieldset><legend>Karakter</legend><div class="op"><label><input type="radio" name="cins" id="ce" value="e" checked><span>Erkek</span></label><label><input type="radio" name="cins" id="ck" value="k"><span>Kadın</span></label></div></fieldset>
-  <fieldset id="ilkask" hidden><legend>İlk aşkın</legend><div class="op"><label><input type="radio" name="ilk" id="il" value="logan" checked><span>Logan</span></label><label><input type="radio" name="ilk" id="ia" value="amila"><span>Amila</span></label></div></fieldset>
   <p style="margin:18px 0 0">Bu hayatı sen yaşayacaksın. Verdiğin kararlar geri alınamaz.</p>
   <div class="op" style="margin-top:22px"><button class="main">Hikâyeye başla</button><button type="button" id="vazgec">Geri</button></div></div>
 </form></div>
@@ -90,6 +90,7 @@ html.kamera #bg img{animation:kamera 45s linear infinite alternate!important}htm
 #metin{font-size:var(--yazi,20px);line-height:1.5;margin:0;max-width:62ch;min-height:3em}
 #metin.an{color:#e9cfe0}
 #ileri{position:absolute;right:max(18px,calc(50% - 460px));bottom:12px;font-size:14px;opacity:.75}
+#atla{float:right;margin:0 0 6px 8px;font-size:14px;padding:4px 12px;background:#46295a;opacity:.85}
 #onceki{float:right;margin:0 0 6px 14px;font-size:14px;padding:4px 12px;background:#46295a;opacity:.85}#onceki:disabled{visibility:hidden}.geride #metin{opacity:.72}.geride #sahne{filter:saturate(.55)}
 #sure{position:absolute;top:-76px;left:50%;translate:-50%;width:64px;height:64px;border-radius:50%;display:grid;place-items:center;font:700 23px/1 "Zilla Slab",Georgia,serif;color:var(--cream,#fff3dc);background:conic-gradient(var(--halka,#ffb55c) calc(var(--p,1)*360deg),#46295a 0);box-shadow:0 4px 16px #0008}#sure[hidden]{display:none}#sure b{display:grid;place-items:center;width:50px;height:50px;border-radius:50%;background:var(--night);font:inherit}#sure.az{--halka:#ff5d6c}@media(max-width:760px) and (orientation:portrait),(max-width:760px) and (min-height:521px){#sure{position:static;float:right;clear:right;translate:none;margin:4px 0 6px 14px;width:48px;height:48px;font-size:18px}#sure b{width:36px;height:36px}}
 #sec{clear:both;display:grid;gap:8px;margin-top:12px}
@@ -102,7 +103,7 @@ html.kamera #bg img{animation:kamera 45s linear infinite alternate!important}htm
 #bolum{position:fixed;inset:0;z-index:6;display:grid;place-content:center;justify-items:center;text-align:center;background:var(--rose);color:#2a1020;padding:20px;cursor:pointer;gap:12px}
 #bolum p{margin:0;font-weight:800;font-size:18px}#bolum h2{font-size:clamp(42px,8vw,92px)}
 #sahne .foto{transition:filter .5s,scale .5s;transform-origin:50% 100%}
-[data-ruh=kizgin] .foto{filter:contrast(1.12) saturate(1.15) brightness(.94);scale:1.05}[data-ruh=uzgun] .foto{filter:saturate(.62) brightness(.88)}[data-ruh=mutlu] .foto{filter:brightness(1.08) saturate(1.08)}[data-ruh=saskin] .foto{scale:1.03}
+[data-ruh=kizgin] .foto{scale:1.04}[data-ruh=uzgun] .foto{filter:saturate(.8) brightness(.93)}[data-ruh=saskin] .foto{scale:1.03}
 .sade #bg *{animation:none!important}.sade #sahne.yakin{transform:none}
 @media(max-width:760px) and (orientation:portrait),(max-width:760px) and (min-height:521px){#ust{flex-wrap:wrap}#ust dl{order:3;flex-basis:100%}#ilerle{flex:1}#ilerle span{font-size:0}#ilerle b{font-size:14px}#cubuk{flex:1;width:auto}.kisi{height:min(94%,460px,118vw)}#sol,#sag{left:50%;right:auto;translate:-50%}.sus{opacity:0}#metin{font-size:calc(var(--yazi,20px) - 2px)}#ust{font-size:14px}#ust dl{gap:0 12px}#kutu{padding-top:24px;max-height:68vh;overflow-y:auto;overflow-x:clip}#isim{position:static;display:inline-block;margin:-10px 0 10px}#kutu{padding-top:18px}}
 @media(max-height:560px){#kutu{min-height:120px}}
@@ -115,8 +116,8 @@ html.kamera #bg img{animation:kamera 45s linear infinite alternate!important}htm
 #sol,#sag{left:50%;right:auto;translate:-50%}.kisi{height:min(96%,460px,50vw)}.sus{opacity:0}#sure{position:static;translate:none;float:right;width:44px;height:44px;font-size:16px;margin:0 0 6px 10px}
 #bg img[src*="sahne_"]{top:48px;width:42%;height:calc(100% - 48px)}
 #ust{padding-inline:max(14px,env(safe-area-inset-left)) max(14px,env(safe-area-inset-right))}
-#kur{padding:8px max(16px,env(safe-area-inset-right)) 8px max(16px,env(safe-area-inset-left))}#kur form{grid-template-columns:170px minmax(0,1fr);gap:18px;padding:14px 18px}#onizle{min-height:0;height:100%}#onizle img{height:min(240px,62vh)}
-#kur form>div:last-child{display:grid;grid-template-columns:1fr 1fr;gap:0 16px;align-content:center}#kur form>div:last-child>:is(h2,label,input){grid-column:1/-1}#kur h2{font-size:24px}#kur label.t{margin-top:8px!important;margin-bottom:4px}#kur fieldset{margin-top:10px}#kur form>div:last-child>p{margin:12px 0 0;font-size:14px;line-height:1.35;grid-column:1}#kur form>div:last-child>.op{margin-top:12px!important;grid-column:2;align-content:center;flex-wrap:nowrap}#kur .op button{padding-inline:14px;white-space:nowrap}
+#kur{padding:8px max(16px,env(safe-area-inset-right)) 8px max(16px,env(safe-area-inset-left))}#kur form{grid-template-columns:170px minmax(0,1fr);gap:18px;padding:14px 18px}#onizle{min-height:0;height:100%}#onizle img{height:min(100%,280px)}
+#kur form>div:last-child{display:grid;grid-template-columns:1fr 1fr;gap:0 16px;align-content:center}#kur form>div:last-child>:is(h2,label,input){grid-column:1/-1}#kur h2{font-size:24px}#kur label.t{margin-top:8px!important;margin-bottom:4px}#kur fieldset{margin-top:10px}#kur form>div:last-child>p{margin:12px 0 0;font-size:14px;line-height:1.35;grid-column:1}#kur form>div:last-child>.op{margin-top:12px!important;grid-column:2;align-content:center;flex-wrap:nowrap}#kur .op button{padding-inline:14px;white-space:nowrap}#ilkask:not([hidden])~p{display:none}#ilkask{grid-column:1}#kur form>div:last-child>.op{align-self:end}
 #son{padding:12px;gap:8px}#son h2{font-size:44px}#son p{font-size:17px}#son nav{margin-top:6px}
 #title{padding-block:18px;padding-inline:max(5vw,env(safe-area-inset-left)) max(5vw,env(safe-area-inset-right))}#title h1{font-size:40px;max-width:none}#title p{margin-top:6px;font-size:16px}#title nav{margin-top:12px;width:min(420px,52%);display:grid;grid-template-columns:1fr 1fr}#title small{max-width:52%;font-size:12px;margin-top:10px}#hero{--b:min(88vh,44vw);left:auto;right:max(12px,env(safe-area-inset-right))}#hero::after{display:none}
 .ikili .kisi{height:min(94%,34vw)}.ikili .kisi:has(img[src*="-cocuk"]){height:min(76%,27vw)}
@@ -125,7 +126,7 @@ html.kamera #bg img{animation:kamera 45s linear infinite alternate!important}htm
 <section id="oyun" hidden>
   <header id="ust"><dl id="puan"></dl><div id="ilerle"><span>Hikâye <b id="yuzde">%0</b></span><div id="cubuk" role="progressbar" aria-label="Hikâyede ilerleme" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i id="dolu"></i></div></div><button id="iliski">İlişkilerim</button><button id="menu">Menü</button></header>
   <div id="sahne"><div id="sol" class="kisi"></div><div id="sag" class="kisi"></div><div id="not" aria-live="polite"></div></div>
-  <div id="kutu"><button id="onceki" type="button" title="Sol ok ya da fare tekerleği" hidden>Önceki söz</button><b id="isim" hidden></b><div id="sure" role="timer" aria-label="Seçim için kalan süre" hidden><b></b></div><p id="metin" aria-live="polite"></p><div id="sec"></div><span id="ileri">Devam için tıkla</span></div>
+  <div id="kutu"><button id="onceki" type="button" title="Sol ok ya da fare tekerleği" hidden>Önceki söz</button><b id="isim" hidden></b><div id="sure" role="timer" aria-label="Seçim için kalan süre" hidden><b></b></div><p id="metin" aria-live="polite"></p><div id="sec"></div><button id="atla" type="button" title="G tuşu" hidden>Okunanı geç</button><span id="ileri">Devam için tıkla</span></div>
 </section>
 <div id="bolum" hidden><p id="bust"></p><h2 id="bad"></h2></div>
 
@@ -154,12 +155,15 @@ dialog h2{font-size:32px;margin-bottom:16px}dialog h3{font-size:22px;margin:24px
 .olc{display:grid;grid-template-columns:92px minmax(0,1fr) 52px;gap:12px;align-items:center;min-height:32px}.olc b{text-align:right}.ray{height:12px;border-radius:7px;background:#ffffff1f;position:relative;overflow:hidden}.ray::after{content:"";position:absolute;left:50%;top:0;bottom:0;width:2px;background:var(--sand)}.ray.sifir::after{display:none}.ray i{position:absolute;top:0;bottom:0}
 .dus{margin:0;padding-left:20px}.dus li{margin:5px 0}.dus small,.gec small{display:block;font-size:14px;opacity:.75}.gec{list-style:none;margin:0;padding:0}.gec li{padding:9px 12px;background:#3b2549;border-radius:8px;margin-bottom:6px}.gec li.k{background:#5a2438}
 @media(max-width:600px){#idetay .ust{grid-template-columns:110px minmax(0,1fr)}#idetay .ust .yuz{height:130px}#idetay h3{font-size:25px}#iliste{grid-template-columns:repeat(2,minmax(0,1fr))}.olc{grid-template-columns:82px minmax(0,1fr) 46px;gap:8px}}
+.kimdir{background:#3b2549;border-radius:10px;padding:12px 16px}.kimdir b{font:700 19px/1.25 "Zilla Slab",Georgia,serif;color:var(--sun)}#idetay .kimdir p{margin:8px 0 0}#idetay .kimdir .kilit{opacity:.65;font-size:15px}
+#idigerl{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:10px}.dk{display:grid;grid-template-columns:84px minmax(0,1fr);gap:12px;background:#3b2549;border-radius:10px;overflow:hidden}.dk .yuz{height:100%;min-height:104px}.dk>div{padding:10px 12px 10px 0;font-size:15px}.dk b{display:block;font:700 19px/1.2 "Zilla Slab",Georgia,serif}.dk p{margin:5px 0 0;opacity:.85}
+.dizi{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}#adurum{min-height:1.5em;margin:12px 0 0;color:var(--sun);font-weight:800}.yardim dt{font-weight:800;color:var(--sun);margin-top:12px}.yardim dd{margin:2px 0 0}
 .ay label{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:52px;cursor:pointer}.ay small{display:block;font-size:14px;opacity:.8}.ay input[type=checkbox]{width:26px;height:26px;accent-color:var(--sun)}.ay input[type=range]{width:min(260px,45vw);accent-color:var(--sun)}.ay select{font:inherit;color:var(--sand);background:#3b2549;border:0;border-radius:10px;min-height:44px;padding:0 12px}
 #son{position:fixed;inset:0;z-index:7;display:grid;place-content:center;justify-items:center;text-align:center;padding:24px;background:#1c1026d6;gap:14px;overflow-y:auto}
 #son h2{font-size:clamp(44px,8vw,92px)}#son p{margin:0;font-size:20px;max-width:40ch}#son nav{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:12px}
 </style>
 <div id="son" hidden><p id="sayi"></p><h2 id="sadi"></h2><p id="sacik"></p><p id="sbas"></p><nav><button class="main" id="syeni">Yeni bir hayat</button><button id="sana">Ana ekran</button></nav></div>
-<dialog id="dmenu" aria-labelledby="mb"><h2 id="mb">Menü</h2><p id="mbil"></p><div class="l"><button class="main" data-k>Oyuna dön</button><button id="mkaydet">Oyunu kaydet</button><button id="myukle">Kayıt yükle</button><button id="miz">Babamın izi</button><button id="mkarar">Karar defterim</button><button id="mlog">Konuşma geçmişi</button><button id="mayar">Ayarlar</button><button id="mson">Sonlar ve başarımlar</button><button id="mana">Ana ekrana çık</button></div></dialog>
+<dialog id="dmenu" aria-labelledby="mb"><h2 id="mb">Menü</h2><p id="mbil"></p><div class="l"><button class="main" data-k>Oyuna dön</button><button id="mkaydet">Oyunu kaydet</button><button id="myukle">Kayıt yükle</button><button id="miz">Babamın izi</button><button id="mkarar">Karar defterim</button><button id="mlog">Konuşma geçmişi</button><button id="mayar">Ayarlar</button><button id="mnasil">Nasıl oynanır</button><button id="mson">Sonlar ve başarımlar</button><button id="mana">Ana ekrana çık</button></div></dialog>
 <dialog id="dyuva" aria-labelledby="yb"><h2 id="yb">Oyunu kaydet</h2><div id="yuvalar" class="satirlar"></div><p id="ydurum" role="status"></p><button class="main kapat" data-k>Kapat</button></dialog>
 <dialog id="darsiv" aria-labelledby="arb"><h2 id="arb">Arşiv</h2>
 <nav class="sekme" role="tablist"><button role="tab" data-s="kayit">Kayıtlar</button><button role="tab" data-s="bolumler">Bölümler</button><button role="tab" data-s="sonlar">Sonlar</button><button role="tab" data-s="basarim">Başarımlar</button></nav>
@@ -173,17 +177,36 @@ dialog h2{font-size:32px;margin-bottom:16px}dialog h3{font-size:22px;margin:24px
 <h3>Ses</h3>
 <label><span>Müzik <b id="amuzikd"></b></span><input type="range" id="amuzik" min="0" max="100" step="5"></label>
 <label><span>Ortam ve efekt <b id="asesd"></b></span><input type="range" id="ases" min="0" max="100" step="5"></label>
+<label><span>Bütün sesleri kapat<small class="masaustu">Oyunda M tuşu da aynı işi görür</small></span><input type="checkbox" id="asessiz"></label>
 <h3>Yazı</h3>
 <label><span>Yazı boyutu</span><select id="aboyut"><option value="1">Küçük</option><option value="2">Normal</option><option value="3">Büyük</option><option value="4">Çok büyük</option></select></label>
 <label><span>Yazı hızı</span><select id="ahiz"><option value="1">Yavaş</option><option value="2">Normal</option><option value="3">Hızlı</option><option value="4">Anında</option></select></label>
 <label><span>Küfür filtresi<small>Açıkken küfürler yıldızlı görünür</small></span><input type="checkbox" id="akufur"></label>
 <h3>Seçimler</h3>
-<label><span>Seçim süresi<small>Süre dolarsa Logan son seçeneği yapar. Büyük kararlarda süre işlemez.</small></span><select id="asure"><option value="0">Süresiz</option><option value="20">20 saniye</option><option value="35">35 saniye</option><option value="60">60 saniye</option></select></label>
+<label><span>Seçim süresi<small>Süre dolarsa hikâyeyi en az değiştiren seçenek yapılır. Büyük kararlarda süre işlemez.</small></span><select id="asure"><option value="0">Süresiz</option><option value="20">20 saniye</option><option value="35">35 saniye</option><option value="60">60 saniye</option></select></label>
 <label><span>Otomatik ilerle<small>Sadece seçimlerde durur</small></span><input type="checkbox" id="aoto"></label>
-</div><button class="main kapat" data-k>Kapat</button></dialog>
-<dialog id="diliski" aria-labelledby="ib"><h2 id="ib">İlişkilerim</h2><p id="ibos">Henüz kimseyle tanışmadın.</p><div id="iliste"></div><div id="idetay" hidden></div><button class="main kapat" data-k>Oyuna dön</button></dialog>
+<label><span>Otomatik ilerleme hızı</span><select id="aotohiz"><option value="1">Yavaş</option><option value="2">Normal</option><option value="3">Hızlı</option></select></label>
+<label><span>İlişki bildirimleri<small>“Bunu hatırlayacak” gibi kısa yazılar</small></span><input type="checkbox" id="abildirim"></label>
+</div><div class="dizi"><button id="avarsay">Varsayılan ayarlar</button></div>
+<div id="averi"><h3>Kayıtların</h3><p>Kayıtlarını dosyaya aktarıp başka bir bilgisayarda kaldığın yerden sürdürebilirsin.</p><div class="dizi"><button id="aaktar" class="masaustu">Dosyaya aktar</button><button id="ayukle" class="masaustu">Dosyadan yükle</button><button id="asil">Bütün ilerlemeyi sil</button><input type="file" id="adosya" accept=".json,application/json" hidden></div></div>
+<p id="adurum" role="status"></p><button class="main kapat" data-k>Kapat</button></dialog>
+<dialog id="diliski" aria-labelledby="ib"><h2 id="ib">İlişkilerim</h2><p id="ibos">Henüz kimseyle tanışmadın.</p><div id="iliste"></div><div id="idiger" hidden><h3>Tanıdığın diğer kişiler</h3><div id="idigerl"></div></div><div id="idetay" hidden></div><button class="main kapat" data-k>Oyuna dön</button></dialog>
 <dialog id="diz" aria-labelledby="izb"><h2 id="izb">Babamın izi</h2><p id="izbilgi"></p><ul id="izler"></ul><button class="main kapat" data-k>Kapat</button></dialog>
 <dialog id="dkarar" aria-labelledby="kb"><h2 id="kb">Karar defterim</h2><div id="kararlar"></div><button class="main kapat" data-k>Kapat</button></dialog>
+<dialog id="dnasil" aria-labelledby="nb"><h2 id="nb">Nasıl oynanır</h2><dl class="yardim">
+<dt>Hikâyeyi ilerlet</dt><dd>Ekrana dokun ya da tıkla. Klavyede boşluk veya Enter.</dd>
+<dt>Seçim yap</dt><dd>Seçeneğe bas ya da numarasını kullan. Kararlar geri alınmaz ve kimin yanında kalacağını, nasıl biteceğini belirler.</dd>
+<dt>Kaçırdığın sözü oku</dt><dd>“Önceki söz” düğmesi son seçime kadar geri gider. Daha eskisi Menü’deki konuşma geçmişinde.</dd>
+<dt>Okunanı geç</dt><dd>Daha önce okuduğun yerlerde çıkar, seni sıradaki seçime ya da yeni satıra götürür. Klavyede G.</dd>
+<dt>İlişkilerim</dt><dd>Kimin sana nasıl baktığı ve kim olduğu burada. Tanıdıkça hikâyeleri açılır. Klavyede I.</dd>
+<dt>Babamın izi</dt><dd>Bulduğun ipuçları Menü’de birikir. Yeterince bulursan gerçeği kendin çözersin. Klavyede B.</dd>
+<dt>Kaydet</dt><dd>Oyun kendiliğinden kaydedilir. Ayrıca Menü’den altı ayrı kayıt alabilirsin.</dd>
+<dt class="masaustu">Diğer tuşlar</dt><dd class="masaustu">Esc menü, M ses, F11 tam ekran.</dd></dl><button class="main kapat" data-k>Kapat</button></dialog>
+<dialog id="dhakkinda" aria-labelledby="hb"><h2 id="hb">Son Durak Sandy</h2><p id="hsurum"></p>
+<p>Seçimlere dayalı bir hikâye oyunu. Aldığın kararlara göre 17 farklı sonla bitebilir.</p>
+<p>Oyundaki kişiler, kurumlar ve olaylar kurgudur.</p>
+<p>Yetişkinler içindir: şiddet, ölüm, aldatma ve cinsellik içerir. 18 yaşından küçükler için uygun değildir.</p>
+<p>İlerlemen yalnız bu cihazda saklanır. İnternet yalnız güncelleme için kullanılır.</p><button class="main kapat" data-k>Kapat</button></dialog>
 <dialog id="dlog" aria-labelledby="lb"><h2 id="lb">Konuşma geçmişi</h2><div id="gecmis"></div><button class="main kapat" data-k>Kapat</button></dialog>
-<script src="img/liste.js?s=1798148261680"></script><script src="kisiler.js?s=1798148261680"></script><script src="story.js?s=1798148261680"></script><script src="ses.js?s=1798148261680"></script><script src="iliski.js?s=1798148261680"></script><script src="game.js?s=1798148261680"></script>
+<script src="img/liste.js?s=1798181879552"></script><script src="kisiler.js?s=1798181879552"></script><script src="adlar.js?s=1798181879552"></script><script src="kimdir.js?s=1798181879552"></script><script src="surum.js?s=1798181879552"></script><script src="story.js?s=1798181879552"></script><script src="ses.js?s=1798181879552"></script><script src="iliski.js?s=1798181879552"></script><script src="game.js?s=1798181879552"></script>
 </body></html>
