@@ -1,6 +1,16 @@
 /* Oyunda gösterilen güncelleme notları: [sürüm, tarih, başlık, maddeler], en yenisi başta */
 const YENILIK = [
  [
+  "3.13.0",
+  "25 Aralık 2026",
+  "Çizgi roman görünümü",
+  [
+   "Oyunun bütün resimleri çizgi roman tarzında yeniden çizildi: karakterler, ifadeler, mekânlar ve özel sahneler.",
+   "Eski gerçekçi resimler de duruyor. Ayarlar’daki “Görünüm” seçeneğinden istediğin zaman geçebilirsin.",
+   "Hikâye, seçimler ve kayıtlar aynı."
+  ]
+ ],
+ [
   "3.12.1",
   "25 Aralık 2026",
   "Eski kayıt düzeltmesi",
