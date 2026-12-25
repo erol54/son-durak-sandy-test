@@ -1,6 +1,16 @@
 /* Oyunda gösterilen güncelleme notları: [sürüm, tarih, başlık, maddeler], en yenisi başta */
 const YENILIK = [
  [
+  "3.14.0",
+  "25 Aralık 2026",
+  "Her yerin kendi görünüşü",
+  [
+   "Los Angeles’taki ev artık Sandy’deki eve benzemiyor. Montana’da okursan pencereden karlı dağlar görünüyor.",
+   "Yeni mekânlar: Rory’nin evi, yurt salonu, arşiv, Montana’daki amirin odası, mezarlık, motel girişi, tek kişilik ev ve yatak odası.",
+   "Mavi duvarlı evin duvarı artık gerçekten mavi."
+  ]
+ ],
+ [
   "3.13.0",
   "25 Aralık 2026",
   "Çizgi roman görünümü",

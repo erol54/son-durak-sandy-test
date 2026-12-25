@@ -221,7 +221,7 @@ O geceyi hatırladın. Seni uyutmayan şey gördüklerin değildi. Onu dinlemedi
 [tepki=amila_ayrilik1] amila(uzgun): Bunu bu kadar güzel söylemeseydin gitmek daha kolay olurdu.
 [tepki=amila_ayrilik2] amila(uzgun): O zaman bana adımı yeniden sorarsın. Baştan başlarız.
 [tepki=amila_ayrilik3] amila(kizgin): Zor olunca değil. Yalnız kalınca. Arada dağ kadar fark var.
-@bg ev_gece
+@bg ryan_ev
 @muzik veda
 O gece Ryan'ın koltuğunda uyudun. Daha doğrusu uzandın.
 Dışarıda yağmur başladı.
@@ -233,7 +233,7 @@ Dışarıda yağmur başladı.
 @muzik veda
 [ilksoz !ilk=logan] Omzunda ağlayışı, alnını boynuna saklayışı. "Bir gün gidersen kaybeden sen olursun," demişti.
 [ilksoz ilk=logan] Omzunda ağlayışın, kolunu sana doladığı an. "Bir gün gidersem kaybeden ben olurum," demişti.
-@bg ev_gece
+@bg ryan_ev
 @muzik veda
 [mavi=aldatti ilksoz=soz] Sen gitmemiştin. Sözünü tutmuştun. Yine de kaybeden sendin.
 [mavi=aldatti ilksoz=agladi] O gece onun önünde ağlamıştın. Bu gece Ryan duymasın diye yastığa ağladın.
@@ -485,7 +485,7 @@ O gece uyuyamadın. Seni uyutmayan kamyon değildi, o addı. Sandy.
 -> polis_arsiv
 
 # polis_arsiv
-@bg kutuphane
+@bg arsiv
 @kisi yok
 Nisanda arşivin gece nöbetini istedin. Kimse sebebini sormadı.
 Gece 03.00'te ekrana kendi soyadını yazdın. Tuşa basmak dört dakikanı aldı.
@@ -504,7 +504,7 @@ samuel: Ekranda ne yazıyorsa oku. Kâğıda geçiriyorum. İki kopya. Bir daha 
 
 # polis_amir
 [sehir=la] @bg amir_oda
-[sehir=mt] @bg serif
+[sehir=mt] @bg amir_montana
 @kisi amir
 İki gün sonra amir seni çağırdı. Kapıyı kendi eliyle kapattı.
 amir: Arşivde ne arıyordun?
@@ -571,7 +571,7 @@ ryan: Şimdiden özledim. Kimseye söyleme.
 ? Okurum, cevap yazmam. -> t_ryan ; ryan.a-1 tepki=tr3
 
 # amila_veda
-@bg ev
+@bg ev_mavi
 Geriye bir tek mavi duvarlı ev kalmıştı. Amila'nın galeride iki yıllık sözleşmesi vardı. Senin ise burada kalmak için bir sebebin yoktu.
 amila: Gideceksin. Daha burada oturuyorsun ama aklın çoktan gitmiş.
 ? "Uzaktan da sürdürürüz. Ben sana her gece yazarım." -> donus ; mavi=uzak amilakapi amila.r+1 iz:soz tepki=ve1
@@ -1236,7 +1236,7 @@ S.C. Resmin arkasındaki harfler.
 -> hafta
 
 # hafta
-@bg motel
+@bg motel_giris
 Motele döndüğünde saat 23.10'du. Tommy tezgâhın arkasında uyumamak için bozuk para diziyordu.
 tommy: Walt'ı duydum. İyiymiş. Şey... bir de oda meselesi var. Haftalık yetmiş dolar, peşin.
 İş bulana kadar cebindeki parayı dikkatli harcaman gerekiyordu.
@@ -1345,7 +1345,7 @@ Hava kararırken siyah bir cip yaklaştı, farlarını yüzüne tuttu, sonra ger
 -> hafta_harita
 
 # iz_arsiv
-@bg kutuphane
+@bg arsiv
 Arşiv, belediyenin bodrumunda iki raftan ibaretti. Görevli sana 2013 cildini getirdi. Babanın öldüğü haftanın sayfası jiletle kesilmişti.
 ? Görevliye bu cildi en son kimin aldığını sorarım. -> iz_arsiv_kim ; vicdan+1
 ? Bir hafta sonraki gazeteye bakarım. -> iz_arsiv_hafta ; saygi+1
@@ -2210,7 +2210,8 @@ ben: Söyle o zaman.
 -> kule_anlat
 
 # cozum
-@bg ev_gece
+[!ask=yok] @bg ev_gece
+[ask=yok] @bg yalniz_ev_gece
 Kimsenin gelip anlatmasını beklemedin. Bir gece masayı boşalttın ve bulduğun her şeyi yan yana dizdin. Ortaya babanın resmini koydun.
 [kayitcikti] Şehir arşivinden sakladığın çıktı: "Rapor: 2 sayfa. Belge bulunamadı."
 [ip_kursun] Kapıdaki kurşun deliğini çizdiğin kâğıt.
@@ -2523,7 +2524,7 @@ ben: Bugün bitiriyoruz baba.
 -> f_ciftci
 
 # yalniz_it
-@bg ev_gece
+@bg yalniz_ev_gece
 İki gece sonra kapının önünde bir köpek yatıyordu. Kaburgaları sayılıyordu, bir kulağı yarımdı. Seni görünce kalkmadı, yalnızca baktı.
 ? Kapıyı açık bırakır, kenara çekilirim. -> yalniz_it_al ; vicdan+1 kopek
 ? Önüne su ve yemek koyar, kapıyı kapatırım. -> yalniz_it_su ; saygi+1
@@ -2560,7 +2561,7 @@ Cevap vermedin.
 [tepki=yalniz31] tommy: Ekmeği bölen, kahveyi de yapar. Kural bu. Şimdi uydurdum.
 [tepki=yalniz32] walt: Bana ekmek getiren son kişi karımdı. Otur, sen de ye.
 [tepki=yalniz33] Kabuğu çıtırdadı, buharı yüzüne geldi. Yalnızlığın iyi tarafı buydu, kimse son lokmayı istemedi.
-@bg ev
+@bg yalniz_ev
 O hafta doğum günündü. Kimseye söylemedin. Annen sabah aradı, şarkının yarısında ağladı, öbür yarısını sen söyledin.
 @tel samuel | 10.05
 samuel: Doğum günün kutlu olsun.
@@ -3481,7 +3482,7 @@ Amila resim okuyordu. Hızlı konuşur, uzun susardı. İlk ay sadece kapanışt
 amila: Sen hiç kimseden söz etmiyorsun. Ben sana dişçimi bile anlattım.
 ben: Alışkanlık.
 amila: Kötü bir alışkanlık. Sigara gibi. Bırakması zor, yanındakine de zararı var.
-@bg yurt
+@bg yurt_salon
 İkinci ay Amila'yı arkadaşlarınla tanıştırdın. Yurdun ortak salonunda eski bir bilardo masası vardı.
 ryan(mutlu): Kaybeden pizzayı ısmarlar. Baştan söyleyeyim, ben hiç kaybetmem.
 On dakika sonra pizzayı Ryan ısmarlıyordu.
@@ -3798,7 +3799,7 @@ O gece uyumadınız. Konuştunuz, sustunuz, makarna yaptınız. Sabaha karşı A
 [soz] Kapının arkasından boya kutusunu çıkardın. Üç haftadır orada saklıyordun. Güneş doğduğunda duvar maviydi.
 [!soz] amila: Söz vermemiştin, biliyorum. Ben de istemedim. Ama gel, yine de boyayalım.
 [!soz] Güneş doğduğunda duvar maviydi. Ev sahibi depozitoyu yaktı. Değdi.
-@bg ev
+@bg ev_mavi
 Mutfağa sabah ışığı vurdu. Duvar hâlâ ıslaktı.
 @set mavi=birlikte
 -> mezuniyet
@@ -3946,7 +3947,7 @@ Eve döndüğünde mutfağın ışığı yanıyordu. Perde kımıldadı, sonra d
 -> hesap
 
 # uyku_ad
-@bg ev_gece
+@bg yatak_odasi
 O gece kendi sesine uyandın. Uykunda bir ad söylemiştin. Yanında yatanın adı değildi.
 {sev} gözleri açık tavana bakıyordu.
 sev: Üçüncü oldu bu. İlk ikisinde uyandırmadım.
@@ -3979,7 +3980,7 @@ Boşluk tam senin boyundaydı.
 -> final
 
 # aksam_poker
-@bg motel
+@bg motel_giris
 tommy: Kurallar basit. Blöf yaparsam kaşım oynuyor, ona bakmak yasak.
 Masada bir kamyoncu, bir rahibe ve Tommy vardı. Rahibe herkesi soydu.
 tommy(uzgun): Annemin ilaç parasıydı. Yarısı. Tamam, hepsi.
@@ -4892,7 +4893,7 @@ Zarfı aldın. Kanıtın vardı artık. Ama sırrın da hâlâ duruyordu ve onu 
 
 # yalniz
 @ch Bölüm 10, yalnız | Tek Kişilik
-@bg ev
+@bg yalniz_ev
 Üç ay sonra küçük bir ev tuttun. Bir masa, bir sandalye. İkinci sandalyeyi almadın, sebebini kendine de söylemedin.
 Ryan kasabaya yerleşti. Motelde Tommy'yle çalışıyordu.
 [ryankus] Seni görünce başını sallıyordu. O kadar.
@@ -5115,7 +5116,7 @@ O konu bir daha açılmadı. Ama evin her odasında duruyordu.
 # yasak_davet
 @off
 [!ask=yok] @bg ev_gece
-[ask=yok] @bg ev
+[ask=yok] @bg yalniz_ev
 Cebinde bir anahtar buldun. Etiketinde Lydia'nın el yazısı: "Victor perşembe şehirde. Arka kapı. Işık yakma."
 [!ask=yok] {sev} içeride uyuyordu. Anahtar avucunda ısındı.
 [ask=yok] Seni bekleyen kimse yoktu. Bunu bir özgürlük gibi düşünmeye çalıştın.
@@ -5207,7 +5208,7 @@ Lydia bir daha anahtar yollamadı. Bazı geceler konağın üst katında bir ı�
 -> mavi_yagmur
 
 # yalniz3
-@bg ev
+@bg yalniz_ev
 İlkbaharda kasaba yeşerir gibi yaptı. Bir sabah kapında bir sepet buldun. İçinde ekmek vardı, hâlâ sıcaktı.
 [lydiagece] Altında bir not: "Beni arama. Ama unutma. L."
 [!lydiagece] Altında bir not: "Yalnız yemek iyi gelmez. M." Mady hiç kabul etmedi.
@@ -5217,7 +5218,7 @@ Annenin hikâyesini düşündün. Kapını açık bırakmanın bir bedeli vardı
 ? Tek başıma yerim. Sıcakken. -> yalniz_dogum ; saygi+1 tepki=yalniz33
 
 # yalniz4
-@bg ev
+@bg yalniz_ev
 [kutlama] Ertesi sabah kapının koluna bir balon bağlanmıştı. Yarısı inmişti. Kimin yaptığını kimse söylemedi.
 Güzel bir sabahtı. Ama uzun sürmeyecekti.
 [lydiagece !s_yasak_davet] -> yasak_davet
@@ -5788,7 +5789,7 @@ Ve son gece geldi. Yarın her şey bitecekti, bir şekilde. Sandy hiç bu kadar 
 ? Mavi duvarın önünden geçerim. İskelede ışık var. -> songece_mavi ; kafa+1 ; amilayakin s_mavi_harf !ask=amila !s_mavi_yok
 
 # songece_ask
-@bg ev_gece
+@bg yatak_odasi
 @muzik ask
 Uyumadınız. Konuşmadınız da pek. {sev} yüzünü sana döndü.
 sev: Yarın ne olursa olsun, bu gece buradayız.
@@ -6259,7 +6260,7 @@ Ryan kapıyı kapatmadı, açmadı da. Sonra yana çekildi.
 -> t_oda
 
 # ozur_tommy
-@bg motel
+@bg motel_giris
 [tommyborc] ben: Sana "bana borçlusun" demiştim. O cümleyi Kane kurar. Ben kurmamalıydım.
 [tommyhapis] ben: Orada geçen günlerini hiç sormadım. Sormam gerekirdi.
 tommy(saskin): Kimse benden özür dilemez. Ne deniyor böyle durumda?
@@ -6283,6 +6284,8 @@ Kahveyi doldurdu. Para istemedi. Mady'de bu, affedildin demekti.
 -> t_oda
 
 # birlikte_iki
+@bg yatak_odasi
+@muzik ask
 @kisi yok
 [ask=vera] İlk toparlanan Mady oldu. Parmağını dudağından göğsüne indirdi, orada durmadı.
 [ask=vera] vera(mutlu): Bitti mi sandın? Ben daha yeni ısındım.
@@ -6333,7 +6336,8 @@ lydia(mutlu): On yılın acısını bir gecede çıkaramam. Ama başlayabilirim.
 ? "Biraz nefes alalım." -> lydia_sabah ; lydia.r-3 lydia.g+2 tepki=li3
 
 # yakinlik
-@bg ev_gece
+[!ask=vera|daniel] @bg ev_gece
+[ask=vera|daniel] @bg yatak_odasi
 @muzik ask
 [ask=vera] O hafta bir gece Mady işten 03.00'te döndü. Işığı yakmadı. Paltosunu yere bıraktı, doğruca yanına geldi.
 [ask=vera] vera(mutlu): Bütün gece bardakları kuruladım ve seni düşündüm. Uyumana izin vermeyeceğim.
@@ -6491,7 +6495,7 @@ dana(uzgun): Yüzüme bakmadan dinle o zaman. Sen de gel. Bekletme beni.
 
 # t_giz
 [!ikili] -> gizli1
-@bg ev_gece
+@bg yatak_odasi
 {sev} yanında kitap okuyordu. Telefonun titredi. Yazan {giz}, ekranı kendine çevirdin.
 @tel giz | 23.20
 [flort=vera] giz: [foto:bar] Bar kapandı. Senin tabureni ayırdım.
@@ -6592,7 +6596,7 @@ numara: Yarın konağa gel. Yalnız.
 -> gizli2
 
 # t_lydia
-@bg ev_gece
+@bg yatak_odasi
 Üç gece sonra, {sev} uyurken telefonun titredi.
 @tel lydia | 23.55 | Kayıtlı olmayan numara
 lydia: Victor uyuyor. Ben uyuyamıyorum.
@@ -6613,7 +6617,7 @@ lydia: Seni düşünüyorum. Bunu yazmamam gerekiyordu.
 [!amilaopus] -> lydia
 [ask=amila|yok] -> lydia
 [mavisoyledi] -> lydia
-@bg ev_gece
+@bg yatak_odasi
 O gece {sev} uyurken telefonun titredi. Amila'ydı.
 @tel amila | 00.30
 amila: O öpücüğü unutmaya çalışıyorum. Beceremiyorum.
@@ -6884,7 +6888,8 @@ Panayırdan iki gün sonra telefonun titredi. Amila'ydı.
 
 # t_numara
 [numara] -> mavi_duvar
-@bg ev_gece
+[!ask=yok] @bg ev_gece
+[ask=yok] @bg yalniz_ev_gece
 Gece 01.15'te telefonun titredi. Numara gizliydi.
 @tel numara | 01.15
 numara: Bu kasabada çok soru soruyorsun.
