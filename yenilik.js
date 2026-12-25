@@ -1,6 +1,18 @@
 /* Oyunda gösterilen güncelleme notları: [sürüm, tarih, başlık, maddeler], en yenisi başta */
 const YENILIK = [
  [
+  "3.10.0",
+  "25 Aralık 2026",
+  "Fotoğraflı ve gizli mesajlar",
+  [
+   "Mesajlarda artık fotoğraf var. Sana fotoğraf geliyor, bazı yerlerde sen de yolluyorsun. Üstüne basınca büyüyor.",
+   "Gizli ilişkilerde evdeyken mesaj geliyor. Silmezsen sevgilin görebilir, silersen o da fark edebilir.",
+   "Telefon düğmesinden istediğin konuşmayı silebiliyorsun. Silinen geri gelmez.",
+   "Yedi yeni mesajlaşma ve telefondan yakalanma sahnesi eklendi.",
+   "Sevişme sahnelerindeki konuşmalar daha açık. Herkes kendi karakterine göre konuşuyor, sonunda yeni seçimler var. Ayarlar’dan “Cinsellik sahneleri” kapalıysa görünmez."
+  ]
+ ],
+ [
   "3.9.0",
   "25 Aralık 2026",
   "Telefon, saç rengi ve yakınlık",

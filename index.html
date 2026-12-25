@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="tr"><head><meta charset="utf-8">
-<title>Sandy Test 3.9.0</title><meta name="robots" content="noindex,nofollow"><link rel="stylesheet" href="panel.css">
+<title>Sandy Test 3.10.0</title><meta name="robots" content="noindex,nofollow"><link rel="stylesheet" href="panel.css">
 <meta name="claude:search" content="Türkçe, seçimlere dayalı bir görsel roman oyunu. Oyuncu, çöl kasabası Sandy'ye gelen genç karakterin işini, sevgilisini ve kaderini seçer; hikâye 17 farklı sona ulaşabilir. Fotoğraf gerçekliğinde sahneler ve karakterler, kayıt, geçmiş, son seçime dönme ve başarımlar içerir. Visual novel, interactive fiction, choice game.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="stylesheet" href="font/font.css">
@@ -118,6 +118,7 @@ html.kamera #bg img{animation:kamera 45s linear infinite alternate!important}htm
 .tmes{display:flex;flex-direction:column;gap:6px;padding:12px;overflow-y:auto;flex:1;overscroll-behavior:contain}.tmes>:first-child{margin-top:auto}
 .tmes p{margin:4px 0 0;text-align:center;font-size:13px;opacity:.75}.tmes .tbol{font-weight:800;opacity:.9}.tmes .tgor{text-align:left;margin:0 0 0 6px}
 .balon{align-self:flex-start;max-width:82%;background:#43305a;border-radius:18px 18px 18px 5px;padding:8px 13px;font-size:calc(var(--yazi,20px) - 3px);line-height:1.35;overflow-wrap:anywhere}.balon b{display:block;font-size:13px;color:var(--sun)}.balon.ben{align-self:flex-end;background:var(--sun);color:var(--ink);border-radius:18px 18px 5px 18px}
+.tfoto{display:block;width:100%;min-height:0;padding:0;margin:2px 0 7px;border-radius:12px;overflow:hidden;background:none;aspect-ratio:16/10}.tfoto img{display:block;width:100%;height:100%;object-fit:cover}.balon:has(.tfoto){width:82%}#dfoto{width:min(960px,calc(100vw - 24px));padding:14px}#dfotoic img{display:block;width:100%;max-height:72vh;object-fit:contain;border-radius:12px}#dfoto .kapat{margin-top:12px}#telsil{margin-right:8px}
 .yaziyor{display:flex;gap:5px;align-items:center;min-height:38px;flex-wrap:wrap}.yaziyor b{flex-basis:100%}.yaziyor i{width:8px;height:8px;border-radius:50%;background:var(--sand);animation:nokta 1s infinite alternate}.yaziyor i:nth-of-type(2){animation-delay:.25s}.yaziyor i:nth-of-type(3){animation-delay:.5s}@keyframes nokta{from{opacity:.25}}
 .mesajda #isim{display:none}.mesajda #metin{position:absolute;width:1px;height:1px;min-height:0;overflow:hidden;clip-path:inset(50%)}.mesajda #kutu{min-height:92px}.mesajda #sec{margin-top:0}.mesajda #kutu:has(#onceki:not([hidden])) #sec:not(:empty){padding-top:8px}
 @media(min-width:761px){.telde #sure{left:90%}.telde #not{left:auto;right:16px;transform:none;justify-items:end}}
@@ -214,7 +215,7 @@ dialog h2{font-size:32px;margin-bottom:16px}dialog h3{font-size:22px;margin:24px
 <dt>Kaçırdığın sözü oku</dt><dd>“Önceki söz” düğmesi son seçime kadar geri gider. Daha eskisi Menü’deki konuşma geçmişinde.</dd>
 <dt>Okunanı geç</dt><dd>Daha önce okuduğun yerlerde çıkar, seni sıradaki seçime ya da yeni satıra götürür. Klavyede G.</dd>
 <dt>İlişkilerim</dt><dd>Kimin sana nasıl baktığı ve kim olduğu burada. Tanıdıkça hikâyeleri açılır. Klavyede I.</dd>
-<dt>Telefon</dt><dd>Mesaj gelince telefon açılır. Tırnaklı seçenekler cevap olarak gider, ötekiler “Görüldü” bırakır. Eski konuşmalar üstteki Telefon düğmesinde durur, kırmızı nokta okunmamış mesaj demektir. Klavyede T.</dd>
+<dt>Telefon</dt><dd>Mesaj gelince telefon açılır. Tırnaklı seçenekler cevap olarak gider, ötekiler “Görüldü” bırakır. Eski konuşmalar üstteki Telefon düğmesinde durur, kırmızı nokta okunmamış mesaj demektir. Fotoğrafa basınca büyür. Bir konuşmayı oradan silebilirsin, silinen geri gelmez. Klavyede T.</dd>
 <dt>Babamın izi</dt><dd>Bulduğun ipuçları Menü’de birikir. Yeterince bulursan gerçeği kendin çözersin. Klavyede B.</dd>
 <dt>Kaydet</dt><dd>Oyun kendiliğinden kaydedilir. Ayrıca Menü’den altı ayrı kayıt alabilirsin.</dd>
 <dt class="masaustu">Diğer tuşlar</dt><dd class="masaustu">Esc menü, M ses, F11 tam ekran.</dd></dl><button class="main kapat" data-k>Kapat</button></dialog>
@@ -224,7 +225,8 @@ dialog h2{font-size:32px;margin-bottom:16px}dialog h3{font-size:22px;margin:24px
 <p>Oyundaki kişiler, kurumlar ve olaylar kurgudur.</p>
 <p>Yetişkinler içindir: şiddet, ölüm, aldatma ve cinsellik içerir. 18 yaşından küçükler için uygun değildir.</p>
 <p>İlerlemen yalnız bu cihazda saklanır. İnternet yalnız güncelleme için kullanılır.</p><button class="main kapat" data-k>Kapat</button></dialog>
-<dialog id="dtel" aria-labelledby="telbas"><h2 id="telbas">Telefon</h2><button id="telgeri" type="button" hidden>Bütün konuşmalar</button><div id="telic"></div><button class="main kapat" data-k>Kapat</button></dialog>
+<dialog id="dfoto" aria-label="Fotoğraf"><div id="dfotoic"></div><button class="main kapat" data-k>Kapat</button></dialog>
+<dialog id="dtel" aria-labelledby="telbas"><h2 id="telbas">Telefon</h2><button id="telgeri" type="button" hidden>Bütün konuşmalar</button><div id="telic"></div><button id="telsil" type="button" hidden>Konuşmayı sil</button><button class="main kapat" data-k>Kapat</button></dialog>
 <dialog id="dlog" aria-labelledby="lb"><h2 id="lb">Konuşma geçmişi</h2><div id="gecmis"></div><button class="main kapat" data-k>Kapat</button></dialog>
-<script src="img/liste.js?s=1798193004248"></script><script src="kisiler.js?s=1798193004248"></script><script src="adlar.js?s=1798193004248"></script><script src="kimdir.js?s=1798193004248"></script><script src="surum.js?s=1798193004248"></script><script src="yenilik.js?s=1798193004248"></script><script src="story.js?s=1798193004248"></script><script src="ses.js?s=1798193004248"></script><script src="iliski.js?s=1798193004248"></script><script src="game.js?s=1798193004248"></script>
+<script src="img/liste.js?s=1798194493360"></script><script src="kisiler.js?s=1798194493360"></script><script src="adlar.js?s=1798194493360"></script><script src="kimdir.js?s=1798194493360"></script><script src="surum.js?s=1798194493360"></script><script src="yenilik.js?s=1798194493360"></script><script src="story.js?s=1798194493360"></script><script src="ses.js?s=1798194493360"></script><script src="iliski.js?s=1798194493360"></script><script src="game.js?s=1798194493360"></script>
 </body></html>
