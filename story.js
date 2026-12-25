@@ -624,9 +624,8 @@ Sabah otobüs 09.00'da kalktı. Kaldırımdan geçerken camdan biri el salladı.
 -> mavi_duvar
 
 # yabanci_gece
-@bg motel
+@bg sahne_ask_motel
 @muzik ask
-@kisi yok
 Altı numaranın kapısı arkanızdan kapandı. Işığı yakan olmadı.
 Seni kapıya yasladı ve bir yabancı gibi değil, uzun zamandır bekleyen biri gibi öptü. Gömleğin yere düştü. Onunki de.
 [yabanci=nora] nora: Konuşma. Yarın hatırlayacağım tek şey ellerin olsun.
@@ -662,7 +661,7 @@ Sevişirken de konuştunuz. "Orada." "Daha yavaş." "Dur, hayır, durma."
 -> yabanci_sabah
 
 # yabanci_sabah
-@kisi yok
+@bg motel
 Şafak sökerken terli, yorgun, birbirinize dolanmış yatıyordunuz. Klima bir üfledi, bir inledi.
 [yabanci=nora] Uyandığında yatak boştu. Yastıkta bir polaroid vardı: pencerenin önünde senin sırtın, mavi saçların, sabah ışığı. Arkasında tek satır: "Kahvaltı hazırlamadım. N."
 [yabanci=luca] Uyandığında yatak boştu. Yastıkta bir pena, altında motelin not kâğıdı vardı: "Sandy'nin satırını buldum. Dinlersen kendini tanırsın. L."
@@ -952,7 +951,8 @@ dana: On yıldır kimseye "dur" demek zorunda kalmadım, çünkü kimseyi bu kad
 -> dana_gece2
 
 # dana_gece2
-@kisi yok
+@bg sahne_ask_serif
+@muzik ask
 Seni yakandan tutup kendine çekti. Öpüşü sert başladı, sonra yavaşladı, sanki acele etmesine gerek olmadığını yeni hatırlamıştı.
 Masanın üstündeki dosyalar yere indi. Kemerinin tokası tahtaya vurdu. Sırtı masaya değdiğinde seni bacaklarıyla kendine kilitledi, adını kulağına ilk kez soyadın olmadan söyledi.
 dana: Burada kural benden sorulur. Ama bu gece bir soru sorabilirsin.
@@ -1890,9 +1890,14 @@ Aynı kâğıda uzanmıştınız. Eli elinin üstünde kaldı. İkiniz de bunu b
 ? "Gel, bu gece yalnız oturalım." -> yakin_daniel2 ; danielyine daniel.a+2 daniel.g+2 ; flort=daniel
 
 # yakin_daniel2
+[danielyine] @bg sahne_ask_klinik
+[danielyine] @muzik ask
+[flort=daniel !danielyavas !danielyine] @bg sahne_ask_klinik
+[flort=daniel !danielyavas !danielyine] @muzik ask
 [danielyine] daniel(mutlu): Bunu duymaya ihtiyacım varmış. Kapıyı kilitliyorum. Bu gece kimse hastalanmasın.
 [flort=daniel !danielyavas !danielyine] daniel(saskin): Bunu beklemiyordum. Yani umuyordum. Ama olacağına inanmıyordum.
-[flort=daniel !danielyavas] Lambayı kapattı. Sokaktan bakan biri kliniğin o gece erken kapandığını sanırdı.
+[danielyine] Lambayı kıstı. Çalan telefonu ilk kez açmadı.
+[flort=daniel !danielyavas !danielyine] Kapıyı kilitledi, lambayı kıstı. Sokaktan bakan biri kliniğin o gece erken kapandığını sanırdı.
 [danielyavas] daniel(mutlu): Yemek mi? Oturarak mı? Dört yıldır ayakta yiyorum. Olur.
 [danielyavas] Pazar akşamı yediniz. Çorbanın yarısında bir hasta geldi. Döndüğünde seninkini ısıtmıştı, kendi çorbasını değil.
 [!flort=daniel] daniel: Tamam. Bunu duymak iyi geldi. Kahve yapayım, sonra eve git. Doktor tavsiyesi.
@@ -3430,10 +3435,9 @@ amila: Islanmışsın. Gir içeri. Bir şey mi oldu?
 ? "Hayır. Yalnız yanında uyumak istedim." -> amila_acele ; amila.g+2
 
 # logan_an
-@bg yurt
+@bg sahne_ask_yurt
 @muzik ask
-@kisi yok
-Perdeyi çektin, ışığı söndürdün. Gömleğinin düğmelerini sen açtın, o seninkilerle beceriksizce uğraştı. Bir düğme koptu, yatağın altına yuvarlandı.
+Kapıyı kilitledin, tavan ışığını söndürdün. Yalnız köşedeki küçük lamba kaldı. Gömleğinin düğmelerini sen açtın, o seninkilerle beceriksizce uğraştı. Bir düğme koptu, yatağın altına yuvarlandı.
 amila: Özür dilerim. Onu dikerim.
 ben: Kapat çeneni ve öp beni.
 @kisi yok
@@ -3485,10 +3489,9 @@ Yağmur sabaha kadar sürdü. Yan yana uyudunuz. O yıl acele etmediniz. Bu ikin
 -> amila_an
 
 # amila_an
-@bg yurt
+@bg sahne_ask_yurt
 @muzik ask
-@kisi yok
-Perdeyi çekti, ışığı söndürdü. Islak gömleğinin düğmelerini tek tek açtı, her birinde durup yüzüne baktı. Sen de onunkileri açtın. Bir düğme koptu, yatağın altına yuvarlandı.
+Kapıyı kilitledi, tavan ışığını söndürdü. Yalnız köşedeki küçük lamba kaldı. Islak gömleğinin düğmelerini tek tek açtı, her birinde durup yüzüne baktı. Sen de onunkileri açtın. Bir düğme koptu, yatağın altına yuvarlandı.
 Çıplak kaldığında kollarıyla kendini örttü. Sen acele etmedin. Kollarını kendi indirdi.
 amila: Bakıyorsun.
 ben: Evet.
@@ -3940,7 +3943,10 @@ Tüfekli adamın evinden döndüğün gece ellerin hâlâ titriyordu. Eve gitmed
 ? "Sadece otur yanımda. Yeter." -> yakin_polis2v ; vicdan+1 dost+1
 
 # yakin_polis2v
+[flort dev=daniel] @bg sahne_ask_klinik
+[flort dev=daniel] @muzik ask
 [flort] Silah kemerin yere düştü, ardından gerisi. Korkuyu üstünden elleriyle, ağzıyla, bütün ağırlığıyla aldı. Ellerin titremeyi o gece bıraktı.
+[flort dev=daniel] @bg klinik
 [flort] Sabah üniforman bir sandalyenin üstünde katlıydı. {giz} senden önce uyanmıştı, uyandığını belli etmemişti.
 [flort] giz(mutlu): Bu kasabada sır yarım gün dayanır. Hazır ol.
 [!flort] Güneş doğana kadar oturdunuz. Omzunda bir ağırlık hissettin. Uyuyakalmıştı.
@@ -4108,9 +4114,12 @@ june(mutlu): Bütün yaz bir damla düşmedi! Bir damla! Bugünü mü buldu?
 ? "Hayatımda biri var. Sana yalan söylemek istemem." -> yakin_ciftci2b ; june.g+2 june.r-2 vicdan+1 ; flort !cins=k
 
 # yakin_ciftci2b
+[flort=june] @bg sahne_ask_ahir
+[flort=june] @muzik ask
 [flort=june !juneyavas] Islak gömleği omuzlarından sıyrıldı. Saman sırtınıza battı, ikiniz de aldırmadınız. "Sekiz dakika," dedi ağzı ağzındayken. Sonra saymayı bıraktı.
 [juneyavas] june(mutlu): Yavaş. Olur. Ben inek beklemiş insanım, seni de beklerim.
 [juneyavas] Seni bir kere öptü, sonra yan yana oturup yağmuru izlediniz. Walt geldiğinde ikinize bir termos kahve bıraktı.
+[flort=june !juneyavas] @bg ciftlik
 [flort=june !juneyavas] Walt geldiğinde saçınızda saman vardı. Hiçbir şey söylemedi. Kapıyı geri kapattı ve dışarıda, yağmurun altında bir sigara içti.
 [cins=k] june(mutlu): Dedem on dakikaya gelir. Bizi böyle görürse ikimize de deli der.
 [!flort=june !cins=k] june(uzgun): Dürüst oldun. Kızamam. Ama biraz uzakta kızacağım.
@@ -4192,6 +4201,8 @@ sev(mutlu): Böyle de güzel.
 @muzik ask
 [cins=k ask=daniel] -> birlikte_kadin
 [ilk=logan ask=amila] -> birlikte_kadin
+@bg sahne_ask_ev
+@muzik ask
 Alnını alnına dayadı. Kalbinin ne kadar hızlı attığını duyabiliyordu, sen de onunkini.
 Düğmeler, gülüşler, yarım kalan cümleler. Elbiseleriniz kapıdan yatağa kadar bir iz bıraktı.
 [ask=june] june(mutlu): Dur, çizmem çıkmıyor. Dur. Tamam, kalsın.
@@ -4208,6 +4219,7 @@ sev: Durma sakın. Ne yapıyorsan, durma.
 ? Sırtüstü uzanırım. "Ne istiyorsan yap bana." -> birlikte_birak ; sev.r+2 sev.g+1
 
 # birlikte_kadin
+@bg sahne_ask_ev
 @muzik ask
 Alnını alnına dayadı. Kalbi avucunun altında deli gibi atıyordu. Gömleğini yakasından tutup kendin çektin.
 [ask=daniel] daniel(mutlu): Nabzım yüz kırk. Doktor olarak endişelenmem lazım. Sonra endişelenirim.
@@ -4268,6 +4280,7 @@ sev(mutlu): Gözlerini açık tut. Beni izle.
 # birlikte_son
 @kisi yok
 Mum kendi kendine söndü. Yağmur sabaha kadar sürdü, siz de.
+@bg ev
 Uyandığında kolu üstündeydi. Uzun zamandır ilk kez hiçbir yere acelen yoktu.
 -> amila_kutu
 
@@ -4649,7 +4662,8 @@ Peçeteye bir liste yazdı. Sonra rujuyla altını çizdi.
 Motelin on iki numaralı odası. Klima inliyordu. Elbisesinin fermuarı takıldı, ikiniz de güldünüz, sonra ikiniz de sustunuz.
 Siyah elbise ayaklarının dibine düştü. Morluklarını göstermemek için ışığı kapatmak istedi. Elini tuttun, her birini tek tek öptün.
 lydia(uzgun): Bana böyle dokunma. Alışırım.
-@kisi yok
+@bg sahne_ask_motel
+@muzik ask
 Alıştı. Seni duvara yasladı, sonra yatağa. Yıllardır kimseden istemediği şeyleri kulağına tek tek söyledi.
 lydia: On yıldır kimse bana ne istediğimi sormadı. Sor.
 ? "Ne istiyorsun?" Ve ne derse onu yaparım. -> lydia_iste ; lydia.r+2 lydia.g+1
@@ -4677,7 +4691,7 @@ Yavaşça seviştiniz. Ağladı, ama durmanı istemedi.
 -> lydia_sabah
 
 # lydia_sabah
-@kisi yok
+@bg motel
 Sabaha karşı ışık perdeden sızdığında Lydia uyuyordu, ilk kez kaşları çatık değildi.
 [!ask=yok] Telefonunda bir mesaj vardı. {sevden}: "Kapıyı kilitlemedim."
 [!ask=yok] @set aldattin
