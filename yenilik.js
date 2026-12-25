@@ -1,6 +1,15 @@
 /* Oyunda gösterilen güncelleme notları: [sürüm, tarih, başlık, maddeler], en yenisi başta */
 const YENILIK = [
  [
+  "3.10.2",
+  "25 Aralık 2026",
+  "Keller’ın resmi",
+  [
+   "Keller’ın kesik kolu tamamlandı, omzundaki leke temizlendi.",
+   "Denise’in geçmişi genç hâline uyduruldu."
+  ]
+ ],
+ [
   "3.10.1",
   "25 Aralık 2026",
   "Kim neyi biliyor?",

@@ -53,7 +53,7 @@ const KIMDIR = {
   dana: { is: "Sandy'nin şerifi.", h: [
     ["", "Şerif yardımcısı olarak başladı. Şeriflik boşalınca kimse istemedi, görev ona kaldı."],
     ["dana.g>=3", "Omzunda eski bir kurşun izi var. Yarasını tek başına sarıp ertesi sabah işe geldi."],
-    ["s_yan_dana", "On üç yıldır aynı çağrı kaydını dinliyor. O gece yola vaktinde çıkmıştı, lastiklerini biri kesmişti."]] },
+    ["s_yan_dana", "On üç yıldır aynı çağrı kaydını dinliyor. İşe yeni başlamıştı. O gece yola vaktinde çıkmıştı, lastiklerini biri kesmişti."]] },
   lydia: { is: "Victor Kane'in karısı.", h: [
     ["", "Evlenmeden önce bir çiçekçide çalışıyordu. Konağın bahçesindeki gülleri kendi elleriyle dikti."],
     ["s_lydia_bilgi", "Kocası yıllarca onun yanında rahatça konuştu. Dinlediğini hiç düşünmedi. Duyduğu her şey aklında."],

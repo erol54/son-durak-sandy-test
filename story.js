@@ -976,7 +976,7 @@ dana(uzgun): Ben senin amirinim. Bunun kuralı var, o kuralı da ben yazdım.
 
 # dana_gece_sor
 Lambanın ışığında yüzüne uzun uzun baktı. Sonra kapıyı içeriden kilitledi.
-dana: On yıldır kimseye "dur" demek zorunda kalmadım, çünkü kimseyi bu kadar yaklaştırmadım. Durma.
+dana: Yıllardır kimseye "dur" demek zorunda kalmadım, çünkü kimseyi bu kadar yaklaştırmadım. Durma.
 @set danagece
 -> dana_gece2
 
@@ -1160,7 +1160,7 @@ Sessizlik ağırdı ama sana aitti.
 Sabah ilk iş şerif ofisine gittin. Tayin kâğıdını masaya koydun. Şerif Dana kâğıda değil, soyadına baktı. Uzun baktı.
 dana: Carter.
 ben: Evet efendim.
-dana: On yıldır yardımcı istiyorum. Her seferinde "gelecek yıl" dediler. Şimdi biri kendi isteğiyle geliyor, üstelik senin soyadınla.
+dana: Üç yıldır yardımcı istiyorum. Her seferinde "gelecek yıl" dediler. Şimdi biri kendi isteğiyle geliyor, üstelik senin soyadınla.
 [resmiyazi] ben: Size bir yazı yazmıştım. Babamın dosyası için.
 [resmiyazi] dana: Elime hiç geçmedi. Bunu sakın başkasına söyleme.
 ? "Hemen başlayabilirim." -> tayin_dana2 ; saygi+1 dana.a+1 tepki=tayin1
@@ -1530,7 +1530,7 @@ Caddenin sonunda bir kamyon şoförü camını indirdi.
 [laf=nazik] Üç hafta sonra kızı kayboldu. İlk seni aradı. Kızı çay bahçesinde uyurken buldun. Bir daha konuşmadı o konuda.
 [laf=lastik] Eğildi, baktı, sustu. Ertesi gün lastiği değiştirmişti. Korna çalıp geçti.
 @bg serif
-dana: On yıl önce bana da aynısını dediler. On yıl sonra hâlâ buradayım. Çoğu gitti.
+dana: Şerif olduğum yıl bana da aynısını dediler. Ben hâlâ buradayım, onların çoğu gitti.
 İkinci hafta iş ciddileşti. Gece yarısı Tommy'yi Kane'in deposundan çıkarken yakaladın. Çantasında çalıntı ilaç vardı.
 -> polis_tommy
 
@@ -1596,7 +1596,7 @@ Maaşın düzenli yatıyordu. Kirayı ödedikten sonra kenara 1.000 dolar koymu�
 @set para+1000
 Bir akşam masanda bir zarf buldun. Beş bin dolar. Altında bir not: "Depo devriyesi yorucu olmalı. V. Kane."
 [kopya] Kâğıdın arkasında ikinci bir satır vardı: "Sınav sorularını beğenmiş miydiniz?" Bunu yalnızca Brandt bilebilirdi. Ve kurulda oturan biri.
-dana: Bana da gelmişti bir tane. On yıl önce. Geri gönderdim, tekerleklerimi kestiler.
+dana: Bana da gelmişti bir tane. Şerif olduğum ilk ay. Geri gönderdim, tekerleklerimi kestiler.
 ? Zarfı delil torbasına koyarım. -> polis2_delil ; vicdan+2 delil dana.g+2
 ? Zarfı cebime atarım. Bu parayı bana borçlular. -> polis2_al ; para+5000 vicdan-2 rusvet iz:sir
 ? Kane'e gidip zarfı masasına bırakırım. -> polis2_geri ; saygi+2 dana.a+1 kane.a-2
@@ -3227,7 +3227,7 @@ Annen tabağını önüne koydu, bir şey sormadı.
 @ch Son Söz | Sonra ne oldu?
 @bg gunbatimi
 [son=nobet] -> epilog_olum
-[son=serif !s_nobet_kurtul] İki yıl sonra Dana emekli oldu ve yıldızını sana taktı.
+[son=serif !s_nobet_kurtul] İki yıl sonra Dana eyalet ofisine geçti ve yıldızını sana taktı.
 [son=serif !s_nobet_kurtul !akademi=kazandi] Akademi özür mektubu gönderdi. Çerçeveletmedin. Bir çekmeceye koydun, bir daha açmadın.
 [son=serif !s_nobet_kurtul akademi=kazandi] Ortiz törene geldi.
 [son=serif !s_nobet_kurtul akademi=kazandi] ortiz(mutlu): Adını sormaya devam et.
@@ -6146,7 +6146,7 @@ tommy: Tamam. Sorun değil. Ben hallederim. Hep hallediyorum zaten.
 # yan_dana
 @bg serif_gece
 Dana'nın ofisinde ışık yine yanıyordu. Önünde sararmış tek bir dosya vardı.
-dana: On üç yıllık bir çağrı kaydı. Gece 02.10. Adam adını söylüyor, sonra hat kesiliyor. Oraya 02.50'de vardım.
+dana: On üç yıllık bir çağrı kaydı. Gece 02.10. Adam adını söylüyor, sonra hat kesiliyor. Oraya 02.50'de vardım. İşe başlayalı iki hafta olmuştu.
 ben: Kırk dakika.
 dana(uzgun): Lastiklerim kesilmişti. Bunu rapora yazdım. Raporu Kane'e teslim ettim. O zaman şerif oydu.
 ? "Geciken sen değilsin. Seni geciktirmişler." -> yan_dana2 ; dana.g+4 dana.a+2 yandana iz:yardim tepki=k7
