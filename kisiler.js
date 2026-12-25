@@ -2,6 +2,7 @@
 const CHARS = {
   ben: { ad: "", col: "#f0c36a" },
   clara: { ad: "Clara", col: "#f2a7a0" },
+  numara: { ad: "Gizli numara", col: "#c3c8d4" },
   ethan: { ad: "Ethan", col: "#b9d08b" },
   ryan: { ad: "Ryan", col: "#ffab5e" },
   samuel: { ad: "Samuel", col: "#7fd0cf" },

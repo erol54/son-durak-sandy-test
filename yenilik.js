@@ -1,6 +1,20 @@
 /* Oyunda gösterilen güncelleme notları: [sürüm, tarih, başlık, maddeler], en yenisi başta */
 const YENILIK = [
  [
+  "3.9.0",
+  "25 Aralık 2026",
+  "Telefon, saç rengi ve yakınlık",
+  [
+   "Oyuna telefon geldi. Mesaj gelince telefon ekranı açılıyor, cevabını kendin seçiyorsun.",
+   "Cevap yazmazsan \"Görüldü\" kalıyor ve karşındaki bunu unutmuyor.",
+   "14 yeni mesajlaşma eklendi. Hikâyede düz yazıyla geçen eski mesajlar da telefona taşındı.",
+   "Üstteki Telefon düğmesinden eski konuşmaları okuyabiliyorsun. Kırmızı nokta okunmamış mesaj demek.",
+   "Lise sonunda saç rengini seçiyorsun: mavi, kızıl, yeşil, siyah ya da kendi rengin. Resimler ve konuşmalar seçimine uyuyor. İlk aşkının saçı hep mavi.",
+   "Karakterler yakınlıkta birbirine benzemiyor. Kimi çok ateşli, kimi çekingen. Geri çevirince ya da acele edince her biri başka tepki veriyor.",
+   "Sevişme sahnelerine yeni seçimler eklendi, hepsinde durabilirsin. Ayarlar’dan “Cinsellik sahneleri” kapatılırsa sahne kararır, hikâye sabahtan sürer."
+  ]
+ ],
+ [
   "3.8.0",
   "25 Aralık 2026",
   "Seçimler gerçekten sayılıyor",

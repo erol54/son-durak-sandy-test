@@ -61,7 +61,7 @@ const BASARIM = [
 ];
 
 let S = null, yazi = 0, tam = "", hazir = [], otoZ = 0;
-const AYAR = { hiz: "2", boyut: "2", parlak: 100, efekt: true, kamera: true, oto: false, sure: "35", kufur: false, muzik: 50, ses: 70, bildirim: true, otohiz: "2", sessiz: false };
+const AYAR = { hiz: "2", boyut: "2", parlak: 100, efekt: true, kamera: true, oto: false, sure: "35", kufur: false, muzik: 50, ses: 70, bildirim: true, otohiz: "2", sessiz: false, cinsel: true };
 const AYAR0 = { ...AYAR }; Object.assign(AYAR, oku(AKEY));
 // daha önce okunmuş satırlar: ikinci oynayışta "Okunanı geç" bunların üstünden atlar
 const OKUNAN = new Set(oku(OKEY) || []); let okunanZ = 0, atliyor = false;
@@ -82,8 +82,10 @@ const kisiAd = k => k === "ben" ? S.ad : cevir(CHARS[k].ad);
 const kisiYuz = k => IMG.kisi[k === "ben" ? benim() : cevKisi(k)?.[1] || k];
 const filtre = z => sansur(cevir(z));
 const sansur = s => AYAR.kufur ? s.replace(KUFUR, x => x[0] + "*".repeat(x.length - 1)) : s;
+// Saç rengi mektup sahnesinde seçilir; ilk aşkın saçı hep mavidir. Boyamayan kendi rengiyle (-eski) kalır.
+const SACAD = { mavi: "mavi", kizil: "kızıl", yesil: "yeşil", siyah: "siyah", dogal: "kumral" }, SACEK = { kizil: "-kizil", yesil: "-yesil", siyah: "-siyah", dogal: "-eski" };
 const metin = s => filtre(ham(s));
-const ham = s => { const e = S.v.eski, b = EK[e] || [], z = S.v.flort, y = EK[z] || []; return s.replace(/\{(\w+)\}/g, (_, k) => ({ ad: S.ad, sev: e ? CHARS[e].ad : "", sevi: b[0], seve: b[1], sevin: b[2], sevle: b[3], sevden: b[4], giz: z ? CHARS[z].ad : "", gizi: y[0], gize: y[1], gizin: y[2], gizle: y[3], gizden: y[4] })[k] ?? ""); };
+const ham = s => { const e = S.v.eski, b = EK[e] || [], z = S.v.flort, y = EK[z] || []; return s.replace(/\{(\w+)\}/g, (_, k) => ({ ad: S.ad, sac: SACAD[S.v.sac] || "mavi", Sac: (x => x[0].toLocaleUpperCase("tr") + x.slice(1))(SACAD[S.v.sac] || "mavi"), sev: e ? CHARS[e].ad : "", sevi: b[0], seve: b[1], sevin: b[2], sevle: b[3], sevden: b[4], giz: z ? CHARS[z].ad : "", gizi: y[0], gize: y[1], gizin: y[2], gizle: y[3], gizden: y[4] })[k] ?? ""); };
 
 function etki(q, neden) {
   for (const b of ILISKI.etki(q, S, neden)) {
@@ -105,10 +107,10 @@ function bildir(t, s = "") { if (atliyor || !AYAR.bildirim && s !== "ipucu") ret
 const img = (y, c) => `<img src="img/${y}" alt="" class="${c}" draggable="false">`;
 // Üniforma yalnız mesaide: aşağıdaki sahneler dışında (ev, bar, gezi, akşam, başkasının işi) Logan kendi kıyafetiyledir.
 const MESAI_LA = /^(ilk_yil\w*|polis_ev\w*|polis_ortiz|polis_kamyon\w*|polis_arsiv\w*|polis_amir|polis_masa|polis_veda)$/;
-const MESAI = /^(polis[1-5]\w*|polis_(sorgu\w*|yol|iyi|kotu|tommy|sert|iki|itiraf)|yakin_polis[12]|dev_\w+|f_polis|dana_gece|baskin2?|kirli_pazarlik|sert_\w+|son_(serif2?|nobet|kirli)|nobet_\w+)$/;
+const MESAI = /^(polis[1-5]\w*|polis_(sorgu\w*|yol|iyi|kotu|tommy|sert|iki|itiraf)|yakin_polis[12]|dev_\w+|f_polis|dana_gece|baskin2?|kirli_pazarlik|sert_\w+|son_(serif2?|nobet|kirli)|nobet_\w+|t_polis2?)$/;
 const gorevde = () => S.v.memur === "evet" ? MESAI_LA.test(S.id) : S.v.is === "polis" && !S.v.istifa && S.bg !== "montana" && MESAI.test(S.id);
-const COCUK = /^(basla|cam_\w+|kilit|baba_ogut|kayip|ciftlik_yillari)$/, LISE = /^(okul|lise|lise_\w+)$/; // 9 ve 12 yaş; sonra saçını boyamadan önceki lise yılları
-const benim = () => (S.v.cins === "k" ? "kadin" : "ben") + (COCUK.test(S.id) ? "-cocuk" : LISE.test(S.id) ? "-eski" : gorevde() ? "-gorev" : "");
+const COCUK = /^(basla|cam_\w+|kilit|baba_ogut|kayip|ciftlik_yillari)$/, LISE = /^(okul|lise|lise_\w+|mektup)$/; // 9 ve 12 yaş; sonra saçını boyamadan önceki lise yılları
+const benim = () => (S.v.cins === "k" ? "kadin" : "ben") + (COCUK.test(S.id) ? "-cocuk" : LISE.test(S.id) ? "-eski" : (SACEK[S.v.sac] || "") + (gorevde() ? "-gorev" : ""));
 // ifadeli büyük resim varsa (june-uzgun.webp) o, yoksa her zamanki
 const dosya = (kim, ruh) => { const f = kisiYuz(kim), a = f?.replace(".webp", ""); return (ruh && IMG.kisi[a + "-" + ruh]) || f; };
 const resim = (kim, ruh) => kisiYuz(kim) ? img(dosya(kim, ruh), "foto") : "";
@@ -153,7 +155,7 @@ function koy(yer, kim, ruh) {
   $(yer).innerHTML = kim ? `<div class="nefes" style="--g:${-(performance.now() % 76000 | 0)}ms">${resim(kim, ruh)}</div>` : "";
   $(yer).dataset.ruh = ruh || "";
 }
-function arka(b) { if (cizili.bg !== b) { cizili.bg = b; $("bg").innerHTML = img(IMG.bg[b] || IMG.bg.gunbatimi, ""); hava(b); SES.ortam(b, S && !$("oyun").hidden && b === S.bg ? S.muz : ""); } }
+function arka(b) { if (cizili.bg !== b) { cizili.bg = b; $("bg").innerHTML = img(IMG.bg[b + "-" + (S?.v?.cins || "e") + "-" + S?.v?.sac] || IMG.bg[b] || IMG.bg.gunbatimi, ""); hava(b); SES.ortam(b, S && !$("oyun").hidden && b === S.bg ? S.muz : ""); } }
 // sahne_ ile başlayan mekânlar kişilerin zaten içinde olduğu tam resimlerdir
 const film = () => $("oyun").classList.toggle("film", !!S.bg?.startsWith("sahne_"));
 // Telefonda karşındaki kişiyle Logan yan yana durur: konuşuyorsa, birazdan konuşacaksa ya da karar verecekse
@@ -167,8 +169,41 @@ function kisiler() {
 }
 function puanlar() { $("puan").replaceChildren(...Object.entries(PUAN).map(([k, a]) => { const d = document.createElement("div"), t = document.createElement("dt"), e = document.createElement("dd"); t.textContent = a; e.textContent = deger(k, S.v[k]); d.append(t, e); return d; })); const y = yuzde(); $("dolu").style.width = yuzde(S, true) + "%"; $("yuzde").textContent = "%" + y; $("cubuk").setAttribute("aria-valuenow", y); }
 
+// ---------- Telefon: S.mes[kişi] konuşmalar, S.tel açık olan konuşma ----------
+const telKim = k => k === "sev" ? S.v.eski : k === "giz" ? S.v.flort : k;
+const telAd = k => k === "grup" ? "Çatı grubu" : k === "clara" ? "Annem" : kisiAd(k), telde = k => S.tel && (k === S.tel.k || S.tel.k === "grup" && (k === "ryan" || k === "samuel"));
+const telYuz = k => { const f = el("span", "tyuz"); if (k === "grup") { f.classList.add("iki"); f.innerHTML = yuz("ryan") + yuz("samuel"); } else if (kisiYuz(k)) f.innerHTML = yuz(k); else f.textContent = "?"; return f; };
+const okunmamis = k => (S.mes?.[k] || []).filter(m => m.y).length;
+function telYaz(k, m) { S.mes ||= {}; (S.mes[k] ||= []).push({ b: S.bolumAd || "Montana", ...m }); }
+function telOku(k) { for (const m of S.mes?.[k] || []) if (m.y) { delete m.y; if (m.id) S.v["okudu_" + m.id] = true; } telNokta(); }
+function telAc(k, saat, bas) { S.tel = { k, s: saat, ...(bas ? { bas } : {}) }; S.mes ||= {}; S.mes[k] ||= []; telOku(k); S.sag = null; S.sol = ["ben", ""]; }
+function telKapat() { if (!S.tel) return; S.tel = null; S.sol = S.sag = null; }
+function telNokta() { const n = Object.keys(S?.mes || {}).reduce((a, k) => a + okunmamis(k), 0); $("telb").hidden = !Object.values(S?.mes || {}).some(x => x.length); $("telb").classList.toggle("yeni", n > 0); $("telb").setAttribute("aria-label", n ? `Telefon, ${n} okunmamış mesaj` : "Telefon"); }
+function balonlar(k, L, yaziyor) {
+  const o = []; let b = "", z = "", kim = "";
+  L.forEach((m, i) => {
+    if (m.b !== b) { b = m.b; o.push(el("p", "tbol", b)); z = ""; }
+    if (m.s !== z) { z = m.s; o.push(el("p", "tsaat", z)); kim = ""; }
+    const x = el("div", m.k === "ben" ? "balon ben" : "balon"); if (k === "grup" && m.k !== "ben" && m.k !== kim) x.append(el("b", "", CHARS[m.k].ad)); kim = m.k;
+    if (yaziyor && i === L.length - 1) { x.classList.add("yaziyor"); x.append(...[0, 1, 2].map(() => el("i"))); } else x.append(filtre(m.t)); o.push(x);
+    if (m.g) o.push(el("p", "tgor", m.g));
+  });
+  return o;
+}
+function telCiz(t = S.tel, yaziyor) {
+  $("oyun").classList.toggle("telde", !!t); $("tel").hidden = !t; telNokta(); if (!t) return;
+  const L = (S.mes?.[t.k] || []).slice(0, t.n), ust = el("header"), ad = el("div"), g = el("div", "tmes"); ad.append(el("b", "", t.bas || telAd(t.k)), el("small", "", yaziyor ? "yazıyor..." : t.s)); ust.append(telYuz(t.bas ? "" : t.k), ad); g.append(...balonlar(t.k, L, yaziyor)); $("tel").replaceChildren(ust, g); g.scrollTop = 1e6;
+}
+function telListe() {
+  const K = Object.keys(S.mes || {}).filter(k => S.mes[k].length).reverse().sort((a, b) => okunmamis(b) - okunmamis(a)); $("telbas").textContent = "Telefon"; $("telgeri").hidden = true;
+  $("telic").className = "tliste"; $("telic").replaceChildren(...(K.length ? K.map(k => { const m = S.mes[k].at(-1), n = okunmamis(k), b = el("button"), y = el("span", "tyz"); y.append(el("b", "", telAd(k)), el("span", "", (m.k === "ben" ? "Sen: " : "") + filtre(m.t))); b.append(telYuz(k), y); if (n) b.append(el("em", "", n + " yeni")); b.onclick = () => telKonusma(k); return b; }) : [el("p", "", "Henüz mesajın yok.")]));
+}
+function telKonusma(k) { telOku(k); kaydet(); $("telbas").textContent = telAd(k); $("telgeri").hidden = false; $("telic").className = "tmes"; $("telic").replaceChildren(...balonlar(k, S.mes[k])); $("telic").scrollTop = 1e6; $("telgeri").focus(); }
+const telefonAc = () => { if ($("telb").hidden) return; telListe(); $("dtel").showModal(); };
+
 // bir sonraki satıra kadar ilerle
 function ilerle() {
+  S.v.kapali = !AYAR.cinsel; // Ayarlar: cinsellik sahneleri kapalıysa sahne kararır, hikâye sabahtan sürer
   $("sec").replaceChildren(); hazir = [];
   for (let g = 0; g < 500; g++) {
     const L = SAHNE[S.id]; let l = L[S.i]; if (!S.i) S.v["s_" + S.id] = true;
@@ -179,6 +214,11 @@ function ilerle() {
     if (m) { if (!uygun(m[1])) continue; l = m[2]; }
     if (l.startsWith("-> ")) { S.id = l.slice(3).trim(); S.i = 0; continue; }
     if (l.startsWith("@muzik ")) { S.muz = l.slice(7); SES.ortam(S.bg, S.muz); continue; } // sahneye özel müzik, sonraki mekâna kadar
+    if (l.startsWith("@tel ")) { const [k, z, b] = l.slice(5).split("|").map(x => x.trim()); telAc(telKim(k), z, b); continue; }
+    if (l === "@telkapat") { telKapat(); continue; }
+    if (l.startsWith("@telsil ")) { delete S.mes?.[l.slice(8)]; telKapat(); continue; }
+    if (l.startsWith("@mesaj ")) { const [k, z, id, t] = l.slice(7).split("|").map(x => x.trim()); telYaz(telKim(k), { k: telKim(k), t: ham(t), s: z, id, y: true }); bildir(`${telAd(telKim(k))}: yeni mesaj`, "ipucu"); telNokta(); continue; } // okunmamış mesaj: oyuncu isterse telefondan açar
+    if (/^@(bg|ch|off|end)\b/.test(l)) telKapat();
     if (l.startsWith("@bg ")) { if (S.muz) { S.muz = ""; cizili.bg = ""; } S.bg = l.slice(4); S.tut = false; S.sag = null; S.sol = null; arka(S.bg); continue; }
     if (l === "@off") { S.sag = S.sol = null; continue; }
     if (l.startsWith("@kisi ")) { const k = l.slice(6); if (k === "ben") S.sol = ["ben", ""]; else S.sag = IMG.kisi[k] ? [k, ""] : null; S.tut = true; continue; } // sonraki anlatımda kimin duracağını elle söyler
@@ -188,10 +228,12 @@ function ilerle() {
     if (l === "@end") return bitir();
     const k = l.match(/^(\w+)(?:\((\w+)\))?:\s(.+)$/);
     let kim = k && (k[1] === "sev" ? S.v.eski : k[1] === "giz" ? S.v.flort : k[1]);
-    if (kim && CHARS[kim]) { if (kim === "ben") S.sol = ["ben", k[2] || ""]; else { S.sag = [kim, k[2] || ""]; ILISKI.kisi(S, kim).tan = true; } S.son = { k: kim, t: ham(k[3]) }; }
-    else { S.son = { k: "", t: ham(l) }; anlatim(S.son.t); }
+    if (S.tel && kim && kim !== "ben" && !telde(kim)) telKapat();
+    if (S.tel && kim) { const t = ham(k[3]); telYaz(S.tel.k, { k: kim, t, s: S.tel.s }); S.son = { k: kim, t, m: true }; if (kim !== "ben" && kim !== "numara") ILISKI.kisi(S, kim).tan = true; }
+    else if (kim && CHARS[kim]) { if (kim === "ben") S.sol = ["ben", k[2] || ""]; else { S.sag = [kim, k[2] || ""]; ILISKI.kisi(S, kim).tan = true; } S.son = { k: kim, t: ham(k[3]) }; }
+    else { S.son = { k: "", t: ham(l) }; if (!S.tel) anlatim(S.son.t); }
     S.son.h = ozet(L[S.i - 1]);
-    S.log.push([S.son.k, S.son.t]); S.gec.push({ ...S.son, bg: S.bg, sag: S.sag, sol: S.sol });
+    S.log.push(S.son.m ? [S.son.k, S.son.t, "tel"] : [S.son.k, S.son.t]); S.gec.push({ ...S.son, bg: S.bg, sag: S.sag, sol: S.sol, tel: S.tel ? { ...S.tel, n: S.mes[S.tel.k].length } : null });
     if (!atliyor) { goster(); kaydet(); } return;
   }
 }
@@ -209,6 +251,7 @@ function etiket(k) { $("isim").hidden = !k; $("isim").textContent = k ? kisiAd(k
   $("metin").className = k ? "" : "an"; }
 function goster(aninda) {
   const { k, t } = S.son || { k: "", t: "" };
+  const gelen = !!S.son?.m && k !== "ben" && !aninda && !az && AYAR.hiz !== "4"; telCiz(S.tel, gelen); $("oyun").classList.toggle("mesajda", !!S.son?.m);
   kisiler(); puanlar(); $("kutu").scrollTop = 0; $("atla").hidden = !S.son?.h || !OKUNAN.has(S.son.h); if (S.son?.h) okundu(S.son.h);
   const ruh = k === "ben" ? S.sol?.[1] : k ? S.sag?.[1] : "";
   $("sahne").classList.toggle("yakin", !!k && ruh === "uzgun"); // hüzünlü sözlerde kamera yaklaşır
@@ -216,7 +259,8 @@ function goster(aninda) {
   if (!aninda && /telefon\S* çaldı|ikincisi çaldı|Telsiz/i.test(t)) SES.efekt("telefon");
   etiket(k); oncekiDugme(); $("ileri").hidden = false;
   clearInterval(yazi); yazi = 0; tam = filtre(t);
-  if (aninda || AYAR.hiz === "4" || az) { $("metin").textContent = tam; return sonra(); }
+  if (gelen) { $("metin").textContent = tam; yazi = setTimeout(() => { yazi = 0; telCiz(); sonra(); }, 450 + Math.min(900, tam.length * 14)); return; }
+  if (S.son?.m || aninda || AYAR.hiz === "4" || az) { $("metin").textContent = tam; return sonra(); }
   let n = 0; $("metin").textContent = "";
   yazi = setInterval(() => { n += +AYAR.hiz; $("metin").textContent = tam.slice(0, n); if (n >= tam.length) { clearInterval(yazi); yazi = 0; sonra(); } }, 32);
 }
@@ -228,6 +272,7 @@ let hazirZ = [];
 const zarar = e => (e || "").split(/\s+/).filter(Boolean).reduce((n, x) => n + (x.startsWith("tepki=") ? 0 : /^para-/.test(x) ? 1 : /^iz:(yalan|ihanet)/.test(x) || /^(flort|dev)=/.test(x) ? 3 : /^iz:sir/.test(x) ? 1 : /-\d+$/.test(x) ? +x.match(/\d+$/)[0] : /\.q\+\d+$/.test(x) ? +x.match(/\d+$/)[0] : /^[a-z_]+$/.test(x) ? .5 : 0), 0);
 function secimler() {
   if ($("sec").children.length) return;
+  if (S.son?.m && !S.tel) { S.son = { k: "", t: "" }; $("oyun").classList.remove("mesajda"); etiket(""); $("metin").textContent = tam = ""; kisiler(); } telCiz();
   $("ileri").hidden = true; $("atla").hidden = true; hazir = []; hazirZ = []; const acildi = performance.now(); // hızlı tıklarken yanlış seçime basılmasın
   const L = SAHNE[S.id];
   for (let i = S.i; L[i]?.startsWith("? "); i++) {
@@ -236,15 +281,15 @@ function secimler() {
     if (eksik.length && !puanli.every(m => m && PUAN[m[1]])) continue;
     const d = document.createElement("button"); d.textContent = metin(a);
     if (eksik.length) { d.disabled = true; const s = document.createElement("small"); s.textContent = puanli.map(m => m[1] === "para" ? `En az ${dolar(+m[2])} gerekli` : `${PUAN[m[1]]} ${m[2]} gerekli`).join(", "); d.append(s); }
-    else { const f = () => { if (!az && performance.now() - acildi < 450) return; sec(metin(a), git, etk); }; d.onclick = e => { e.stopPropagation(); f(); }; hazir.push(f); hazirZ.push([zarar(etk), metin(a)]); }
+    else { const f = () => { if (!az && performance.now() - acildi < 450) return; sec(metin(a), git, etk, ham(a)); }; d.onclick = e => { e.stopPropagation(); f(); }; hazir.push(f); hazirZ.push([zarar(etk), metin(a)]); }
     $("sec").append(d);
   }
   sureKur(L);
 }
 // Seçim süresi: yuvarlak geri sayım. Pencere açıkken, eski söz okunurken ya da oyun arkadayken durur.
 let sureZ = 0, sureYer = "", sureKalan = 0;
-const BUYUK = /\b(son|is|ask|sehir|bebek|terk|cocuk|gelecek|teklif|annekal|lydiatanik|kanesoz|danielis|montanagel|evkarar)\b(?!\.)/;
-const KADER = /^(baskin|kirli_pazarlik|son_|polis_(iki|sert)|f_|saygin_|kral_gece|kostebek_gece|dava_son|seytan_imza|toprak_sabah|kuyu_imza|kule2|karar|satis_secim)/; // kaderi belirleyen sahnelerde süre yok
+const BUYUK = /\b(sac|son|is|ask|sehir|bebek|terk|cocuk|gelecek|teklif|annekal|lydiatanik|kanesoz|danielis|montanagel|evkarar)\b(?!\.)/;
+const KADER = /^(baskin|kirli_pazarlik|son_|polis_(iki|sert)|f_|saygin_|kral_gece|kostebek_gece|dava_son|seytan_imza|toprak_sabah|kuyu_imza|kule2|karar|satis_secim|yakinlik|birlikte_(gece|iki|opus|kadin)|yabanci_(gece|iki)|dana_(gece|iki)|lydia_(gece|iki)|yasak_konak|ozel_son|amila_(an|ilk)|logan_an)/; // kaderi belirleyen sahnelerde süre yok
 function sureKur(L) {
   clearInterval(sureZ); const k = $("sure"), top = +AYAR.sure; k.hidden = true; if (!top || hazir.length < 2) return;
   if (KADER.test(S.id)) return; for (let i = S.i; L[i]?.startsWith("? "); i++) if (/ -> (son_|epilog)/.test(L[i]) || BUYUK.test(L[i].split(";")[1] || "")) return;
@@ -259,9 +304,10 @@ function sureKur(L) {
     if (sureKalan <= 0) { clearInterval(sureZ); let i = 0; hazirZ.forEach((z, j) => { if (z[0] <= hazirZ[i][0]) i = j; }); bildir("Süre doldu: " + hazirZ[i][1], "ipucu"); hazir[i]?.(); }
   }, 100);
 }
-function sec(a, git, etk) {
+function sec(a, git, etk, ilk = a) {
   clearInterval(sureZ); sureYer = ""; $("sure").hidden = true;
   SES.efekt("sec"); S.gec = [];
+  if (S.tel) { const c = ilk.match(/"([^"]+)"/), L = S.mes[S.tel.k]; if (c) telYaz(S.tel.k, { k: "ben", t: c[1], s: S.tel.s }); else if (L.length) L.at(-1).g = "Görüldü"; } // tırnaklı seçenek cevap olarak gider, öbürü "Görüldü" bırakır
   S.log.push(["*", a, S.bolumAd]); etki(etk, a); if (git === "ates_iki") S.v.herkes = true;
   S.id = git; S.i = 0; ilerle();
 }
@@ -272,7 +318,7 @@ function bak(yon) {
   clearInterval(yazi); yazi = 0; clearTimeout(otoZ); bakis = y; $("oyun").classList.toggle("geride", y > 0);
   if (!y) { arka(S.bg); goster(true); oncekiDugme(); return; }
   const x = S.gec[n - 1 - y], simdi = { bg: S.bg, sag: S.sag, sol: S.sol, son: S.son };
-  Object.assign(S, { bg: x.bg, sag: x.sag, sol: x.sol, son: { k: x.k, t: x.t } }); $("sec").replaceChildren(); hazir = []; $("sure").hidden = true;
+  telCiz(x.tel || null); $("oyun").classList.toggle("mesajda", !!x.m); Object.assign(S, { bg: x.bg, sag: x.sag, sol: x.sol, son: { k: x.k, t: x.t } }); $("sec").replaceChildren(); hazir = []; $("sure").hidden = true;
   arka(S.bg); kisiler(); etiket(x.k); $("metin").textContent = filtre(x.t); $("ileri").hidden = false; Object.assign(S, simdi); oncekiDugme();
 }
 function oncekiDugme() { const n = S.gec.length; $("onceki").hidden = n < 2; $("onceki").disabled = bakis >= n - 1; $("ileri").textContent = (bakis ? "İleri" : "Devam") + (matchMedia("(pointer:coarse)").matches ? " için dokun" : " için tıkla"); }
@@ -288,12 +334,15 @@ function bitir() {
 function kaydet() { yaz(KEY, S); }
 
 // eski sürüm kayıtlarını yeni ilişki sistemine taşır
-function tasi() { const e = S.v; if (e.cins === "k" && e.ilk !== "logan") { e.ilk = "logan"; if (S.ad?.toLocaleLowerCase("tr") === "logan") S.ad = "Elena"; } // 3.7.0: kadın oynarken ilk aşk hep Logan
+function tasi() { const e = S.v;
+  if (!e.sac && (S.id === "mektup" ? S.i > 7 : e.s_mektup || !COCUK.test(S.id) && !LISE.test(S.id) && S.id !== "ciftlik_yillari")) { if (S.id === "mektup") S.i = 3; else e.sac = "mavi"; } // 3.9.0 öncesinde saç hep maviydi
+  { const L = SAHNE[S.id]; if (L && S.i >= L.length && !S.bekle && !S.bitti) { const i = L.findIndex(l => l.startsWith("? ")); S.i = i < 0 ? L.length - 1 : i; } } // sahnesi kısalmış eski kayıt takılmasın
+  if (e.cins === "k" && e.ilk !== "logan") { e.ilk = "logan"; if (S.ad?.toLocaleLowerCase("tr") === "logan") S.ad = "Elena"; } // 3.7.0: kadın oynarken ilk aşk hep Logan
   if (!e.dolar) { e.para = Math.max(0, e.para || 0) * 300; e.dolar = true; } // 3.4.0 öncesi kayıtlarda para puandı
   if (e.s_la_ihanet && !e.mavi) Object.assign(e, { mavi: "aldatti", kiminle: "kyle", yemin: true, sehir: "la", akademi: "red" }); S.r ||= {}; S.iz ||= []; if (e.kiminle && !S.r[e.kiminle]) { // 3.2.1 öncesi kayıtlar: aldatma ilişkilere tam işlenmemişti
     ILISKI.etki(`${e.kiminle}.g-9 ${e.kiminle}.a-8 ${e.kiminle}.s-3`, S, "Seni sevgilinle aldattı."); const a = S.r.amila; if (a && a.g > -4 && e.ask !== "amila") { a.gec.push({ m: "Seni aldattı, güven kırıldı.", d: { g: -4 - a.g }, b: "Los Angeles" }); a.g = -4; } } if (S.v.guven !== undefined) { if (S.v.eski) ILISKI.kisi(S, S.v.eski).g = S.v.guven; delete S.v.guven; } delete S.geri; if (!Array.isArray(S.gec)) S.gec = S.son ? [{ ...S.son, bg: S.bg, sag: S.sag, sol: S.sol }] : []; }
 function ac(aninda) {
-  tasi(); bakis = 0; $("not").replaceChildren(); $("oyun").classList.remove("geride");
+  tasi(); bakis = 0; telCiz(S.tel || null); $("oyun").classList.remove("mesajda"); $("not").replaceChildren(); $("oyun").classList.remove("geride");
   $("title").hidden = $("kur").hidden = true; $("oyun").hidden = false; cizili = {}; arka(S.bg || "montana"); puanlar(); $("sec").replaceChildren();
   if (S.bitti) return kisiler(), bitir();
   if (S.bekle) return bolum(...S.bekle);
@@ -337,11 +386,11 @@ function ayarUygula() {
   document.documentElement.classList.toggle("kamera", AYAR.kamera);
   const k = document.documentElement; k.style.setProperty("--yazi", { 1: "17px", 2: "20px", 3: "24px", 4: "28px" }[AYAR.boyut]); k.style.setProperty("--parlak", AYAR.parlak / 100);
   $("ahiz").value = AYAR.hiz; $("aboyut").value = AYAR.boyut; for (const x of ["parlak", "muzik", "ses"]) { $("a" + x).value = AYAR[x]; $("a" + x + "d").textContent = "%" + AYAR[x]; }
-  $("aefekt").checked = AYAR.efekt; $("akamera").checked = AYAR.kamera; $("aoto").checked = AYAR.oto; $("akufur").checked = AYAR.kufur; $("asure").value = AYAR.sure; $("abildirim").checked = AYAR.bildirim; $("aotohiz").value = AYAR.otohiz; $("asessiz").checked = AYAR.sessiz; $("atam").checked = !!document.fullscreenElement;
+  $("aefekt").checked = AYAR.efekt; $("akamera").checked = AYAR.kamera; $("aoto").checked = AYAR.oto; $("akufur").checked = AYAR.kufur; $("acinsel").checked = AYAR.cinsel; $("asure").value = AYAR.sure; $("abildirim").checked = AYAR.bildirim; $("aotohiz").value = AYAR.otohiz; $("asessiz").checked = AYAR.sessiz; $("atam").checked = !!document.fullscreenElement;
   document.body.classList.toggle("sade", !AYAR.efekt); hava(cizili.bg || "gunbatimi"); SES.duzey(AYAR.sessiz ? 0 : AYAR.muzik / 100, AYAR.sessiz ? 0 : AYAR.ses / 100);
 }
 const ayarAc = () => { ayarUygula(); $("adurum").textContent = ""; $("averi").hidden = $("title").hidden; $("dayar").showModal(); };
-$("dayar").addEventListener("input", e => { if (e.target.id === "atam") return; AYAR.hiz = $("ahiz").value; AYAR.boyut = $("aboyut").value; for (const x of ["parlak", "muzik", "ses"]) AYAR[x] = +$("a" + x).value; AYAR.efekt = $("aefekt").checked; AYAR.kamera = $("akamera").checked; AYAR.oto = $("aoto").checked; AYAR.kufur = $("akufur").checked; AYAR.sure = $("asure").value; AYAR.bildirim = $("abildirim").checked; AYAR.otohiz = $("aotohiz").value; AYAR.sessiz = $("asessiz").checked; yaz(AKEY, AYAR); ayarUygula(); });
+$("dayar").addEventListener("input", e => { if (e.target.id === "atam") return; AYAR.hiz = $("ahiz").value; AYAR.boyut = $("aboyut").value; for (const x of ["parlak", "muzik", "ses"]) AYAR[x] = +$("a" + x).value; AYAR.efekt = $("aefekt").checked; AYAR.kamera = $("akamera").checked; AYAR.oto = $("aoto").checked; AYAR.kufur = $("akufur").checked; AYAR.cinsel = $("acinsel").checked; if (S) S.v.kapali = !AYAR.cinsel; AYAR.sure = $("asure").value; AYAR.bildirim = $("abildirim").checked; AYAR.otohiz = $("aotohiz").value; AYAR.sessiz = $("asessiz").checked; yaz(AKEY, AYAR); ayarUygula(); });
 $("avarsay").onclick = () => { Object.assign(AYAR, AYAR0); yaz(AKEY, AYAR); ayarUygula(); $("adurum").textContent = "Ayarlar ilk hâline döndü."; };
 // kayıtları başka bilgisayara taşıma ve bütün ilerlemeyi silme
 const oyunAnahtar = () => Object.keys(localStorage).filter(k => k.startsWith("sandytest-"));
@@ -388,7 +437,7 @@ function detay(i) {
   $("iliste").hidden = $("idiger").hidden = true; k.hidden = false; $("diliski").scrollTop = 0; geri.focus();
 }
 const iliskiAc = () => { kartlar(); $("diliski").showModal(); };
-$("iliski").onclick = iliskiAc;
+$("iliski").onclick = iliskiAc; $("telb").onclick = telefonAc; $("telgeri").onclick = telListe;
 function izAc() {
   const v = S.v, l = Object.keys(IPUC).filter(k => v[k]); $("izbilgi").textContent = l.length ? `${l.length} ipucu buldun. Parçaları birleştirmek sana kalmış.` : "Henüz bir iz bulmadın.";
   $("izler").replaceChildren(...l.map(k => { const li = document.createElement("li"), b = document.createElement("b"); b.textContent = cevir(IPUC[k][0]); li.append(b, cevir(IPUC[k][1])); return li; })); $("diz").showModal();
@@ -412,13 +461,13 @@ $("kurf").onsubmit = e => {
 };
 $("devam").onclick = () => { S = oku(KEY); ac(true); };
 $("mson").onclick = () => arsivAc("sonlar");
-const tikla = () => { if (!S || $("oyun").hidden) return; if (bakis) return bak(-1); if (yazi) { clearInterval(yazi); yazi = 0; $("metin").textContent = tam; sonra(); } else if (!$("sec").children.length) ilerle(); };
+const tikla = () => { if (!S || $("oyun").hidden) return; if (bakis) return bak(-1); if (yazi) { clearInterval(yazi); yazi = 0; $("metin").textContent = tam; if (S.son?.m) telCiz(); sonra(); } else if (!$("sec").children.length) ilerle(); };
 $("kutu").onclick = $("sahne").onclick = tikla; $("bolum").onclick = bolumKapat;
 $("menu").onclick = () => { $("mbil").textContent = `${cevir(S.bolumAd) || "Montana"}, hikâyenin %${yuzde()} kadarı tamamlandı`; $("dmenu").showModal(); };
 $("syeni").onclick = () => { ana(); $("yeni").click(); }; $("onceki").onclick = e => { e.stopPropagation(); bak(1); };
 addEventListener("wheel", e => { if (!S || $("oyun").hidden || !$("bolum").hidden || !$("son").hidden || document.querySelector("dialog[open]") || Math.abs(e.deltaY) < 20 || e.timeStamp - (bak.an || 0) < 160) return; if (e.deltaY < 0 || bakis) { bak.an = e.timeStamp; bak(e.deltaY < 0 ? 1 : -1); } }, { passive: true });
 $("mana").onclick = $("sana").onclick = ana;
-$("mlog").onclick = () => { $("gecmis").replaceChildren(...S.log.map(([k, t]) => { const p = document.createElement("p"); if (k === "*") { p.className = "s"; p.textContent = "Seçimin: " + filtre(t); } else { if (k) { const b = document.createElement("b"); b.textContent = kisiAd(k) + ": "; p.append(b); } p.append(filtre(t)); } return p; })); $("dlog").showModal(); $("dlog").scrollTop = 1e6; };
+$("mlog").onclick = () => { $("gecmis").replaceChildren(...S.log.map(([k, t, z]) => { const tl = z === "tel" && k !== "*", p = document.createElement("p"); if (k === "*") { p.className = "s"; p.textContent = "Seçimin: " + filtre(t); } else { if (k) { const b = document.createElement("b"); b.textContent = kisiAd(k) + (tl ? " (mesaj): " : ": "); p.append(b); } p.append(filtre(t)); } return p; })); $("dlog").showModal(); $("dlog").scrollTop = 1e6; };
 document.querySelectorAll("[data-k]").forEach(b => b.onclick = () => b.closest("dialog").close());
 document.querySelectorAll("dialog").forEach(d => d.addEventListener("close", () => { if (S && !$("oyun").hidden && !yazi) otoKur(); }));
 // Telefon uygulaması: geri tuşu önce açık pencereyi kapatır, sonra menüyü açar; ana ekrandaysa uygulama kapanır (false)
@@ -438,6 +487,7 @@ addEventListener("keydown", e => {
   if (!$("bolum").hidden) { if (ok) { e.preventDefault(); bolumKapat(); } return; }
   if (e.key.toLowerCase() === "b" && e.target.tagName !== "INPUT") return izAc();
   if (e.key.toLowerCase() === "i" && e.target.tagName !== "INPUT") return iliskiAc();
+  if (e.key.toLowerCase() === "t" && e.target.tagName !== "INPUT") return telefonAc();
   if (/^[1-9]$/.test(e.key) && hazir[e.key - 1]) hazir[e.key - 1]();
   else if (ok && e.target.tagName !== "BUTTON") { e.preventDefault(); tikla(); }
 });
@@ -456,7 +506,7 @@ const PSIRA = [], PBOL = {}, POLU = [];
   POLU.push(...Object.keys(SAHNE).filter(k => !g.has(k))); }
 // metin, seçilen karaktere göre oyundaki adlarla gösterilir
 const pcev = (t, c) => { const e = S; S = { ad: c === "k" ? "Elena" : "Logan", v: { cins: c, ilk: c === "k" ? "logan" : "" } }; try { return cevir(t); } finally { S = e; } };
-const ptemiz = (t, c = "e") => pcev(t, c).replace(/\{(\w+)\}/g, (_, k) => ({ ad: c === "k" ? "Elena" : "Logan" })[k] || "(sevgili)");
+const ptemiz = (t, c = "e") => pcev(t, c).replace(/\{(\w+)\}/g, (_, k) => ({ ad: c === "k" ? "Elena" : "Logan", sac: "(saç rengi)", Sac: "(Saç rengi)" })[k] || "(sevgili)");
 
 // hangi sahne ve satır hangi karakterde çıkabilir: o karakterin elde edebileceği durumlar büyüdükçe yeniden taranır
 const PAY = l => { const m = l.match(/^\[(.*?)\]\s*(.*)$/); return m ? [m[1], m[2]] : ["", l]; };
@@ -568,7 +618,7 @@ const link = k => { const b = E("button", { type: "button", className: "link", t
 function pdetay() {
   const k = psec, o = PK[k], c = pgor(k), tek = pkim(k);
   const L = SAHNE[k].filter(l => { const [q, t] = PAY(l); return polur(q, c) && !(t.startsWith("? ") && !polur(t.split(" -> ")[1].split(";")[2], c)); }).map(l => { let q = ""; const m = l.match(/^\[(.*?)\]\s*(.*)$/); if (m) { q = m[1]; l = m[2]; } const qe = q ? E("small", { textContent: "yalnız: " + pkos(q, c) }) : null;
-    if (l.startsWith("@")) return E("div", { className: "sat sis" }, qe, pcev(l, c).replace("@bg ", "Mekân: ").replace("@muzik ", "Müzik: ").replace("@kisi ", "Ekrandaki kişi: ").replace("@set ", "Etki: ").replace("@olay ", "Olay: ").replace("@ch ", "Bölüm: ").replace("@off", "Kişiler ekrandan çıkar").replace("@end", "Son"));
+    if (l.startsWith("@")) return E("div", { className: "sat sis" }, qe, pcev(l, c).replace("@bg ", "Mekân: ").replace("@muzik ", "Müzik: ").replace("@kisi ", "Ekrandaki kişi: ").replace("@set ", "Etki: ").replace("@olay ", "Olay: ").replace("@telkapat", "Telefon kapanır").replace("@telsil ", "Konuşma silinir: ").replace("@tel ", "Telefon: ").replace("@mesaj ", "Okunmamış mesaj: ").replace("@ch ", "Bölüm: ").replace("@off", "Kişiler ekrandan çıkar").replace("@end", "Son"));
     if (l.startsWith("-> ")) return E("div", { className: "sat" }, qe, "Devamı: ", link(l.slice(3).trim()));
     if (l.startsWith("? ")) { const [a, b] = l.slice(2).split(" -> "), [g, e, s] = b.split(";").map(x => x.trim()); return E("div", { className: "sat sc" }, qe, "Seçim: " + ptemiz(a, c) + " → ", link(g), E("small", { textContent: [e && " etki " + e, s && " koşul " + pkos(s, c)].filter(Boolean).join(",") })); }
     const x = l.match(/^(\w+)(?:\((\w+)\))?:\s(.+)$/); if (x && (CHARS[x[1]] || x[1] === "sev" || x[1] === "giz")) return E("div", { className: "sat" }, qe, E("b", { textContent: (x[1] === "ben" ? "Sen" : (CHARS[x[1]] ? pcev(CHARS[x[1]].ad, c) : "Sevgili")) + (x[2] ? ` (${x[2]})` : "") + ": " }), ptemiz(x[3], c)); return E("div", { className: "sat" }, qe, ptemiz(l, c)); });
@@ -588,7 +638,7 @@ function psorun() {
 async function ptaraYap() {
   const R = [], ek = (kotu, m, k) => R.push([kotu, m, k]), dur = m => { $("ptd").textContent = m; }, cb = x => $("pcub").firstChild.style.width = x * 100 + "%", bek = () => new Promise(r => setTimeout(r));
   dur("Sahneler ve bağlantılar okunuyor…");
-  for (const k in SAHNE) { let cik = false; for (let l of SAHNE[k]) { l = l.replace(/^\[.*?\]\s*/, ""); const h = l.startsWith("? ") ? l.split(" -> ")[1]?.split(";")[0].trim() : l.startsWith("-> ") ? l.slice(3).trim() : null; if (h != null || l === "@end") cik = true; if (h != null && !SAHNE[h]) ek(1, `Seçim olmayan bir sahneye gidiyor: ${h}`, k); if (l.startsWith("@bg ") && !IMG.bg[l.slice(4)]) ek(1, `Mekânın resmi yok: ${l.slice(4)}`, k); const c = l.match(/^(\w+)(?:\(\w+\))?:\s/)?.[1]; if (c && CHARS[c] && c !== "ben" && !IMG.kisi[c]) ek(1, `Kişinin resmi yok: ${CHARS[c].ad}`, k); if (/\{\w*$|\{(?!ad|sev|giz)\w*\}/.test(l)) ek(1, `Bozuk işaret: ${l}`, k); } if (!cik) ek(1, "Sahne hiçbir yere gitmiyor", k); }
+  for (const k in SAHNE) { let cik = false; for (let l of SAHNE[k]) { l = l.replace(/^\[.*?\]\s*/, ""); const h = l.startsWith("? ") ? l.split(" -> ")[1]?.split(";")[0].trim() : l.startsWith("-> ") ? l.slice(3).trim() : null; if (h != null || l === "@end") cik = true; if (h != null && !SAHNE[h]) ek(1, `Seçim olmayan bir sahneye gidiyor: ${h}`, k); if (l.startsWith("@bg ") && !IMG.bg[l.slice(4)]) ek(1, `Mekânın resmi yok: ${l.slice(4)}`, k); const c = l.match(/^(\w+)(?:\(\w+\))?:\s/)?.[1]; if (c && CHARS[c] && c !== "ben" && c !== "numara" && !IMG.kisi[c]) ek(1, `Kişinin resmi yok: ${CHARS[c].ad}`, k); if (/\{\w*$|\{(?!ad|sev|giz|sac|Sac)\w*\}/.test(l)) ek(1, `Bozuk işaret: ${l}`, k); } if (!cik) ek(1, "Sahne hiçbir yere gitmiyor", k); }
   for (const k of POLU) ek(1, "Bu sahneye hiçbir yerden gelinmiyor", k);
   const D = [...new Set([...Object.values(IMG.bg), ...Object.values(IMG.kisi)])]; let n = 0;
   await Promise.all(D.map(f => new Promise(r => { const i = new Image(); i.onload = () => { n++; r(); }; i.onerror = () => { ek(1, `Resim açılmıyor: ${f}`); r(); }; i.src = "img/" + f; }))); dur(`${n} resim açıldı. Hikâye oynanıyor…`);
