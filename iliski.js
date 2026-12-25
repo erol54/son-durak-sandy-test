@@ -18,7 +18,7 @@ const ILISKI = (() => {
     const n = t[0] === "!"; if (n) t = t.slice(1); const [k, x] = t.split("="), r = x ? x.split("|").includes(S.v[k]) : !!S.v[k]; return n ? !r : r;
   }
   // aşk yalnız kadın-erkek arasında: kadın oynarken bu karakterler arkadaş kalır (eski kayıtta süren ilişki bozulmaz)
-  const askOlur = (S, i) => S.v.cins !== "k" || !["june", "vera", "dana", "lydia"].includes(i) || S.v.ask === i || S.v.eski === i || S.v.flort === i;
+  const askOlur = (S, i) => S.v.cins !== "k" || i !== "lydia" || S.v.ask === i || S.v.eski === i || S.v.flort === i;
   const uygun = (q, S) => parca(q).every(t => kosul(t, S));
   // değişiklikleri uygular; ekranda gösterilecek bildirimleri döndürür
   function etki(q, S, neden = "") {

@@ -937,7 +937,6 @@ Ertesi gün faturayı sen ödedin. Çocuk cumartesileri Pete'in dükkânında ç
 grant(mutlu): Bütçemi Kane kesti, benzinimiz yok, bir de sen fatura ödüyorsun. Batacağız. Güzel batacağız.
 @olay grant.g+2 grant.a+1 | Kendi cebinden bir ailenin faturasını ödedin.
 @set para-150
-[cins=k] -> dana_firtina
 -> dana_gece
 
 # polis_kotu
@@ -948,23 +947,7 @@ grant: Suç yarıya indi. Herkes memnun olduğunu söylüyor. Söylerken de yere
 ben: Alışırlar.
 @olay grant.g-2 grant.q+4 | Kasabada herkes senden memnun ama kimse yüzüne bakmıyor.
 @olay tommy.g-2 | Motelden de haftalık zarf aldın.
-[cins=k] -> dana_firtina
 -> dana_gece
-
-# dana_firtina
-@bg serif_gece
-O hafta kasabaya kum fırtınası indi. Yol kapandı, elektrik gitti. Ofiste Dana'yla ikiniz kalmıştınız, bir gaz lambası ve yarım şişe viskiyle.
-dana: Yıldızı taktığım gün kasabanın yarısı istifa etmemi bekledi. Öbür yarısı da bahse girdi.
-ben: Kim kazandı?
-dana(mutlu): Ben. Bahse girenlerin parasını da ben topladım.
-? "İlk gün korktun mu?" -> dana_firtina2 ; dana.g+2 dana.a+2 tepki=dana_firtina1
-? "Biraz uyu. Nöbet bende." -> dana_firtina2 ; dana.s+3 saygi+1 tepki=dana_firtina2
-
-# dana_firtina2
-[tepki=dana_firtina1] dana: Her gün. Hâlâ. Korkmayan polis ya yalan söylüyordur ya da işini yapmıyordur.
-[tepki=dana_firtina2] Şapkasını yüzüne indirdi, on dakikada uyudu. Sabah masanda bir çikolata buldun. Yanında küçük bir kâğıt vardı: "Nöbet için."
-Fırtına sabaha karşı dindi. O geceden sonra sana soyadınla değil, adınla seslendi.
--> t_polis
 
 # dana_gece
 @bg serif_gece
@@ -1529,7 +1512,7 @@ tommy(uzgun): Annem için. Klinikte bitti, Kane'in deposunda kasalarca var. Yemi
 # polis_kadin
 @bg kasaba
 Caddenin sonunda bir kamyon şoförü camını indirdi.
-"Önce şerif kadın oldu, şimdi yardımcısı da kadın. Bizi kim koruyacak?"
+"Şerif ihtiyar, yeni yardımcısı kadın. Bizi kim koruyacak?"
 ? "Ben. Ehliyetinizi göreyim." -> polis_kadin2 ; saygi+2 laf=ehliyet
 ? "Umarım hiç ihtiyacınız olmaz." -> polis_kadin2 ; vicdan+1 saygi+1 laf=nazik
 ? Lastiğine bakarım. "Bu lastikle kimse sizi koruyamaz." -> polis_kadin2 ; dost+1 saygi+1 laf=lastik
@@ -1570,11 +1553,11 @@ vera: Resmî ziyaret mi, kahve mi?
 ben: Dışarısı soğuk.
 vera(mutlu): Çölde yaşıyoruz, burada soğuk olmaz. Ama tamam, otur.
 Sandalyeleri birlikte topladınız.
-[!cins=k] Rozetine dokundu, parmağının ucuyla.
+Rozetine dokundu, parmağının ucuyla.
 vera: Senden önce bu yıldızı takanlar bedava içer, teşekkür bile etmezdi. Sen sandalye topluyorsun.
-[!cins=k] vera: Kafamı karıştırıyorsun.
+vera: Kafamı karıştırıyorsun.
 ? "Her gece toplarım. Devriyenin parçası." -> polis_sorgu ; vera.r+2 vera.g+2 iz:soz tepki=dev_vera1
-? "Kafan güzel karışıyor." -> polis_sorgu ; vera.r+3 vera.a+1 tepki=dev_vera2 ; !cins=k
+? "Kafan güzel karışıyor." -> polis_sorgu ; vera.r+3 vera.a+1 tepki=dev_vera2
 ? "Hesabı ödeyeyim. Bedava olmaz." -> polis_sorgu ; vera.s+3 saygi+1 tepki=dev_vera3
 
 # dev_daniel
@@ -1597,7 +1580,7 @@ ben: Yardımcı. Yarım selam yeter.
 Hasta bir tay vardı. Sabaha kadar başını dizinizde tuttunuz, sırayla. İkinci saatte konuşacak bir şey kalmadı, yine de sıkılmadınız.
 june(mutlu): Kötü bir şerif olacaksın. Çok yumuşaksın. İyi bir şey bu, bozma.
 ? "Yarın gece de gelirim. Tay için." -> polis_sorgu ; june.r+2 june.a+2 iz:soz tepki=dev_june1
-? Yüzündeki samanı alırım. -> polis_sorgu ; june.r+3 tepki=dev_june2 ; !cins=k
+? Yüzündeki samanı alırım. -> polis_sorgu ; june.r+3 tepki=dev_june2
 ? Telsiz çağırır, giderim. -> polis_sorgu ; saygi+1 tepki=dev_june3
 
 # polis2
@@ -1668,10 +1651,9 @@ silas(mutlu): O zaman zarar etmedik.
 Grant kasabada çalınan kamyonları arıyordu. Elinde Kane'in mührünü taşıyan bir kasayla bara sığındın. Mady barın kapısını içeriden kilitledi.
 vera: Mahzene in. Soldaki fıçının arkasına. Konuşma.
 Mahzen dardı. Yukarıda çizmeler dolaşıyordu. Mady inip yanına sıkıştı, elini ağzına kapattı.
-[!cins=k] Kalbini göğsünde hissettin. Kendi kalbin miydi, onunki miydi, ayırt edemedin.
-[cins=k] İkiniz de nefesinizi tuttunuz.
+Kalbini göğsünde hissettin. Kendi kalbin miydi, onunki miydi, ayırt edemedin.
 Çizmeler gitti.
-[!cins=k] Elini çekmedi hemen.
+Elini çekmedi hemen.
 vera(kizgin): Simon'a barımı bu işlere karıştırma demiştim. Seni de ilk ve son kez saklıyorum.
 ? "Borç bende. Nasıl ödeyeyim?" -> yakin_illegal1b ; vera.r+2 vera.a+2 iz:soz tepki=il1
 ? "Bir daha seni tehlikeye atmam." -> yakin_illegal1b ; vera.g+3 vera.r+1 vicdan+1 iz:soz tepki=il2
@@ -1819,22 +1801,20 @@ june: Şehirde iki yıl bir veteriner kliniğinde çalıştım. Bütün gün sü
 ben: Neden döndün?
 june(uzgun): Dedem telefonda "iyiyim" dedi. O adam hep bir yerinden şikâyet eder. İyiyim diyorsa kötüdür.
 Yıldızları saymaya çalıştı, on yedide karıştırdı.
-[!cins=k] Omzunu omzuna yasladı.
+Omzunu omzuna yasladı.
 ? "On sekiz," derim. Saymaya devam ederim. -> yakin_ciftci1b ; june.r+2 june.g+1 dost+1 tepki=yakin_ciftci11
-? "Dedeni yalnız bırakmadın. O yeter." -> yakin_ciftci1b ; june.a+3 june.g+1 tepki=yakin_ciftci14 ; cins=k
-? "Sen varken kimse yalnız kalmaz." -> yakin_ciftci1b ; june.r+2 june.a+2 vicdan+1 tepki=yakin_ciftci12 ; !cins=k
+? "Dedeni yalnız bırakmadın. O yeter." -> yakin_ciftci1b ; june.a+3 june.g+1 tepki=yakin_ciftci14
+? "Sen varken kimse yalnız kalmaz." -> yakin_ciftci1b ; june.r+2 june.a+2 vicdan+1 tepki=yakin_ciftci12
 ? Suyu kontrol etmeye kalkarım. -> yakin_ciftci1b ; saygi+1 june.s+1 june.r-1 tepki=yakin_ciftci13
 
 # yakin_ciftci1b
 [tepki=yakin_ciftci11] june: On dokuz. Yirmi. Şunu iki kere saydık. Olsun, baştan başlarız.
 [tepki=yakin_ciftci12] Cevap vermedi. Elini battaniyenin altında buldu, parmaklarını seninkilere geçirdi.
 [tepki=yakin_ciftci14] june: Sağ ol. Bunu ona söyleme, şımarır.
-[tepki=yakin_ciftci13 cins=k] june: Su kaçmaz. Otur biraz, sırtın kopacak.
-[tepki=yakin_ciftci13 !cins=k] june: Su kaçmaz. Ama sen kaçıyorsun, fark ettim.
+[tepki=yakin_ciftci13] june: Su kaçmaz. Ama sen kaçıyorsun, fark ettim.
 Sabah Walt kamyoneti buldu. İçinde iki kişi, bir battaniye.
 walt: Tarla sulanmış. Fazlasını sormuyorum. Kahve içeride.
-[cins=k] june(mutlu): Uyumuşuz! Dede, söyleme kimseye, tay bile bizden erken kalkmış.
-[!cins=k] june(mutlu): Yüzün kıpkırmızı. Güneş daha doğmadı bile.
+june(mutlu): Yüzün kıpkırmızı. Güneş daha doğmadı bile.
 -> ciftci2
 
 # ciftci2
@@ -2022,9 +2002,9 @@ Orkestra yavaş bir parçaya geçti. Bütün kasaba ortaya çıktı.
 [yemin] Amila'dan sonra kendine ettiğin yemin geldi aklına: Bir daha kimseye âşık olmayacaktın.
 [mavi=uzak] Amila sana elini uzatmadı. Senin uzatmanı bekliyordu.
 Dansa kimi kaldırıyorsun?
-? June. Elinde pamuk şeker, saçında saman. -> ask_june ; ask=june eski=june guven+3 june.r+5 ; !cins=k
-? Mady. Barın arkasında yalnız. -> ask_vera ; ask=vera eski=vera guven+3 vera.r+5 ; !cins=k
-? Dana. Nöbette olduğunu söylüyor ama ayağıyla ritim tutuyor. -> ask_dana ; ask=dana eski=dana guven+3 dana.r+5 ; !cins=k
+? June. Elinde pamuk şeker, saçında saman. -> ask_june ; ask=june eski=june guven+3 june.r+5
+? Mady. Barın arkasında yalnız. -> ask_vera ; ask=vera eski=vera guven+3 vera.r+5
+? Dana. Nöbette olduğunu söylüyor ama ayağıyla ritim tutuyor. -> ask_dana ; ask=dana eski=dana guven+3 dana.r+5
 ? Daniel, kasabanın doktoru. Nöbetten yeni çıkmış, gözlüğü yamuk. -> ask_daniel ; ask=daniel eski=daniel guven+3 daniel.r+5 ; cins=k
 ? Daniel, kasabanın doktoru. Nöbetten yeni çıkmış, saçı dağınık. -> ask_daniel ; ask=daniel eski=daniel guven+3 daniel.r+5 ; !cins=k
 ? Amila. Aramızda hâlâ konuşulmamış şeyler var. -> ask_amila ; ask=amila eski=amila guven+3 amila.r+4 ; amilakapi
@@ -4054,8 +4034,7 @@ june(saskin): Bunu ilk gün söyleseydin sana daha iyi davranırdım.
 @muzik ask
 Bir öksürük, sonra incecik bir ses. June ağlarken gülüyordu.
 june(mutlu): Annem de babam da şehirde. "Dön artık" diyorlar. Gel de bunu onlara anlat.
-[cins=k] Şafağa kadar saman balyasında oturdunuz. İkinizin de saçında saman vardı.
-[!cins=k] Şafağa kadar saman balyasında oturdunuz. Omzu omzuna değdi, ikiniz de fark etmemiş gibi yaptınız.
+Şafağa kadar saman balyasında oturdunuz. Omzu omzuna değdi, ikiniz de fark etmemiş gibi yaptınız.
 -> aksam_don
 
 # aksam_klinik
@@ -4137,10 +4116,10 @@ Tüfekli adamın evinden döndüğün gece ellerin hâlâ titriyordu. Eve gitmed
 [dev=daniel] daniel(uzgun): Telsizi açık tutuyorum artık. Tıbbi bir sebebi yok. Senin sesini duymak için.
 [dev=june s_polis3_otur] june(kizgin): Aptal! Lanet olası aptal! Silahını yere koymuşsun! Ya ateş etseydi?
 [dev=june !s_polis3_otur] june(kizgin): Aptal! Tek başına gitmişsin! Ya ateş etseydi?
-? Onu öperim. Bu gece düşünmek istemiyorum. -> yakin_polis2v ; flort=vera devopus vera.r+4 ; dev=vera !cins=k
+? Onu öperim. Bu gece düşünmek istemiyorum. -> yakin_polis2v ; flort=vera devopus vera.r+4 ; dev=vera
 ? Onu öperim. Bu gece düşünmek istemiyorum. -> yakin_polis2v ; flort=daniel devopus daniel.r+4 ; dev=daniel
-? Onu öperim. Bu gece düşünmek istemiyorum. -> yakin_polis2v ; flort=june devopus june.r+4 ; dev=june !cins=k
-? Onu öperim. Bu gece düşünmek istemiyorum. -> yakin_polis2v ; flort=dana devopus dana.r+3 ; dev=dana !cins=k
+? Onu öperim. Bu gece düşünmek istemiyorum. -> yakin_polis2v ; flort=june devopus june.r+4 ; dev=june
+? Onu öperim. Bu gece düşünmek istemiyorum. -> yakin_polis2v ; flort=dana devopus dana.r+3 ; dev=dana
 ? "Sadece otur yanımda. Yeter." -> yakin_polis2v ; vicdan+1 dost+1
 
 # yakin_polis2v
@@ -4197,13 +4176,11 @@ Bir cumartesi bar boşaldı, müzik kutusu kendi kendine çalmaya devam etti. Ma
 vera: Bir gece dönmeyeceksin. Biliyorum. Radyodan duyacağım.
 ben: Döneceğim.
 vera(uzgun): Hepsi öyle der. Ben de her seferinde ışığı açık bırakırım, aptal gibi.
-? "Işığı açık bırak. Döndüğümü görürsün." -> yakin_illegal2b ; vera.a+3 vera.g+2 iz:soz ; cins=k
-? "Kapat ışığı, uykunu al. Sabah kahveye gelirim." -> yakin_illegal2b ; vera.a+2 vera.s+2 ; cins=k
-? "Bu gece dönmem gerekmiyor. Zaten buradayım." -> yakin_illegal2b ; flort=vera vera.r+4 vera.g+1 ; !flort !cins=k
-? Dansa kaldırırım. Yalnız dans, sonra odama dönerim. -> yakin_illegal2b ; flort=vera veradans vera.r+1 vera.g+2 ; !flort !cins=k
-? Dansa kaldırırım. Sonra üst kata birlikte çıkarız. -> yakin_illegal2b ; flort=vera vera.r+3 vera.a+2 ; !flort !cins=k
-? "Işığı kapat Mady. Benim için bekleme." -> yakin_illegal2b ; vicdan+1 vera.s+1 vera.r-2 ; !cins=k
-? "Hayatımda biri var. Sana yalan söylemek istemem." -> yakin_illegal2b ; vera.g+2 vera.r-2 vicdan+1 tepki=bv1 ; flort !cins=k
+? "Bu gece dönmem gerekmiyor. Zaten buradayım." -> yakin_illegal2b ; flort=vera vera.r+4 vera.g+1 ; !flort
+? Dansa kaldırırım. Yalnız dans, sonra odama dönerim. -> yakin_illegal2b ; flort=vera veradans vera.r+1 vera.g+2 ; !flort
+? Dansa kaldırırım. Sonra üst kata birlikte çıkarız. -> yakin_illegal2b ; flort=vera vera.r+3 vera.a+2 ; !flort
+? "Işığı kapat Mady. Benim için bekleme." -> yakin_illegal2b ; vicdan+1 vera.s+1 vera.r-2
+? "Hayatımda biri var. Sana yalan söylemek istemem." -> yakin_illegal2b ; vera.g+2 vera.r-2 vicdan+1 tepki=bv1 ; flort
 
 # yakin_illegal2b
 [tepki=bv1] vera: Biliyorum. Bu kasabada herkes bilir. Senden duymak başka, sağ ol.
@@ -4211,8 +4188,7 @@ vera(uzgun): Hepsi öyle der. Ben de her seferinde ışığı açık bırakırı
 [veradans] vera(mutlu): Kapıya kadar geçireyim seni. Yarın yine gel, bu kutunun bozuk olmayan iki şarkısı daha var.
 [flort=vera !veradans] Merdiveni çıkarken gömleğinin yarısı açılmıştı. Kapıyı topuğuyla kapattı, seni kapıya yasladı. Üst kattaki yatak eskiydi, bütün gece şikâyet etti.
 [flort=vera !veradans] Sabaha karşı barın üst katındaki odada uyandın. Pencerenin önünde küçük bir lamba yanıyordu. Gündüz olmuştu, kapatmamıştı.
-[cins=k] Sabah kapıdan girdiğinde iki fincan hazırdı. Hiçbir şey sormadı, sadece seni baştan aşağı saydı: iki kol, iki bacak.
-[!flort=vera !cins=k] O gece ilk kez ışığı söndürdü. Sokağın sonuna kadar yürüdün, sonra arkana baktın. Yeniden yanmıştı.
+[!flort=vera] O gece ilk kez ışığı söndürdü. Sokağın sonuna kadar yürüdün, sonra arkana baktın. Yeniden yanmıştı.
 -> festival
 
 # avukat3
@@ -4255,15 +4231,12 @@ ben: Kanıt. Eldivenle tut.
 [rusvet] vera(uzgun): Kane'in çekini aldığını biliyorum. Yine de geldim. Fikrini değiştireceğin gün yanında olmak istiyorum.
 [!rusvet] vera: Yarın kazanırsan herkes senin adını söyleyecek. Kaybedersen de ben buradayım. Bil diye söylüyorum.
 ben: Neden?
-[!cins=k] vera: Eski kocam beni severken bile saatine bakardı. Sen üç gecedir saatine bakmadın.
-[!cins=k] Çakmak söndü. İkiniz de yeniden yakmadınız.
-[cins=k] vera: Ben o okula gidemedim. Sen gittin ve gelip bu tozlu büroya oturdun. Yarın orada biraz da ben oturuyor olacağım.
-? "O zaman ön sırada otur. Seni görmek istiyorum." -> yakin_avukat2b ; vera.a+3 vera.g+2 ; cins=k
-? "Bu dava bitince o mektubu yeniden yollayalım." -> yakin_avukat2b ; vera.a+2 vera.s+2 vicdan+1 iz:soz ; cins=k
-? Karanlıkta onu öperim. Durmayız. -> yakin_avukat2b ; flort=vera vera.r+4 vera.g+1 ; !flort !cins=k
-? Elini tutar, öyle beklerim. -> yakin_avukat2b ; flort=vera verayavas vera.r+2 vera.g+2 vicdan+1 ; !flort !cins=k
-? "Mady, biz birlikte çalışıyoruz." -> yakin_avukat2b ; vera.s+2 vera.r-1 saygi+1 ; !cins=k
-? "Hayatımda biri var. Sana yalan söylemek istemem." -> yakin_avukat2b ; vera.g+2 vera.r-2 vicdan+1 tepki=bv2 ; flort !cins=k
+vera: Eski kocam beni severken bile saatine bakardı. Sen üç gecedir saatine bakmadın.
+Çakmak söndü. İkiniz de yeniden yakmadınız.
+? Karanlıkta onu öperim. Durmayız. -> yakin_avukat2b ; flort=vera vera.r+4 vera.g+1 ; !flort
+? Elini tutar, öyle beklerim. -> yakin_avukat2b ; flort=vera verayavas vera.r+2 vera.g+2 vicdan+1 ; !flort
+? "Mady, biz birlikte çalışıyoruz." -> yakin_avukat2b ; vera.s+2 vera.r-1 saygi+1
+? "Hayatımda biri var. Sana yalan söylemek istemem." -> yakin_avukat2b ; vera.g+2 vera.r-2 vicdan+1 tepki=bv2 ; flort
 
 # yakin_avukat2b
 [tepki=bv2] vera: Karanlıkta söylemen iyi oldu. Yüzümü görmedin.
@@ -4273,9 +4246,8 @@ ben: Neden?
 [flort=vera !verayavas] vera(mutlu): Bunu bara gelenlere anlatmam. Ama yüzümden anlarlar, uyarayım.
 [verayavas] Elini çekmedi. Işık gelene kadar öyle oturdunuz, el ele, karanlıkta.
 [verayavas] vera(mutlu): Kimse bana bu kadar sabırlı davranmamıştı. Alışırım, dikkat et.
-[cins=k] vera(mutlu): Tamam. Ama önce çorbanı bitir. Aç karnına dava kazanılmaz.
-[!flort=vera !cins=k] vera: Haklısın. Çorba tenceresini yarın alırım.
-[!flort=vera !cins=k] Ertesi gün tencereyi almaya Tommy'yi yolladı.
+[!flort=vera] vera: Haklısın. Çorba tenceresini yarın alırım.
+[!flort=vera] Ertesi gün tencereyi almaya Tommy'yi yolladı.
 [rusvet] Ertesi gün hâkim davayı kabul etti. Karar duruşması bir yıldan uzun sürecekti. Sen Kane'in masasında oturuyordun.
 [!rusvet] Ertesi gün hâkim davayı kabul etti. Karar duruşması bir yıldan uzun sürecekti. Mady haberi duyunca "Daha yeni başlıyoruz," dedi.
 -> festival
@@ -4315,16 +4287,12 @@ walt(uzgun): Biliyorum. Bir adam vardı eskiden, o da böyle dururdu bu verandad
 @muzik ask
 Hasadın son günü yağmur başladı. Son balyayı ahıra attığınızda ikiniz de sırılsıklamdınız.
 june(mutlu): Bütün yaz bir damla düşmedi! Bir damla! Bugünü mü buldu?
-[cins=k] Gülmekten dizlerinin üstüne çöktü. Sen de yanına çöktün.
-[cins=k] june: Biliyor musun, çocukken hep bir ablam olsun isterdim. Biraz geç geldin ama olsun.
-[!cins=k] Gülmekten dizlerinin üstüne çöktü. Sonra gülmesi durdu. Sana bakıyordu.
-[!cins=k] june: Ben lafı dolandırmam. Senden hoşlanıyorum. Sen de benden hoşlanıyorsan şimdi tam sırası, çünkü dedem on dakikaya gelir.
-? "Geç geldim ama eli boş gelmedim. Kahve bende." -> yakin_ciftci2b ; june.a+3 june.g+2 ; cins=k
-? "Abla dediğin iş yaptırır. Kalk, kapıyı kapat." -> yakin_ciftci2b ; june.a+2 june.s+2 ; cins=k
-? On dakikayı boşa harcamam. -> yakin_ciftci2b ; flort=june june.r+4 june.a+1 ; !flort !cins=k
-? "Ben de. Ama yavaş gidelim." -> yakin_ciftci2b ; flort=june juneyavas june.r+2 june.g+3 iz:soz ; !flort !cins=k
-? "Sen benim için aile gibisin. Bunu bozmak istemem." -> yakin_ciftci2b ; june.g+1 june.r-2 vicdan+1 ; !cins=k
-? "Hayatımda biri var. Sana yalan söylemek istemem." -> yakin_ciftci2b ; june.g+2 june.r-2 vicdan+1 tepki=bv3 ; flort !cins=k
+Gülmekten dizlerinin üstüne çöktü. Sonra gülmesi durdu. Sana bakıyordu.
+june: Ben lafı dolandırmam. Senden hoşlanıyorum. Sen de benden hoşlanıyorsan şimdi tam sırası, çünkü dedem on dakikaya gelir.
+? On dakikayı boşa harcamam. -> yakin_ciftci2b ; flort=june june.r+4 june.a+1 ; !flort
+? "Ben de. Ama yavaş gidelim." -> yakin_ciftci2b ; flort=june juneyavas june.r+2 june.g+3 iz:soz ; !flort
+? "Sen benim için aile gibisin. Bunu bozmak istemem." -> yakin_ciftci2b ; june.g+1 june.r-2 vicdan+1
+? "Hayatımda biri var. Sana yalan söylemek istemem." -> yakin_ciftci2b ; june.g+2 june.r-2 vicdan+1 tepki=bv3 ; flort
 
 # yakin_ciftci2b
 [tepki=bv3] june(uzgun): Biri mi? Kim? Yok, söyleme. Söylersen her gün bakarım yüzüne.
@@ -4336,8 +4304,7 @@ june(mutlu): Bütün yaz bir damla düşmedi! Bir damla! Bugünü mü buldu?
 [juneyavas] Seni bir kere öptü, sonra yan yana oturup yağmuru izlediniz. Walt geldiğinde ikinize bir termos kahve bıraktı.
 [flort=june !juneyavas] @bg ciftlik
 [flort=june !juneyavas] Walt geldiğinde saçınızda saman vardı. Hiçbir şey söylemedi. Kapıyı geri kapattı ve dışarıda, yağmurun altında bir sigara içti.
-[cins=k] june(mutlu): Dedem on dakikaya gelir. Bizi böyle görürse ikimize de deli der.
-[!flort=june !cins=k] june(uzgun): Dürüst oldun. Kızamam. Ama biraz uzakta kızacağım.
+[!flort=june] june(uzgun): Dürüst oldun. Kızamam. Ama biraz uzakta kızacağım.
 -> festival
 
 # birlikte
@@ -4439,8 +4406,7 @@ Elini düğmeden çekti, yanağına koydu. Mum bitene kadar konuştunuz. Sonra s
 # birlikte_gece
 [kapali] @set sev.r+2 guven+1
 [kapali] -> birlikte_son
-[cins=k ask=daniel] -> birlikte_kadin
-[ilk=logan ask=amila] -> birlikte_kadin
+[cins=k] -> birlikte_kadin
 Alnını alnına dayadı. Kalbinin ne kadar hızlı attığını duyabiliyordu, sen de onunkini.
 Düğmeler, gülüşler, yarım kalan cümleler. Elbiseleriniz kapıdan yatağa kadar bir iz bıraktı.
 [ask=june] june(mutlu): Dur, çizmem çıkmıyor. Dur. Tamam, kalsın.
@@ -4460,6 +4426,10 @@ sev: Durma sakın. Ne yapıyorsan, durma.
 
 # birlikte_kadin
 Alnını alnına dayadı. Kalbi avucunun altında deli gibi atıyordu. Gömleğini yakasından tutup kendin çektin.
+[ask=june] june(mutlu): Dur, çizmem çıkmıyor. Dur. Tamam, kalsın.
+[ask=vera] vera: Yavaş. Yirmi yıldır herkes acele etti. Sen etme.
+[ask=dana danagece] dana: Bu kez fırtına yok. Bahanem de yok. Yalnız sen varsın.
+[ask=dana !danagece] dana: Silahı bıraktım, rozeti bıraktım. Şimdi ne yapacağımı bilmiyorum.
 [ask=daniel] daniel(mutlu): Nabzım yüz kırk. Doktor olarak endişelenmem lazım. Sonra endişelenirim.
 [ask=amila ilksoz] amila: İlk seferki gibi titriyorum. O zaman bilmediğim için titriyordum. Şimdi bildiğim için.
 [ask=amila !ilksoz] amila(mutlu): Bunu yıllardır düşünüyorum. Sakın gülme, ellerim titriyor.
@@ -5097,7 +5067,10 @@ ben: Saklama.
 [ask=amila ilk=logan] @set gebe
 [ask=daniel cins=k] O sabah konuşan sendin. Test elindeydi. "Hamileyim," dedin. Daniel doktordu ama bir sandalyeye tutundu.
 [ask=daniel cins=k] @set gebe
-[ask=june|vera cins=k] sev: Kliniğe bir bebek bırakılmış. Üç haftalık. Kimsesi yok. Onu alalım istiyorum.
+[ask=june cins=k] O sabah konuşan sendin. Test elindeydi. "Hamileyim," dedin. June kovayı düşürdü, süt bütün mutfağa yayıldı.
+[ask=vera cins=k] O sabah konuşan sendin. Test elindeydi. "Hamileyim," dedin. Mady her şeye bir cevap bulurdu. Bu kez bulamadı.
+[ask=dana cins=k] O sabah konuşan sendin. Test elindeydi. "Hamileyim," dedin. Dana telsizi kapattı, sonra yanlışlıkla tekrar açtı.
+[ask=june|vera|dana cins=k] @set gebe
 [ask=amila cins=k !ilk=logan] sev: Kliniğe bir bebek bırakılmış. Üç haftalık. Kimsesi yok. Onu alalım istiyorum.
 [!gebe] Mutfakta yalnız saatin sesi vardı. Cevabını bekliyordu.
 [gebe] -> gebe_sabah
@@ -6709,7 +6682,7 @@ dana: Buradan bütün kasaba görünüyor. Uyumamak için sokak lambalarını sa
 ben: Kaç tane yanıyor?
 dana: Dokuz. Geçen ay on birdi. Belediye bakmıyor, ben not alıyorum.
 ? "Yarın ikisini birlikte onaralım." -> polis_sorgu ; dana.r+1 dana.g+2 iz:soz tepki=dev_dana1
-? "Sen buradayken lambaya bakmak zor." -> polis_sorgu ; dana.r+3 dana.a+1 tepki=dev_dana2 ; !cins=k
+? "Sen buradayken lambaya bakmak zor." -> polis_sorgu ; dana.r+3 dana.a+1 tepki=dev_dana2
 ? "Yarım saat uyu. Ben sayarım." -> polis_sorgu ; dana.a+2 dana.s+2 tepki=dev_dana3
 
 # iz_dana

@@ -1,6 +1,17 @@
 /* Oyunda gösterilen güncelleme notları: [sürüm, tarih, başlık, maddeler], en yenisi başta */
 const YENILIK = [
  [
+  "3.12.0",
+  "25 Aralık 2026",
+  "Kadın oyuncuya üç yeni sevgili",
+  [
+   "Kadınla oynarken üç yeni sevgili adayı var: barın sahibi Mason, genç polis Dean ve Will’in oğlu Jake.",
+   "Üçüyle de dans, ilk gece, ev hayatı, gizli ilişki, ayrılık, hamilelik, teklif, düğün ve son bölümler oynanabiliyor.",
+   "Mason, Dean ve Jake için ifade resimleri eklendi. Dean görevde üniformalı, evde sivil.",
+   "Kadınla oynarken Maggie, Denise ve Jess’in yerine bu üçü geliyor. Erkekle oynarken hiçbir şey değişmedi."
+  ]
+ ],
+ [
   "3.11.1",
   "25 Aralık 2026",
   "Denise’in sivil hâli",

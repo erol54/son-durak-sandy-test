@@ -7,6 +7,7 @@ const ADLAR_H = {
   amila: "Amila:av Alina:av Aria:av Ava:av Alma:av", adriana: "Adriana:av Andrea:av Alexa:av Abigail:e",
   ryan: "Ryan:a Riley:iv Rory:iv Rowan:a Reed:i", samuel: "Samuel:e Sebastian:a Scott:os Shane:e", valerie: "Valerie:iv Vanessa:av Violet:es Vivian:a",
   tommy: "Tommy:iv Toby:iv Teddy:iv Timmy:iv", walt: "Walt:as Wes:es Will:i", silas: "Simon:o Seth:es Spencer:e Stanley:iv",
+  jake: "Jared:e Jake:es", mason: "Miles:os Mason:o", dean: "Dustin:i Dean:i",
   dana: "Dana:av Debra:av Donna:av Denise:is", lydia: "Lydia:av Laura:av Lorraine:e Lena:av", clara: "Clara:av Carol:o Connie:iv Christine:i",
   ethan: "Ethan:a Elliot:os Edwin:i Emmett:es", kane: "Kane:e Keller:e Kessler:e Knox:os",
   kyle: "Kyle:a Kevin:i Keith:is Kurt:us", kylie: "Kylie:iv Kelly:iv Kendra:av Kate:es", derek: "Derek:es Dustin:i Damon:o", delia: "Delia:av Daphne:iv Dorothy:iv",
@@ -15,7 +16,7 @@ const ADLAR_H = {
   harlan: "Harlan:a Henry:iv Howard:a Hugh:u", cole: "Cole:o Caleb:e Casey:iv Connor:o", nora: "Nora:av Naomi:iv Nina:av Nadia:av", luca: "Luca:av Leo:ov Liam:a Lorenzo:ov"
 };
 // bir kez rastgele çekildi, bütün oyunlarda aynı kalır
-const ADLAR_SABIT = Object.fromEntries("june=Jess:es vera=Maggie:iv daniel=David:i daniela=Daisy:iv amila=Alma:av adriana=Andrea:av ryan=Rory:iv samuel=Sebastian:a valerie=Violet:es tommy=Toby:iv walt=Will:i silas=Seth:es dana=Denise:is lydia=Laura:av clara=Christine:i ethan=Elliot:os kane=Keller:e kyle=Kevin:i kylie=Kelly:iv derek=Damon:o delia=Daphne:iv ortiz=Orozco:ov marsh=Mills:is brandt=Barrett:es dobbs=Dawson:o pete=Phil:i frank=Fred:e harlan=Howard:a cole=Casey:iv nora=Nina:av luca=Lorenzo:ov".split(" ").map(x => x.split("=")));
+const ADLAR_SABIT = Object.fromEntries("june=Jess:es vera=Maggie:iv daniel=David:i daniela=Daisy:iv amila=Alma:av adriana=Andrea:av ryan=Rory:iv samuel=Sebastian:a valerie=Violet:es tommy=Toby:iv walt=Will:i silas=Seth:es dana=Denise:is jake=Jake:es mason=Mason:o dean=Dean:i lydia=Laura:av clara=Christine:i ethan=Elliot:os kane=Keller:e kyle=Kevin:i kylie=Kelly:iv derek=Damon:o delia=Daphne:iv ortiz=Orozco:ov marsh=Mills:is brandt=Barrett:es dobbs=Dawson:o pete=Phil:i frank=Fred:e harlan=Howard:a cole=Casey:iv nora=Nina:av luca=Lorenzo:ov".split(" ").map(x => x.split("=")));
 // aynı kişinin metindeki ikinci adı: Kane, Walt'a "Walter" der; bebeğin adı babanın adından gelir
 const ADLAR_ES = { Walter: ["walt", { Walt: "Walter:e", Wes: "Wesley:iv", Will: "William:a" }], Ethel: ["ethan", { Ethan: "Ethel:e", Elliot: "Ellie:iv", Edwin: "Edwina:av", Emmett: "Emma:av" }] };
 const ADLAR = (() => {

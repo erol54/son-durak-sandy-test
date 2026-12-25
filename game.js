@@ -71,15 +71,15 @@ const G = () => oku(GKEY) || { son: [], bas: [] };
 
 const { parca } = ILISKI, kosul = t => ILISKI.kosul(t, S), uygun = q => ILISKI.uygun(q, S);
 const KUFUR = /(?<![\p{L}])(siktir|sikti\p{L}*|orospu|piç|şerefsiz\p{L}*|götü|düzdü\p{L}*|düzüyorum|boktan|lan|lanet)(?![\p{L}])/giu;
-// Kadın oynarken arkadaşlar Adriana ve Valerie'dir; ilk aşk Logan seçildiyse onun ve çevresinin adı da değişir. Ekler yeni ada göre kurulur.
-const CEV = { ryan: ["Adriana", "adriana"], samuel: ["Valerie", "valerie"], amila: ["Logan", "ben"], kyle: ["Kylie", "kylie"], derek: ["Delia", "delia"] };
+// Kadın oynarken arkadaşlar Adriana ve Valerie, sevgili adayları Jake, Mason ve Dean'dir; ilk aşk Logan seçildiyse onun ve çevresinin adı da değişir. Ekler yeni ada göre kurulur.
+const CEV = { ryan: ["Adriana", "adriana"], samuel: ["Valerie", "valerie"], amila: ["Logan", "ben"], kyle: ["Kylie", "kylie"], derek: ["Delia", "delia"], june: ["Jake", "jake"], vera: ["Mason", "mason"], dana: ["Dean", "dean"] };
 // Erkek oynarken kasabanın doktoru Daniela'dır.
 const CEV_E = { daniel: ["Daniela", "daniela"] };
 const cevKisi = k => S?.v?.cins !== "k" ? (S && CEV_E[k]) || null : CEV[k] && (k === "ryan" || k === "samuel" || S.v.ilk === "logan") ? CEV[k] : null;
 const adi = k => { const c = cevKisi(k)?.[1] || k; return c === "ben" ? "Logan:a" : ADLAR.sabit(c, S?.ad); };
-const cevir = s => typeof s !== "string" ? s : ADLAR.soyadCevir(ADLAR.cevir(s, adi), S?.soyad);
+const cevir = s => typeof s !== "string" ? s : ADLAR.soyadCevir(ADLAR.cevir(S?.v?.cins === "k" ? erkekCevir(s) : s, adi), S?.soyad);
 const kisiAd = k => k === "ben" ? S.ad : cevir(CHARS[k].ad);
-const kisiYuz = k => IMG.kisi[k === "ben" ? benim() : k === "dana" && danaSivil() ? "dana-sivil" : cevKisi(k)?.[1] || k];
+const kisiYuz = k => IMG.kisi[k === "ben" ? benim() : k === "dana" && danaSivil() ? (S.v.cins === "k" ? "dean-sivil" : "dana-sivil") : cevKisi(k)?.[1] || k];
 const filtre = z => sansur(cevir(z));
 const sansur = s => AYAR.kufur ? s.replace(KUFUR, x => x[0] + "*".repeat(x.length - 1)) : s;
 // Saç rengi mektup sahnesinde seçilir; ilk aşkın saçı hep mavidir. Boyamayan kendi rengiyle (-eski) kalır.
@@ -609,7 +609,7 @@ function pnot(k) {
 const sel = (id, ad, o) => E("select", { id, title: ad }, ...o.map(([v, t]) => E("option", { value: v, textContent: t })));
 const dp = E("dialog", { id: "dpanel" }), psol = E("div", { className: "psol" }), psag = E("div", { className: "psag" }); let psek = "bolum", psec = "basla", ptar = null;
 const sekme = [["bolum", "Bölümler"], ["sorun", "Sorunlar"], ["tara", "Otomatik tarama"]].map(([k, t]) => { const b = E("button", { type: "button", textContent: t }); b.dataset.k2 = k; b.onclick = () => { psek = k; pciz(); }; return b; });
-const suz = E("div", { id: "psuz" }, E("input", { id: "para2", type: "search", placeholder: "Sahne adı ya da cümle ara" }), sel("pcins", "Karakter", [["", "Karakter: fark etmez"], ["e", "Erkek"], ["k", "Kadın"]]), sel("pis", "İş", [["", "İş: fark etmez"], ["polis", "Polis"], ["illegal", "İllegal"], ["avukat", "Avukat"], ["ciftci", "Çiftçi"]]), sel("pask", "Sevgili", [["", "Sevgili: fark etmez"], ["june", pcev("June", "e")], ["vera", pcev("Mady", "e")], ["dana", pcev("Dana", "e")], ["daniel", `${pcev("Daniel", "k")} / ${pcev("Daniel", "e")}`], ["amila", `${pcev("Amila", "k")} / ${pcev("Amila", "e")}`], ["yok", "Yalnız"], ["bitti", "Ayrılmış"]]));
+const suz = E("div", { id: "psuz" }, E("input", { id: "para2", type: "search", placeholder: "Sahne adı ya da cümle ara" }), sel("pcins", "Karakter", [["", "Karakter: fark etmez"], ["e", "Erkek"], ["k", "Kadın"]]), sel("pis", "İş", [["", "İş: fark etmez"], ["polis", "Polis"], ["illegal", "İllegal"], ["avukat", "Avukat"], ["ciftci", "Çiftçi"]]), sel("pask", "Sevgili", [["", "Sevgili: fark etmez"], ...[["june", "June"], ["vera", "Mady"], ["dana", "Dana"]].map(([k, a]) => [k, `${pcev(a, "k")} / ${pcev(a, "e")}`]), ["daniel", `${pcev("Daniel", "k")} / ${pcev("Daniel", "e")}`], ["amila", `${pcev("Amila", "k")} / ${pcev("Amila", "e")}`], ["yok", "Yalnız"], ["bitti", "Ayrılmış"]]));
 const kap = E("button", { type: "button", textContent: "Kapat" }); kap.onclick = () => dp.close();
 dp.append(E("header", {}, E("h2", { textContent: "Kontrol paneli" }), ...sekme, kap), suz, E("div", { className: "pgov" }, psol, psag)); document.body.append(dp); $("para2").oninput = $("pcins").onchange = () => pciz(true);
 const PARA = {}, para = k => PARA[k] ||= [k, SAHNE[k].join(" "), pcev(SAHNE[k].join(" "), "e"), pcev(SAHNE[k].join(" "), "k")].join(" ").toLocaleLowerCase("tr");
