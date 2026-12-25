@@ -459,8 +459,33 @@ const PSIRA = [], PBOL = {}, POLU = [];
   (function gez(k) { g.add(k); for (const x of [...PGIT[k]].reverse()) if (!g.has(x)) gez(x); PSIRA.unshift(k); })("basla");
   let son = ["Bölüm 1", "Montana"]; const yer = {}; for (const k of PSIRA) { const a = ch(k), b = (PGEL[k] || []).filter(x => PBOL[x]).sort((x, y) => yer[y] - yer[x])[0]; PBOL[k] = a || PBOL[b] || son; yer[k] = PSIRA.indexOf(k); }
   POLU.push(...Object.keys(SAHNE).filter(k => !g.has(k))); }
-const ptemiz = t => t.replace(/\{(\w+)\}/g, (_, k) => ({ ad: "Oyuncu" })[k] || "(sevgili)");
-const pilk = k => { const l = SAHNE[k].map(l => l.replace(/^\[.*?\]\s*/, "")).find(l => !/^(@|\?|->)/.test(l)) || k; return ptemiz(l.replace(/^(\w+)(\(\w+\))?: /, (m, a) => CHARS[a] ? CHARS[a].ad + ": " : a === "sev" ? "Sevgili: " : m)); };
+// metin, seçilen karaktere göre oyundaki adlarla gösterilir
+const pcev = (t, c) => { const e = S; S = { ad: c === "k" ? "Elena" : "Logan", v: { cins: c, ilk: c === "k" ? "logan" : "" } }; try { return cevir(t); } finally { S = e; } };
+const ptemiz = (t, c = "e") => pcev(t, c).replace(/\{(\w+)\}/g, (_, k) => ({ ad: c === "k" ? "Elena" : "Logan" })[k] || "(sevgili)");
+
+// hangi sahne ve satır hangi karakterde çıkabilir: o karakterin elde edebileceği durumlar büyüdükçe yeniden taranır
+const PAY = l => { const m = l.match(/^\[(.*?)\]\s*(.*)$/); return m ? [m[1], m[2]] : ["", l]; };
+const PETKI = l => l.startsWith("@set ") ? l.slice(5) : l.startsWith("@olay ") ? l.slice(6).split("|")[0] : l.startsWith("? ") ? l.split(" -> ")[1].split(";")[1] || "" : "";
+const PHEP = new Set(Object.values(SAHNE).flat().flatMap(l => PETKI(PAY(l)[1]).trim().split(/\s+/)).map(t => t.match(/^\w+/)?.[0]).concat(Object.keys(SAHNE).map(k => "s_" + k), "cins", "ilk"));
+const PDUR = {}, PULAS = {};
+const polur = (q, c) => (q || "").trim().split(/\s+/).filter(Boolean).every(t => {
+  if (/[<>.]/.test(t)) return true; const n = t[0] === "!", [k, x] = t.replace("!", "").split("="), D = PDUR[c]; if (!PHEP.has(k)) return true;
+  const v = D.get(k), o = !!v && (x ? x.split("|").some(y => v.has(y)) : true); return n ? !(o && (k === "cins" || k === "ilk")) : o; });
+for (const c of ["e", "k"]) {
+  const D = PDUR[c] = new Map([["cins", new Set([c])]]), G = PULAS[c] = new Set(["basla"]); if (c === "k") D.set("ilk", new Set(["logan"]));
+  for (let boy = -1, yeni = 0; boy !== yeni;) { boy = yeni; for (const k of G) { D.set("s_" + k, new Set(["1"]));
+      for (const h of SAHNE[k]) { const [q, l] = PAY(h); if (!polur(q, c)) continue; const sec = l.startsWith("? "), p = sec ? l.split(" -> ")[1].split(";") : null; if (sec && !polur(p[2], c)) continue;
+        for (const t of PETKI(l).trim().split(/\s+/)) { const m = t.match(/^(\w+)(?:=(\S+))?$/); if (m && m[2] !== "0") (D.get(m[1]) || D.set(m[1], new Set()).get(m[1])).add(m[2] || "1"); }
+        const g = sec ? p[0].trim() : l.startsWith("-> ") ? l.slice(3).trim() : ""; if (SAHNE[g]) G.add(g); if (g && !sec && q.split(/\s+/).every(t => !t || /^!?(cins|ilk)=/.test(t))) break; } }
+    yeni = G.size; for (const v of D.values()) yeni += v.size; }
+}
+for (const k of ["birlikte_yavas", "birlikte_atesli", "birlikte_birak", "bebek_hayir"]) PULAS.k.delete(k); // kadın karakterde yalnız 3.7.0 öncesi kayıtlarda açılır
+const pkim = k => PULAS.e.has(k) ? PULAS.k.has(k) ? "" : "e" : PULAS.k.has(k) ? "k" : "", PKAD = { e: "Erkek", k: "Kadın", "": "İkisi" };
+const petiket = k => E("span", { className: "kim " + (pkim(k) || "iki"), textContent: PKAD[pkim(k)], title: pkim(k) ? `Yalnız ${PKAD[pkim(k)].toLocaleLowerCase("tr")} karakterde çıkar` : "İki karakterde de çıkar" });
+const pkos = (q, c) => q.trim().split(/\s+/).map(t => { const n = t[0] === "!", [k, x] = t.replace("!", "").split("="), AD = i => CHARS[i] ? pcev(CHARS[i].ad, c) : { yok: "yok", bitti: "ayrılmış" }[i] || i;
+  const y = k === "cins" ? ((x === "k") !== n ? "kadın karakter" : "erkek karakter") : k === "is" && x ? "iş " + x.split("|").join(" ya da ") : k === "ask" && x ? "sevgili " + x.split("|").map(AD).join(" ya da ") : k === "flort" && x ? "yakınlaştığı " + x.split("|").map(AD).join(" ya da ") : null; return y ? (n && k !== "cins" ? "değil: " : "") + y : t; }).join(", ");
+const pgor = k => pkim(k) || $("pcins")?.value || pbak, pilk = k => { const c = pgor(k), l = SAHNE[k].map(PAY).filter(([q]) => polur(q, c)).map(x => x[1]).find(l => !/^(@|\?|->)/.test(l)) || k; return ptemiz(l.replace(/^(\w+)(\(\w+\))?: /, (m, a) => a === "ben" ? "Sen: " : CHARS[a] ? CHARS[a].ad + ": " : a === "sev" ? "Sevgili: " : m), c); };
+let pbak = "e"; // iki karakterde de çıkan sahnelerde gösterilen metin
 
 // istenen sahneye gerçek seçimlerle ulaşan bir oynanış kurar
 function pyol(hedef, ist) {
@@ -468,8 +493,8 @@ function pyol(hedef, ist) {
   const bas = performance.now(), uy = v => (!ist.is || v.is === ist.is) && (!ist.ask || (v.ask || "") === ist.ask);
   const erken = v => (!ist.is || !v.is || v.is === ist.is); let n = 0;
   while (performance.now() - bas < 2500) {
-    n++; const c = ist.cins || (Math.random() < .5 ? "e" : Math.random() < .5 ? "ka" : "kl");
-    const s = { ad: c === "e" ? "Logan" : "Elena", id: "basla", i: 0, bg: "montana", v: { para: 200, dolar: true, vicdan: 2, saygi: 0, dost: 1, cins: c[0], ...(c === "e" ? {} : { ilk: c === "kl" ? "logan" : "amila" }) }, r: {}, iz: [], log: [], gec: [] };
+    n++; const c = ist.cins || (Math.random() < .5 ? "e" : "k");
+    const s = { ad: c === "e" ? "Logan" : "Elena", id: "basla", i: 0, bg: "montana", v: { para: 200, dolar: true, vicdan: 2, saygi: 0, dost: 1, cins: c, ...(c === "e" ? {} : { ilk: "logan" }) }, r: {}, iz: [], log: [], gec: [] };
     for (let a = 0; a < 420; a++) {
       if (s.id === hedef && a) { if (uy(s.v)) return s; if (!erken(s.v)) break; }
       if (s.id === hedef && hedef === "basla") return s;
@@ -490,10 +515,10 @@ function pyol(hedef, ist) {
   }
   return null;
 }
-const pist = () => ({ cins: $("pcins").value, is: $("pis").value, ask: $("pask").value });
+const pist = k => ({ cins: pgor(k), is: $("pis").value, ask: $("pask").value });
 function pgit(k) {
   $("pdurum").textContent = "Yol aranıyor…"; setTimeout(() => {
-    const s = pyol(k, pist()); $("pdurum").textContent = "";
+    const s = pyol(k, pist(k)); $("pdurum").textContent = "";
     if (!s) return $("pdurum").textContent = "Bu seçeneklerle bu sahneye ulaşan bir yol bulamadım. Yukarıdan “fark etmez” seçip tekrar dene.";
     clearInterval(yazi); yazi = 0; S = s; kapatHepsi(); $("son").hidden = $("bolum").hidden = true; ac(); pcub();
   }, 30);
@@ -503,7 +528,7 @@ function pgit(k) {
 const cub = E("div", { id: "pdug" }), cad = E("b"); document.body.append(cub);
 const oyunda = () => S && !$("oyun").hidden;
 function pcub() {
-  const k = oyunda() ? S.id : ""; cad.replaceChildren(k ? k : "Test sürümü", E("small", {}, k ? `${PBOL[k]?.[1] || ""}${PK[k] ? PK[k].d === "iyi" ? ", tamam" : ", sorunlu" : ""}` : "ana oyundan ayrı, kayıtların karışmaz"));
+  const k = oyunda() ? S.id : ""; cad.replaceChildren(k ? k : "Test sürümü", E("small", {}, k ? `${S.v.cins === "k" ? "Kadın" : "Erkek"} karakter, ${cevir(PBOL[k]?.[1] || "")}${PK[k] ? PK[k].d === "iyi" ? ", tamam" : ", sorunlu" : ""}` : "ana oyundan ayrı, kayıtların karışmaz"));
   for (const b of cub.querySelectorAll("[data-o]")) b.hidden = !k;
 }
 const pd = (t, f, o, c = "") => { const b = E("button", { type: "button", textContent: t, className: c }); if (o) b.dataset.o = 1; b.onclick = e => { e.stopPropagation(); f(); b.blur(); pcub(); }; return b; };
@@ -522,7 +547,7 @@ let nkos = "";
 function pnot(k) {
   const o = PK[k]?.d === "kotu" ? PK[k] : null, canli = oyunda() && S.id === k && !$("dpanel").open; nk = k;
   nz = canli && S.son ? (S.son.k ? (CHARS[S.son.k]?.ad || S.son.k) + ": " : "") + S.son.t : o?.s || ""; const v = S?.v;
-  nkos = canli ? [v.cins === "k" ? "kadın" + (v.ilk ? ", ilk aşk " + v.ilk : "") : "erkek", v.is && "iş " + v.is, v.ask && "sevgili " + v.ask, "mekân " + S.bg].filter(Boolean).join(", ") : o?.k || "";
+  nkos = canli ? [v.cins === "k" ? "kadın" : "erkek", v.is && "iş " + v.is, v.ask && "sevgili " + (CHARS[v.ask] ? cevir(CHARS[v.ask].ad) : v.ask), "mekân " + S.bg].filter(Boolean).join(", ") : o?.k || "";
   nb.textContent = `${k}${nz ? ": “" + nz + "”" : ""}`; nt.value = o?.n || ""; ns.value = o?.t || TUR[0]; dn.showModal(); nt.focus();
 }
 
@@ -530,32 +555,34 @@ function pnot(k) {
 const sel = (id, ad, o) => E("select", { id, title: ad }, ...o.map(([v, t]) => E("option", { value: v, textContent: t })));
 const dp = E("dialog", { id: "dpanel" }), psol = E("div", { className: "psol" }), psag = E("div", { className: "psag" }); let psek = "bolum", psec = "basla", ptar = null;
 const sekme = [["bolum", "Bölümler"], ["sorun", "Sorunlar"], ["tara", "Otomatik tarama"]].map(([k, t]) => { const b = E("button", { type: "button", textContent: t }); b.dataset.k2 = k; b.onclick = () => { psek = k; pciz(); }; return b; });
-const suz = E("div", { id: "psuz" }, E("input", { id: "para2", type: "search", placeholder: "Sahne adı ya da cümle ara" }), sel("pcins", "Karakter", [["", "Karakter: fark etmez"], ["e", "Erkek"], ["ka", "Kadın, ilk aşk Amila"], ["kl", "Kadın, ilk aşk Logan"]]), sel("pis", "İş", [["", "İş: fark etmez"], ["polis", "Polis"], ["illegal", "İllegal"], ["avukat", "Avukat"], ["ciftci", "Çiftçi"]]), sel("pask", "Sevgili", [["", "Sevgili: fark etmez"], ["june", "June"], ["vera", "Mady"], ["daniel", "Daniel"], ["amila", "Amila"], ["yok", "Yalnız"], ["bitti", "Ayrılmış"]]));
+const suz = E("div", { id: "psuz" }, E("input", { id: "para2", type: "search", placeholder: "Sahne adı ya da cümle ara" }), sel("pcins", "Karakter", [["", "Karakter: fark etmez"], ["e", "Erkek"], ["k", "Kadın"]]), sel("pis", "İş", [["", "İş: fark etmez"], ["polis", "Polis"], ["illegal", "İllegal"], ["avukat", "Avukat"], ["ciftci", "Çiftçi"]]), sel("pask", "Sevgili", [["", "Sevgili: fark etmez"], ["june", pcev("June", "e")], ["vera", pcev("Mady", "e")], ["daniel", `${pcev("Daniel", "k")} / ${pcev("Daniel", "e")}`], ["amila", `${pcev("Amila", "k")} / ${pcev("Amila", "e")}`], ["yok", "Yalnız"], ["bitti", "Ayrılmış"]]));
 const kap = E("button", { type: "button", textContent: "Kapat" }); kap.onclick = () => dp.close();
-dp.append(E("header", {}, E("h2", { textContent: "Kontrol paneli" }), ...sekme, kap), suz, E("div", { className: "pgov" }, psol, psag)); document.body.append(dp); $("para2").oninput = () => pciz(true);
-function pac() { if (oyunda()) psec = S.id; pciz(); if (!dp.open) dp.showModal(); psol.querySelector(".sec")?.scrollIntoView({ block: "center" }); }
+dp.append(E("header", {}, E("h2", { textContent: "Kontrol paneli" }), ...sekme, kap), suz, E("div", { className: "pgov" }, psol, psag)); document.body.append(dp); $("para2").oninput = $("pcins").onchange = () => pciz(true);
+const PARA = {}, para = k => PARA[k] ||= [k, SAHNE[k].join(" "), pcev(SAHNE[k].join(" "), "e"), pcev(SAHNE[k].join(" "), "k")].join(" ").toLocaleLowerCase("tr");
+function pac() { if (oyunda()) { psec = S.id; pbak = S.v.cins; if ($("pcins").value) $("pcins").value = pbak; } pciz(); if (!dp.open) dp.showModal(); psol.querySelector(".sec")?.scrollIntoView({ block: "center" }); }
 const nokta = k => E("em", { className: PK[k]?.d || "" });
-function psatir(k) { const b = E("button", { type: "button", className: k === psec ? "sec" : "", title: k }, nokta(k), E("i", { textContent: pilk(k) })); b.onclick = () => { psec = k; psol.querySelector(".sec")?.classList.remove("sec"); b.classList.add("sec"); pdetay(); }; return b; }
+function psatir(k) { const b = E("button", { type: "button", className: k === psec ? "sec" : "", title: k }, nokta(k), E("i", { textContent: pilk(k) }), petiket(k)); b.onclick = () => { psec = k; psol.querySelector(".sec")?.classList.remove("sec"); b.classList.add("sec"); pdetay(); }; return b; }
 function pciz() {
   sekme.forEach(b => b.setAttribute("aria-selected", b.dataset.k2 === psek)); suz.hidden = psek !== "bolum"; suz.style.display = psek !== "bolum" ? "none" : "";
   if (psek === "sorun") return psorun(); if (psek === "tara") return ptara();
-  const q = $("para2").value.trim().toLocaleLowerCase("tr"), G = new Map; for (const k of PSIRA) { if (q && !(k + " " + SAHNE[k].join(" ")).toLocaleLowerCase("tr").includes(q)) continue; const b = PBOL[k].join(": "); G.has(b) || G.set(b, []); G.get(b).push(k); }
+  const q = $("para2").value.trim().toLocaleLowerCase("tr"), G = new Map; for (const k of PSIRA) { if (q && !para(k).includes(q)) continue; const pc = $("pcins").value; if (pc && !PULAS[pc].has(k)) continue; const b = pcev(PBOL[k].join(": "), pc || "e"); G.has(b) || G.set(b, []); G.get(b).push(k); }
   psol.replaceChildren(...[...G].map(([b, L]) => { const n = L.filter(k => PK[k]).length, h = L.filter(k => PK[k]?.d === "kotu").length; return E("details", { open: !!q || L.includes(psec) }, E("summary", {}, b, E("span", { textContent: `${n}/${L.length}${h ? `, ${h} sorun` : ""}` })), ...L.map(psatir)); }));
   if (!G.size) psol.replaceChildren(E("p", { style: "padding:16px", textContent: "Bu arama için sahne yok." })); pdetay();
 }
 const link = k => { const b = E("button", { type: "button", className: "link", textContent: k }); b.onclick = () => { psek = "bolum"; $("para2").value = ""; psec = k; pciz(); psol.querySelector(".sec")?.scrollIntoView({ block: "center" }); }; return b; };
 function pdetay() {
-  const k = psec, o = PK[k];
-  const L = SAHNE[k].map(l => { let q = ""; const m = l.match(/^\[(.*?)\]\s*(.*)$/); if (m) { q = m[1]; l = m[2]; } const qe = q ? E("small", { textContent: "yalnız " + q }) : null;
-    if (l.startsWith("@")) return E("div", { className: "sat sis" }, qe, l.replace("@bg ", "Mekân: ").replace("@muzik ", "Müzik: ").replace("@kisi ", "Ekrandaki kişi: ").replace("@set ", "Etki: ").replace("@olay ", "Olay: ").replace("@ch ", "Bölüm: ").replace("@off", "Kişiler ekrandan çıkar").replace("@end", "Son"));
+  const k = psec, o = PK[k], c = pgor(k), tek = pkim(k);
+  const L = SAHNE[k].filter(l => { const [q, t] = PAY(l); return polur(q, c) && !(t.startsWith("? ") && !polur(t.split(" -> ")[1].split(";")[2], c)); }).map(l => { let q = ""; const m = l.match(/^\[(.*?)\]\s*(.*)$/); if (m) { q = m[1]; l = m[2]; } const qe = q ? E("small", { textContent: "yalnız: " + pkos(q, c) }) : null;
+    if (l.startsWith("@")) return E("div", { className: "sat sis" }, qe, pcev(l, c).replace("@bg ", "Mekân: ").replace("@muzik ", "Müzik: ").replace("@kisi ", "Ekrandaki kişi: ").replace("@set ", "Etki: ").replace("@olay ", "Olay: ").replace("@ch ", "Bölüm: ").replace("@off", "Kişiler ekrandan çıkar").replace("@end", "Son"));
     if (l.startsWith("-> ")) return E("div", { className: "sat" }, qe, "Devamı: ", link(l.slice(3).trim()));
-    if (l.startsWith("? ")) { const [a, b] = l.slice(2).split(" -> "), [g, e, s] = b.split(";").map(x => x.trim()); return E("div", { className: "sat sc" }, qe, "Seçim: " + ptemiz(a) + " → ", link(g), E("small", { textContent: [e && " etki " + e, s && " koşul " + s].filter(Boolean).join(",") })); }
-    const x = l.match(/^(\w+)(?:\((\w+)\))?:\s(.+)$/); if (x && (CHARS[x[1]] || x[1] === "sev" || x[1] === "giz")) return E("div", { className: "sat" }, qe, E("b", { textContent: (x[1] === "ben" ? "Sen" : CHARS[x[1]]?.ad || "Sevgili") + (x[2] ? ` (${x[2]})` : "") + ": " }), ptemiz(x[3])); return E("div", { className: "sat" }, qe, ptemiz(l)); });
-  psag.replaceChildren(E("h3", { textContent: k }), E("p", { className: "bil", textContent: PBOL[k]?.join(": ") || "" }), o?.d === "kotu" ? E("div", { className: "pson kotu", textContent: `${o.t}: ${o.n || "not yok"}` }) : o ? E("div", { className: "pson iyi", textContent: "Kontrol edildi, tamam." }) : "",
+    if (l.startsWith("? ")) { const [a, b] = l.slice(2).split(" -> "), [g, e, s] = b.split(";").map(x => x.trim()); return E("div", { className: "sat sc" }, qe, "Seçim: " + ptemiz(a, c) + " → ", link(g), E("small", { textContent: [e && " etki " + e, s && " koşul " + pkos(s, c)].filter(Boolean).join(",") })); }
+    const x = l.match(/^(\w+)(?:\((\w+)\))?:\s(.+)$/); if (x && (CHARS[x[1]] || x[1] === "sev" || x[1] === "giz")) return E("div", { className: "sat" }, qe, E("b", { textContent: (x[1] === "ben" ? "Sen" : (CHARS[x[1]] ? pcev(CHARS[x[1]].ad, c) : "Sevgili")) + (x[2] ? ` (${x[2]})` : "") + ": " }), ptemiz(x[3], c)); return E("div", { className: "sat" }, qe, ptemiz(l, c)); });
+  psag.replaceChildren(E("h3", { textContent: k }), E("p", { className: "bil", textContent: pcev(PBOL[k]?.join(": ") || "", c) }),
+    E("div", { className: "kimsat" }, petiket(k), tek ? `Bu sahne yalnız ${PKAD[tek].toLocaleLowerCase("tr")} karakterde çıkar.` : "İki karakterde de çıkar. Metni göster:", ...(tek ? [] : ["e", "k"].map(x => { const b = pd(PKAD[x], () => { pbak = x; if ($("pcins").value) $("pcins").value = x; pciz(); }); b.setAttribute("aria-pressed", c === x); return b; }))), o?.d === "kotu" ? E("div", { className: "pson kotu", textContent: `${o.t}: ${o.n || "not yok"}` }) : o ? E("div", { className: "pson iyi", textContent: "Kontrol edildi, tamam." }) : "",
     E("div", { className: "dug" }, pd("Bu sahneyi oyna", () => pgit(k), 0, "main"), pd("Tamam", () => { PK[k] = { d: "iyi" }; pyaz(); pciz(); }), pd("Sorun var", () => pnot(k)), o ? pd("İşareti kaldır", () => { delete PK[k]; pyaz(); pciz(); }) : ""), E("p", { id: "pdurum", role: "status" }),
     ...(PGEL[k]?.length ? [E("p", { className: "bil" }, "Buraya gelen sahneler: ", ...PGEL[k].flatMap(x => [link(x), " "]))] : []), ...L); psag.scrollTop = 0;
 }
-const prapor = () => { const L = PSIRA.filter(k => PK[k]?.d === "kotu"); return `Son Durak Sandy test raporu, ${new Date().toLocaleString("tr-TR")}\nKontrol edilen: ${Object.keys(PK).length}/${PSIRA.length} sahne, sorunlu: ${L.length}\n\n` + L.map((k, i) => { const o = PK[k]; return `${i + 1}. [${k}] ${PBOL[k][1]} | ${o.t}\n${o.s ? `   Söz: ${o.s}\n` : ""}   Not: ${o.n || "-"}${o.k ? `\n   Durum: ${o.k}` : ""}`; }).join("\n\n"); };
+const prapor = () => { const L = PSIRA.filter(k => PK[k]?.d === "kotu"); return `Son Durak Sandy test raporu, ${new Date().toLocaleString("tr-TR")}\nKontrol edilen: ${Object.keys(PK).length}/${PSIRA.length} sahne, sorunlu: ${L.length}\n\n` + L.map((k, i) => { const o = PK[k]; return `${i + 1}. [${k}] ${pcev(PBOL[k][1], "e")} | ${o.t}\n${o.s ? `   Söz: ${o.s}\n` : ""}   Not: ${o.n || "-"}${o.k ? `\n   Durum: ${o.k}` : ""}`; }).join("\n\n"); };
 function psorun() {
   const L = PSIRA.filter(k => PK[k]?.d === "kotu"), iy = PSIRA.filter(k => PK[k]?.d === "iyi").length; psol.replaceChildren(...L.map(k => { const b = E("button", { type: "button" }, nokta(k), E("i", { textContent: `${PK[k].t}: ${PK[k].n || pilk(k)}` })); b.onclick = () => link(k).onclick(); return b; }));
   if (!L.length) psol.replaceChildren(E("p", { style: "padding:16px", textContent: "Henüz işaretlediğin bir sorun yok." }));
@@ -572,7 +599,7 @@ async function ptaraYap() {
   await Promise.all(D.map(f => new Promise(r => { const i = new Image(); i.onload = () => { n++; r(); }; i.onerror = () => { ek(1, `Resim açılmıyor: ${f}`); r(); }; i.src = "img/" + f; }))); dur(`${n} resim açıldı. Hikâye oynanıyor…`);
   const gor = new Set, son = {}, N = 1500; let tak = 0;
   for (let r = 0; r < N; r++) {
-    const c = Math.random(), s = { v: { para: 200, dolar: true, vicdan: 2, saygi: 0, dost: 1, cins: c < .5 ? "e" : "k", ...(c < .5 ? {} : { ilk: c < .75 ? "logan" : "amila" }) }, r: {}, iz: [] }; let id = "basla", bit = false, a = 0;
+    const c = Math.random(), s = { v: { para: 200, dolar: true, vicdan: 2, saygi: 0, dost: 1, cins: c < .5 ? "e" : "k", ...(c < .5 ? {} : { ilk: "logan" }) }, r: {}, iz: [] }; let id = "basla", bit = false, a = 0;
     while (!bit) { if (a++ > 420) { tak++; ek(1, "Oyun burada dönüp duruyor", id); break; } gor.add(id); s.v["s_" + id] = true; let git = null; const o = [];
       for (let l of SAHNE[id]) { const m = l.match(/^\[(.*?)\]\s*(.*)$/); if (m) { if (!ILISKI.uygun(m[1], s)) continue; l = m[2]; } if (l.startsWith("-> ")) { git = l.slice(3).trim(); break; } if (l.startsWith("? ")) { const [t, e, q] = l.split(" -> ")[1].split(";").map(x => x.trim()); if (ILISKI.uygun(q, s)) o.push([t, e]); } else if (l.startsWith("@set ")) ILISKI.etki(l.slice(5), s); else if (l.startsWith("@olay ")) ILISKI.etki(l.slice(6).split("|")[0], s); else if (l === "@end") bit = true; }
       if (bit) { son[s.v.son] = (son[s.v.son] || 0) + 1; break; } if (!git) { if (!o.length) { tak++; ek(1, "Burada seçilecek hiçbir şey çıkmadı", id); break; } let p = o; if (id === "karar" && Math.random() < .8) p = o.slice(0, 1); p = p[Math.random() * p.length | 0]; ILISKI.etki(p[1], s); git = p[0]; } if (!SAHNE[git]) break; id = git; }

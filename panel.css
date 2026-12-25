@@ -19,3 +19,5 @@
 .pson{padding:10px 14px;border-radius:10px;background:#31203f;margin-bottom:8px}.pson.iyi{background:#1f4a33}.pson.kotu{background:#5c2433}
 #dnot textarea{width:100%;min-height:120px;margin:10px 0}#dnot .dug{display:flex;gap:8px;justify-content:flex-end}#pcub{height:10px;border-radius:5px;background:#170d1f;overflow:hidden;margin:10px 0 18px}#pcub i{display:block;height:100%;width:0;background:var(--sun)}
 @media(max-width:760px){.pgov{grid-template-columns:1fr;grid-template-rows:42vh minmax(0,1fr)}#pdug b{max-width:100%;flex-basis:100%}}
+.kim{flex:none;margin-left:auto;padding:1px 10px;border-radius:9px;font-size:13px;font-weight:700;line-height:1.5;background:#4b3b57;color:#d9cde2}.kim.e{background:#2b5f9e;color:#fff}.kim.k{background:#a83a72;color:#fff}
+.kimsat{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0 0 12px}.kimsat .kim{margin:0}.kimsat button{min-height:36px;padding:4px 14px}.kimsat button[aria-pressed=true]{background:var(--sun);color:var(--ink);font-weight:800}
