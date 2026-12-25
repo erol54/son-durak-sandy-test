@@ -1,6 +1,16 @@
 /* Oyunda gösterilen güncelleme notları: [sürüm, tarih, başlık, maddeler], en yenisi başta */
 const YENILIK = [
  [
+  "3.14.1",
+  "25 Aralık 2026",
+  "Daha net arka planlar",
+  [
+   "Bütün mekânlar yeniden hazırlandı. Gökyüzündeki lekeler, siyah topaklar ve bozuk çizgiler gitti.",
+   "Dağlar, pencereler ve eşyalar artık net, ışık daha doğal.",
+   "Mezarlık ve Montana’daki amirin odası yeni resimleriyle geldi."
+  ]
+ ],
+ [
   "3.14.0",
   "25 Aralık 2026",
   "Her yerin kendi görünüşü",
