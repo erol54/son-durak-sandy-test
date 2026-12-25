@@ -579,6 +579,17 @@ function pgit(k) {
   }, 30);
 }
 
+// Görünüm: gerçekçi ya da çizgi roman (img/cizgi, arac/cizgi.py ile üretilir)
+const PGA = { kisi: { ...IMG.kisi }, bg: { ...IMG.bg } }; let pcz = oku("sandytest-cizgi") !== false, pczYuk = null;
+function pgorunum(v) {
+  pcz = v; yaz("sandytest-cizgi", v); const o = v ? "cizgi/" : "";
+  for (const t of ["kisi", "bg"]) for (const [k, y] of Object.entries(PGA[t])) { IMG[t][k] = o + y; if (t === "kisi" && v) IMG[t]["cizgi/" + k] = o + y; }
+  for (const r of document.querySelectorAll('img[src*="img/"]')) { const y = r.getAttribute("src").replace("img/cizgi/", "img/"); const n = v ? y.replace("img/", "img/cizgi/") : y; if (n !== r.getAttribute("src")) r.src = n; }
+  if (v && !pczYuk) pczYuk = [...Object.values(IMG.kisi), ...Object.values(IMG.bg)].map(y => { const e = new Image(); e.src = "img/" + y; return e; });
+  if (pgd) pgd.textContent = v ? "Görünüm: çizgi roman" : "Görünüm: gerçekçi";
+}
+let pgd = null;
+
 // alttaki çubuk
 const cub = E("div", { id: "pdug" }), cad = E("b"); document.body.append(cub);
 const oyunda = () => S && !$("oyun").hidden;
@@ -591,7 +602,9 @@ cub.append(cad,
   pd("Sorun var", () => pnot(S.id), 1, "kotu"), pd("Bu sahne tamam", () => { PK[S.id] = { d: "iyi" }; pyaz(); }, 1, "iyi"),
   pd("Sahneyi baştan", () => { const x = pbas; if (x && x[0] === S.id) { S = JSON.parse(x[1]); clearInterval(yazi); yazi = 0; $("bolum").hidden = $("son").hidden = true; ac(); } }, 1),
   pd("Seçime atla", () => { for (let i = 0; i < 300 && !S.bitti && !$("sec").children.length; i++) { if (!$("bolum").hidden) bolumKapat(); else ilerle(); } clearInterval(yazi); yazi = 0; $("metin").textContent = tam; }, 1),
+  pgd = pd("Görünüm", () => pgorunum(!pcz)),
   pd("Kontrol paneli", pac));
+pgorunum(pcz);
 let pbas = null, pson = ""; setInterval(() => { if (!oyunda()) { if (pson !== "-") { pson = "-"; pcub(); } return; } if (S.id !== pson) { pson = S.id; pbas = [S.id, JSON.stringify({ ...S, i: 0, son: null, gec: [], bekle: null, bitti: false })]; pcub(); } }, 120);
 
 // sorun yazma penceresi
