@@ -1,6 +1,19 @@
 /* Oyunda gösterilen güncelleme notları: [sürüm, tarih, başlık, maddeler], en yenisi başta */
 const YENILIK = [
  [
+  "3.17.0",
+  "25 Aralık 2026",
+  "Mini oyunlar",
+  [
+   "Kritik anlara mini oyunlar geldi. Sonucu artık şans değil, sen belirliyorsun.",
+   "Laura’yla ya da Victor’la motelde kaldığın gecenin sabahı eşyalarını karanlıkta topla. Toplarsan evde yakalanmazsın, toplayamazsan küpe cebinden çıkar.",
+   "Kimse duymadan yürü, nefesini tut, kapıyı zamanında kilitle: gizli buluşmada, konakta ve sevgilini takip ederken.",
+   "Depo kilidini ve kasayı aç, giden kamyonun plakasını aklında tut.",
+   "Kazanınca da kaybedince de hikâye başka yola giriyor: yeni sahneler ve yeni seçimler eklendi.",
+   "İstemeyen Ayarlar’dan “Mini oyunlar”ı kapatabilir."
+  ]
+ ],
+ [
   "3.16.0",
   "25 Aralık 2026",
   "2K ve 4K ekran",

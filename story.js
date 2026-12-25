@@ -3,6 +3,7 @@
    @tel kişi | saat   telefon açılır, konuşma balon olur (grup: Ryan ve Samuel); @telkapat kapatır, @telsil kişi siler
   @mesaj kişi | saat | ad | metin   okunmamış mesaj bırakır, okununca okudu_ad verilir
   [foto:mekân] metin   mesajın başında: fotoğraf yollar. Seçenekte {foto:mekân}: oyuncu yollar
+  @oyun tür | başlık | açıklama | kazanınca etkiler | kaybedince etkiler | kapalıyken kazan ya da kaybet (mini.js)
   @bg ad             arka plan      @ch Üst | Başlık   bölüm kartı
    @kisi ad           sonraki anlatımda ekranda kim dursun (yok = kimse)
    @off               karakterleri sahneden çıkar       @set etkiler      @end son adı
@@ -475,6 +476,10 @@ Kapağı kapattın. Kamyon gitti. Koku eldiveninden hiç çıkmadı.
 -> polis_arsiv
 
 # polis_kamyon_plaka
+@oyun plaka | Plakayı ezberle | Kamyon birazdan gidecek. Plakaya bak, kaybolunca harf harf yaz. | | kamyon=plakayari | kazan
+[kamyon=plakayari] Sabah plakayı sisteme girdin. Son iki hanesini karıştırmıştın. Ekrana yaşlı bir kadının çiçekçi minibüsü çıktı.
+[kamyon=plakayari] Avucundaki yazı terden silinmişti. Yalnız şehrin adı kalmıştı aklında. Sandy.
+[kamyon=plakayari] -> polis_arsiv
 Sabah plakayı sisteme girdin. Kayıt yoktu. Bir kez daha girdin. O kamyon hiç var olmamıştı.
 Avucundaki yazı iki günde silindi. Sen o sırada ezberlemiştin.
 -> polis_arsiv
@@ -1323,8 +1328,11 @@ Babanın sesini duydun: "Açılmayan kilit yoktur. Sadece vakit alır."
 ? Kapının önüne oturur, onun gibi beklerim. -> iz_depo_bekle
 
 # iz_depo_ic
+@oyun kilit | Kilidi aç | Parçalara basıp döndür. Turuncu uçtan yeşil uca kesintisiz bir yol kur. | kilitacildi | | kazan
+[!kilitacildi] Tel kilidin içinde kırıldı. Babanın sesi bu kez "Öbür kapıyı dene," dedi.
+[!kilitacildi] -> iz_depo_dis
 Dört dakika sürdü. Kullanılmıyor denen deponun içi yeşil varillerle doluydu. Duvarda eski nöbet çizelgesi duruyordu. Altı ay boyunca aynı isim: "E. Carter, gece."
-[kamyon=acti|plaka|birakti] Aynı yeşil variller. Polisken bir kamyonun kasasında görmüştün.
+[kamyon=acti|plaka|plakayari|birakti] Aynı yeşil variller. Polisken bir kamyonun kasasında görmüştün.
 Kapının iç yüzünde, göğüs hizasında küçük, yuvarlak bir delik buldun. Parmağının ucu tam girdi. Kurşun deliğiydi.
 Annene "iş kazası" demişlerdi.
 @set ip_kursun
@@ -1334,6 +1342,7 @@ Annene "iş kazası" demişlerdi.
 Kullanılmayan bir depoydu ama arkasında taze kamyon izleri vardı. Toprağın bir bölümünde ot bitmemişti. Keskin bir ilaç kokusu geliyordu.
 [kamyon=acti] Bu kokuyu tanıyordun. Şehir çıkışında açtığın o varil. İki parmağın yeniden uyuştu sanki.
 [kamyon=plaka] İzlere baktın. Sistemde hiç var olmayan o kamyon demek buraya geliyordu. Plakası hâlâ ezberindeydi.
+[kamyon=plakayari] İzlere baktın. Plakasını yanlış yazdığın o kamyon demek buraya geliyordu.
 [kamyon=birakti] Bıraktığın o kamyonun kırmızı lambalarını hatırladın. Buraya geliyordu. Sen yol vermiştin.
 Paslı bir varil kapağı buldun. Üstünde yarısı silinmiş bir yazı: "KANE MADENCİLİK."
 @set ip_varil
@@ -2923,10 +2932,13 @@ silas: Kane bu gece ikimizi de bitirmeye geliyor. Bana yıllardır herkes akıl 
 
 # illegal_soygun
 @bg depo
-Kasa açıldı. İçinde bir ömürlük para vardı. Sonra sirenler başladı. Simon'un bacağı yaralıydı.
+@oyun kilit | Kasayı aç | Simon feneri tutuyor, elleri titriyor. Parçaları döndür, turuncudan yeşile yol kur. | kasaacik | | kazan
+[kasaacik] Kasa açıldı. İçinde bir ömürlük para vardı. Sonra sirenler başladı. Simon'un bacağı yaralıydı.
+[!kasaacik] Kasa açılmadı. Son dişli takıldı ve alarm çaldı. Kaçarken Simon'un bacağı yaralandı.
 silas(uzgun): Koş. Ben yaşayacağımı yaşadım.
 ? Simon'u sırtlarım. Dostumu bırakmam. -> son_hapis ; son=hapis dost+2
-? Parayı alır, kaçarım. -> son_kral ; son=kral para+20000 vicdan-2
+? Parayı alır, kaçarım. -> son_kral ; son=kral para+20000 vicdan-2 ; kasaacik
+? Ellerimi kaldırırım. "İkimiz de buradayız." -> son_hapis ; son=hapis vicdan+1 ; !kasaacik
 
 # saygin_basin
 @bg kasaba
@@ -4615,6 +4627,11 @@ Birisi evinin içini karıştırmak istemişti. Bu kez beceremedi.
 @bg kasaba_gece
 Yakanı kaldırdın, köşelerde bekledin. {sev} postaneye girdi, telefon kulübesinden birini aradı. Kapı aralıktı.
 sev(mutlu): Samuel, doğum günü için ne yapayım? Çocukken neyi severmiş?
+@kisi yok
+@oyun sessiz | Geri çekil | Seni görürse açıklayamazsın. Gösterge yeşildeyken bir adım geri at. | takipgizli | | kaybet
+[takipgizli] Köşeyi dönene kadar nefes almadın. Seni görmedi. Doğum gününde pastayı görünce şaşırmış gibi yaptın, sonra gerçekten ağladın.
+[takipgizli] @olay iz:sir | Onu gizlice takip ettin, haberi yok.
+[takipgizli] -> uc_arama
 Geri çekilirken bir teneke devirdin. Başını çevirdi ve seni gördü.
 sev(uzgun): Beni takip mi ettin?
 @olay sev.g-3 sev.q+2 | Onu gizlice takip ettin.
@@ -4812,11 +4829,20 @@ daniel: Orada ekip var, cihaz var. Burada ben varım, bir de turuncu sandalyeler
 giz(uzgun): Açmayacak mısın?
 ben: Sonra.
 giz: Hep "sonra" diyorsun. Ona da "işteyim" diyorsun. Bana doğru söylediğini nereden bileceğim?
-Koridorda bir ses duydunuz. Tommy elinde temiz havlularla donup kalmıştı.
-tommy(saskin): Ben... havlu. Havlu getirmiştim. Bir şey görmedim. Havludan başka.
+Koridorda ayak sesleri duydunuz. Biri kapıya yaklaşıyordu.
+@oyun sessiz | Ses çıkarma | Yatak gıcırdıyor, kapı kilitli değil. Gösterge yeşildeyken kapıya bir adım at. | tommygormedi | | kaybet
+[tommygormedi] Kilidi tam zamanında çevirdin. Kapı kolu bir kere oynadı. "Havlu bırakıyorum," dedi Tommy dışarıdan. Ayak sesleri uzaklaştı.
+[!tommygormedi] Kapı açıldı. Tommy elinde temiz havlularla donup kalmıştı.
+[!tommygormedi] tommy(saskin): Ben... havlu. Havlu getirmiştim. Bir şey görmedim. Havludan başka.
 ? "Bu bitti. Bugün, burada." -> gizli_bitir ; vicdan+2 giz.r-3 gizlibitti
-? "Tommy, bunu kimse duymasın." -> t_santaj ; tommy.g-1 tommy.q+2 iz:sir
+? "Tommy, bunu kimse duymasın." -> t_santaj ; tommy.g-1 tommy.q+2 iz:sir ; !tommygormedi
+? "Kimse görmedi. Böyle devam edelim." -> gizli_devam ; giz.r+1 vicdan-1 iz:sir ; tommygormedi
 ? "Ona söyleyeceğim. Seni seçiyorum." -> gizli_sec ; vicdan+1
+
+# gizli_devam
+giz: Bugün görmedi. Yarın başkası görür. Kapıyı kilitlemek bizi görünmez yapmıyor.
+Perdeyi biraz daha çektin. Sokakta siyah bir cip yavaşladı, durmadı.
+-> t_numara
 
 # gizli_bitir
 giz: Biliyordum. Hep kapıya yakın oturuyordun. Kaçmaya hazır gibi.
@@ -4999,6 +5025,10 @@ Sabaha karşı ışık perdeden sızdığında Lydia uyuyordu, ilk kez kaşları
 [ask=yok !yemin] Bu aşk mıydı, bilmiyordun. Tehlikeli olduğunu biliyordun.
 lydia(uzgun): Victor öğrenirse ikimizi de öldürür. Bunu sana dün söylemeliydim.
 [ask=yok] -> lydia_son
+Sonra yeniden uykuya daldı. Eve dönmeden önce odaya baktın. Üstünde ona ait hiçbir şey kalmamalıydı.
+@oyun ara | Odayı topla | Işık yakamazsın, uyanır. Feneri gezdir, süre bitmeden dört eşyayı bul ve üstlerine bas. | temizcikti | | kaybet
+[temizcikti] Küpesi ceketinin cebine düşmüştü. Aldın, komodinin üstüne bıraktın. Aynaya baktın, sana hiçbir şey söylemedi.
+[!temizcikti] Dışarıda bir araba kapısı çarptı. Acele çıktın. Bir şeyi unuttuğun hissi yol boyunca peşini bırakmadı.
 -> aldat_secim
 
 # aldat_secim
@@ -5185,12 +5215,18 @@ lydia(saskin): Erken geldi. Aman Tanrım, erken geldi.
 
 # yasak_pencere
 Gömleğin elinde, bir ayakkabın eksik, gül çalılarının içine düştün. Yukarıda Lydia'nın sesi sakindi: "Uyuyamadım, Victor. Hepsi bu."
-[!ask=yok] Eve vardığında sırtın çizik içindeydi. {sevin} elleri karanlıkta o çiziklerin birinde durdu. Bir şey sormadı.
-[ask=yok] Eve vardığında sırtın çizik içindeydi. Ertesi gün Tommy "Kediyle mi kavga ettin?" dedi. "Evet," dedin.
+@oyun sessiz | Bahçeden çık | Dal kırılırsa pencere açılır. Gösterge yeşildeyken adım at. Üç gıcırtıda yakalanırsın. | cizikyok saygi+1 | | kaybet
+[cizikyok] Dikenlerin arasından tek çizik almadan çıktın. Eve vardığında yalnız ayakkabının teki eksikti.
+[!cizikyok] Bir dal çatırdadı. Koştun. Dikenler gömleğini de sırtını da yırttı.
+[!ask=yok !cizikyok] Eve vardığında sırtın çizik içindeydi. {sevin} elleri karanlıkta o çiziklerin birinde durdu. Bir şey sormadı.
+[ask=yok !cizikyok] Eve vardığında sırtın çizik içindeydi. Ertesi gün Tommy "Kediyle mi kavga ettin?" dedi. "Evet," dedin.
 -> yasak_son
 
 # yasak_dolap
 Karanlıkta eski dosyaların arasına sıkıştın. Kane içeri girdi, kendine bir içki doldurdu, on dakika boyunca o koltukta oturdu. Senin oturduğun koltukta.
+@oyun sessiz | Nefesini tut | Dolabın tahtaları eski. Gösterge yeşildeyken ağırlığını kaydır. Üç gıcırtıda kapağı açar. | | dolapses | kazan
+[dolapses] Ayağının altındaki tahta inledi. Buz bardağa çarptı, sonra sessizlik oldu. Dolabın kapağı yavaşça açıldı.
+[dolapses] -> yasak_yuzles
 Dizinin dibinde tozlu bir klasör vardı. Kapağında babanın adı yazıyordu. İçinden tek bir sayfa çektin: Ölüm raporu, 2/2.
 "Göğüste tek kurşun yarası." Altında imza: Şerif V. Kane.
 @set ip_rapor2
@@ -5242,6 +5278,8 @@ Güzel bir sabahtı. Ama uzun sürmeyecekti.
 @ch Bölüm 12 | Hesap
 @bg ev_gece
 [ikili !gizlibitti ask=june|vera|daniel|dana|amila] -> hesap_gizli
+[aldattin !itiraf temizcikti !lydiamesaj !yasak] -> hesap_temiz
+[aldattin !itiraf temizcikti !lydiamesaj cizikyok] -> hesap_temiz
 [aldattin !itiraf] -> hesap_yakalandin
 [amilaopus !mavisoyledi !ask=amila] -> hesap_mavi
 [yabancigece !yabancisoyledi] -> hesap_yabanci
@@ -5319,18 +5357,40 @@ ben: Anladım.
 @set yabancisoyledi
 -> ozur
 
+# hesap_temiz
+@muzik veda
+Ceketin sandalyenin arkasında asılıydı. Cepleri ters çevrilmişti. Boştu.
+sev(uzgun): Tommy seni o gece motelin önünde görmüş. Ceplerine baktım. Hiçbir şey yoktu. Baktığım için kendimden utandım.
+Rahatlaman gerekiyordu. Rahatlamadın.
+? "Utanması gereken sen değilsin. O gece Lydia'yla birlikteydim." -> hesap_temiz2 ; itiraf vicdan+3 sev.g-2 sev.r-2 sev.s+2 tepki=tm1
+? "Tommy yanlış görmüş." -> hesap_temiz2 ; vicdan-2 sev.q+2 iz:yalan tepki=tm2
+? Hiçbir şey demem, ona sarılırım. -> hesap_temiz2 ; vicdan-1 sev.q+1 iz:sir tepki=tm3
+
+# hesap_temiz2
+[tepki=tm1] Uzun süre ceketine baktı. Boş ceplerine.
+[tepki=tm1] sev(uzgun): Söylemesen hiç bilmeyecektim. Şimdi biliyorum ve hangisi daha kötü, bilmiyorum.
+[tepki=tm1] sev: Bu gece kanepede yat. Gitmiyorum. Kaldığım için de teşekkür etme.
+[tepki=tm2] Sana inandı. Ceplerini düzeltti, ceketini yerine astı.
+[tepki=tm2] O günden sonra ceplerine hiç bakmadı. Sen her sabah baktın.
+[tepki=tm3] Kollarının arasında kıpırdamadan durdu. "İyi misin?" dedi. Asıl bunu duyunca canın yandı.
+-> ozur
+
 # hesap_yakalandin
 @muzik veda
 @olay sev.g-5 sev.r-4 sev.a-3 | Lydia'yla geçirdiğin geceyi öğrendi.
-Masada bir küpe duruyordu. Tek. Lydia'nın küpesi. Ceketinin cebinden düşmüştü.
-sev: Güzel küpe.
-[yasak] sev(kizgin): Bir de sırtındaki çizikler var. Onları gül çalısı yaptı, öyle mi? Bir kere değil. Siktir git, bir kere bile değil!
+[!temizcikti] Masada bir küpe duruyordu. Tek. Lydia'nın küpesi. Ceketinin cebinden düşmüştü.
+[!temizcikti] sev: Güzel küpe.
+[temizcikti lydiamesaj] Masada telefonun duruyordu. Ekranı açıktı. Lydia'nın mesajı oradaydı.
+[temizcikti !lydiamesaj] Masada o gece giydiğin gömlek duruyordu. Sırtında küçük, kahverengi lekeler vardı.
+[temizcikti] sev: Ceplerin tertemizdi. Kimse ceplerini bu kadar temiz tutmaz.
+[yasak !cizikyok] sev(kizgin): Bir de sırtındaki çizikler var. Onları gül çalısı yaptı, öyle mi? Bir kere değil. Siktir git, bir kere bile değil!
 [askyalan] sev: Panayır gecesi de yalan söylemiştin. Sonradan anladım, affettim. Meğer alıştırma yapıyormuşsun.
 ben: Açıklayabilirim.
 sev: Bir hafta oldu ben bunu bulalı. Yedi sabah sana çay yaptım. Yedi kere "bugün söyler" dedim.
-[lydiamesaj] sev: Küpeyi bulunca telefonuna da baktım. Mesajı orada duruyordu. Silmeye bile uğraşmamışsın.
+[lydiamesaj !temizcikti] sev: Küpeyi bulunca telefonuna da baktım. Mesajı orada duruyordu. Silmeye bile uğraşmamışsın.
 [lydiasildi] sev: Telefonuna da baktım. Mesaj yoktu. Silmişsin demek.
-sev: Dün gece bana "seni seviyorum" dedin. Küpe cebimdeydi.
+[!temizcikti] sev: Dün gece bana "seni seviyorum" dedin. Küpe cebimdeydi.
+[temizcikti] sev: Dün gece bana "seni seviyorum" dedin. Ben o sırada her şeyi biliyordum.
 ben: {sev}...
 [mavi=aldatti !ask=amila] sev(kizgin): Sen bana Amila'yı anlatmıştın! O kapıyı! O ayakkabıları! Ağlamıştın, saçını okşamıştım!
 [mavi=aldatti !ask=amila] sev(uzgun): Meğer bana yol tarif ediyormuşsun.
@@ -5356,7 +5416,8 @@ Valiz küçüktü. Sen o valizi biliyordun. Kendi valizindi.
 @muzik veda
 @kisi yok
 [santaj] Masada tek bir fotoğraf vardı. Kane'in unutmuş gibi yaptığı fotoğraf.
-[!santaj] Tommy sırrı üç ay taşıyabilmişti. Dördüncü ayda ağlayarak anlatmıştı.
+[!santaj !tommygormedi] Tommy sırrı üç ay taşıyabilmişti. Dördüncü ayda ağlayarak anlatmıştı.
+[tommygormedi] Kimse anlatmamıştı. İkisi markette karşılaşmış, ikisi de aynı gün için senin aynı bahaneni söylemişti.
 [gizsildi] sev: Telefonundaki mesajları silmişsin. Onunkiler duruyordu.
 Masada iki kişi oturuyordu. {sev} ve {giz}. Aralarında iki çay vardı. İkisi de sana bakmadı.
 sev: Otur. Biz de senden bahsediyorduk.
@@ -7116,6 +7177,10 @@ Sabaha karşı ışık perdeden sızdığında uyuyordu, ilk kez kaşları çat�
 @kisi lydia
 lydia(uzgun): Kane öğrenirse bana bağırmaz bile. Hesabı sana keser. Bunu dün söylemeliydim.
 [ask=yok] -> lydia_son
+Sonra yeniden uykuya daldı. Eve dönmeden önce odaya baktın. Üstünde ona ait hiçbir şey kalmamalıydı.
+@oyun ara | Odayı topla | Işık yakamazsın, uyanır. Feneri gezdir, süre bitmeden dört eşyayı bul ve üstlerine bas. | temizcikti | | kaybet
+[temizcikti] Küpesi ceketinin cebine düşmüştü. Aldın, komodinin üstüne bıraktın. Aynaya baktın, sana hiçbir şey söylemedi.
+[!temizcikti] Dışarıda bir araba kapısı çarptı. Acele çıktın. Bir şeyi unuttuğun hissi yol boyunca peşini bırakmadı.
 -> aldat_secim
 
 # vic_konak
