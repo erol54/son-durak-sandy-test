@@ -1,6 +1,17 @@
 /* Oyunda gösterilen güncelleme notları: [sürüm, tarih, başlık, maddeler], en yenisi başta */
 const YENILIK = [
  [
+  "3.10.1",
+  "25 Aralık 2026",
+  "Kim neyi biliyor?",
+  [
+   "Karakterler artık yalnız gördükleri ya da sonradan öğrendikleri şeyler için puan verip alıyor. Yanında olmayan biri “bunu hatırlayacak” demiyor.",
+   "Valiz sahnesinde annen yanında olduğu için tepki veriyor. Aile resmi altta kalırsa üzülüyor, gönlünü alabiliyorsun.",
+   "Alma, Rory ve Sebastian resimlerini sakladığını panayırda öğreniyor. Benzer altı sahneye de haberin nasıl ulaştığı eklendi.",
+   "Logan’ın kesik duran kolu tamamlandı. Denise’in yeni resmi kondu."
+  ]
+ ],
+ [
   "3.10.0",
   "25 Aralık 2026",
   "Fotoğraflı ve gizli mesajlar",

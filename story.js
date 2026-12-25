@@ -1089,13 +1089,24 @@ clara(uzgun): Git. Ama her pazar ara. Bir pazar aramazsan gelir seni bulurum. Bu
 @off
 Bir valiz. Birkaç elbise. Resimler. Kapatmadan önce en üste hangisini koyuyorsun?
 ? Annemle babamın resmini. -> valiz ; vicdan+1 resim=aile clara.a+1
-? Ryan ve Samuel'le olanı. -> valiz ; dost+1 resim=dost ryan.a+1 samuel.a+1
-? Amila'yla olanı. -> valiz ; amilakapi resim=amila amila.r+1
+? Ryan ve Samuel'le olanı. -> valiz_anne ; dost+1 resim=dost
+? Amila'yla olanı. -> valiz_anne ; amilakapi resim=amila
+
+# valiz_anne
+[resim=dost] clara(mutlu): Şu gözünü kırpan Ryan, değil mi? Mezuniyette üç tabak yemişti.
+[resim=amila] Annen resme baktı, bir şey sormadı. Camı kırılmasın diye üstüne bir kazak örttü.
+Sonra altta kalan aile resmini gördü. Elini bir an üstünde tuttu.
+clara(uzgun): Biz altta kalmışız.
+@olay clara.a-1 | Valizi toplarken aile resmini altta bıraktın.
+? "Siz zaten hep benimlesiniz anne." -> valiz ; clara.a+2 tepki=va1
+? Aile resmini alır, öbürünün yanına koyarım. -> valiz ; clara.a+1 clara.g+1 tepki=va2
+? Fark etmemiş gibi yaparım. -> valiz ; clara.a-1 tepki=va3
 
 # valiz
 [resim=aile] clara: O gün rüzgâr vardı. Baban şapkasını tutmaktan gülmeyi unuttu.
-[resim=dost] clara(mutlu): Şu gözünü kırpan Ryan, değil mi? Mezuniyette üç tabak yemişti.
-[resim=amila] Annen resme baktı, bir şey sormadı. Camı kırılmasın diye üstüne bir kazak örttü.
+[tepki=va1] clara(mutlu): Güzel laf. Baban da böyle kurtulurdu elimden. Kapat şu valizi.
+[tepki=va2] clara(mutlu): Yan yana iyi durdular. Şimdi oldu.
+[tepki=va3] Annen bir şey söylemedi. Kazaklarını katlamaya devam etti.
 [kilit=anne] clara: Bunu da al. Yıllar önce bana verdiğin anahtar. Kutun hâlâ dolabında.
 [kilit=baba] clara: Babanın anahtarlığını yolladılar o zaman. Bu küçük anahtarı hep merak ettim. Senin mi?
 [kilit=kapali] Çocukluk kutunu buldun. İki anahtar da cebindeydi. Kutunun içi hâlâ boştu.
@@ -1435,12 +1446,15 @@ Kartta düzgün bir el yazısı: "Sandy'ye hoş geldin. Uzun kalmayı düşünü
 Oda numaranı kimseye söylememiştin.
 ? Kartı saklar, sepeti Tommy'nin annesine yollarım. -> hafta_kart ; dost+1 tommy.a+1 ip_kart
 ? Sepeti olduğu gibi konağın kapısına bırakırım. -> hafta_iade ; saygi+1 kane.a-2
-? Şarabı açarım. Bedava şarap bedava şaraptır. -> hafta_sarap ; kane.a+1
+? Şarabı açarım. Bedava şarap bedava şaraptır. -> hafta_sarap
 
 # hafta_kart
 [itiraz] Kartı valize koyarken elin durdu. Ret kâğıdının kopyasını çıkardın, yan yana tuttun. Kurulun okunmayan imzasıyla karttaki "V" aynı elden çıkmıştı.
 [itiraz] @set ip_imza
 [!itiraz] Kartı babanın resminin yanına koydun. Bu adam sana neden bu kadar dikkat ediyordu?
+@bg motel
+Ertesi sabah Tommy resepsiyonda seni bekliyordu.
+tommy(mutlu): Annem sepete bayıldı. Elmaları saydı, üç gün yeter dedi. Sağ ol.
 -> aksam
 
 # hafta_iade
@@ -1677,6 +1691,9 @@ Babanın sözünü duydun: Kilidi güvenli yapan, anahtarı kime verdiğin.
 # illegal2_sadik
 dana: Pişman olacaksın.
 ben: Belki. Ama aynaya bakabileceğim.
+@bg garaj
+Akşam olanı Simon'a anlattın.
+silas: Söylemesen bilmezdim. Söyledin. Bunu unutmam.
 -> t_illegal
 
 # illegal2_kostebek
@@ -1754,7 +1771,7 @@ O kış kapının önünde her sabah bir sepet buldun.
 -> t_avukat
 
 # avukat2_al
-Yeni takım elbise üstüne tam oturdu. Kasabada kimse selam vermedi.
+Yeni takım elbise üstüne tam oturdu. Çeki aldığın bir günde duyuldu. Kasabada kimse selam vermedi.
 -> t_avukat
 
 # avukat2_konus
@@ -1822,6 +1839,7 @@ kane: Walt ölünce borçları sana kalacak. Bana şimdi sat, zengin git. Kimse 
 
 # ciftci2_hayir
 kane: Baban da "hayır" kelimesini severdi.
+Walt verandadan her şeyi duymuştu. Başını salladı, bir şey demedi.
 -> t_ciftci
 
 # ciftci2_sat
@@ -1971,6 +1989,8 @@ Sandy yılda bir gece güzelleşirdi. Işıklar, kızarmış hamur kokusu, akort
 ryan(mutlu): Çölün ortasında yaşıyorsun ve bana bir kaktüs bile yollamadın!
 samuel: Yedi saat yol geldik. Altısında şarkı söyledi.
 Onları ne kadar özlediğini görünce anladın.
+[resim=dost] ryan(mutlu): Tommy söyledi, çatıdaki resmimiz odanda aynadaymış. Bir şey demeyeceğim, ağlarım.
+[resim=dost] @olay ryan.a+1 samuel.a+1 | Resimlerini odanda sakladığını Tommy'den öğrendiler.
 [s_kane_kurek] walt: Bu da elinde kürekle Kane'in önüne dikilen. Ben kırk yıldır söylüyorum, o ilk gününde yaptı.
 [s_kane_konus] walt: Bu da Kane'e kanun okuyan. Adamın yüzünü görecektiniz.
 [s_kane_sus june.g<0] June yanından geçerken selam verdi ama durmadı. İlk günü unutmamıştı.
@@ -1983,6 +2003,8 @@ Onları ne kadar özlediğini görünce anladın.
 [amilakapi mavi=uzak] amila(mutlu): İki yıl dedim ama iki yıl çok uzunmuş. Üç günlüğüne geldim. Yüzüne bakmaya.
 [amilakapi mesaj=yok] amila: Bu arada, mesajıma cevap vermedin. Kızmadım. Yalnız bir hafta boyunca telefona bakıp durdum, bil diye söylüyorum.
 [amilakapi] @set amilageldi
+[amilakapi resim=amila] amila: Motelde Tommy'yle konuştum. Resmimiz çekmecendeymiş. Hâlâ sakladığını bilmiyordum.
+[amilakapi resim=amila] @olay amila.r+1 | Resminizi hâlâ sakladığını Tommy'den öğrendi.
 [amilakapi !amiladost !ilk=logan] Bileğinde bir saç lastiği vardı. Yıllar önce lavaboda unuttuğun lastik.
 [amilakapi !amiladost ilk=logan] Bileğinde bir saç lastiği vardı. Seninkiydi. Yıllar önce lavaboda unuttuğun lastik.
 @off
@@ -2172,7 +2194,7 @@ Sabaha kadar bir peçetenin üstünde bütçe yaptınız.
 
 # borc_yok
 ryan: Anladım. Tamam.
-Sabah Samuel gitmişti. Ryan bir hafta sonra motelde işe başladı. Seni görünce başını sallayıp işine dönüyordu.
+Ryan olanı Samuel'e anlattı. Sabah Samuel sana uğramadan gitmişti. Ryan bir hafta sonra motelde işe başladı. Seni görünce başını sallayıp işine dönüyordu.
 -> t_amila
 
 # kule
@@ -5217,6 +5239,7 @@ sev: Aramızda bir şey olmadı. Ama o gece senin yerin boştu ve ben buna alı�
 [yakin=bitti] sev(mutlu): Bunu bir takvime yazıp buzdolabına asacağım. Tarihiyle.
 [yakin=asik] sev: Hayır. Yalnızdım. İkisi birbirine çok benziyor, sen de bilirsin.
 [yakin=yasak] sev: Sorun Ryan değil. Ama peki. Senin arkadaşın, senin kararın.
+[yakin=yasak] Ryan o pazar çağrılmadı. Nedenini sormadı ama anladı.
 O gece yemeği birlikte yaptınız. Fazla konuşmadınız ama ikiniz de masadan erken kalkmadınız.
 -> ozur
 
@@ -6149,7 +6172,7 @@ ben: Göründüğü gibi değil.
 sev(kizgin): Biliyor musun, bu cümleyi kuran herkes aynı şeyi yapmıştır.
 ? Her şeyi anlatırım: morluğu, korkusunu, neden yardım ettiğimi. -> kiskanc_dogru ; guven+2 sev.r+1
 ? "Bana güvenmiyor musun?" -> kiskanc_gurur ; guven-2 sev.a-1
-? Susarım. Lydia'nın sırrı bana ait değil. -> kiskanc_sus ; guven-1 lydia.g+3 iz:sir
+? Susarım. Lydia'nın sırrı bana ait değil. -> kiskanc_sus ; guven-1 iz:sir
 
 # kiskanc_dogru
 sev(uzgun): Önce bunu söyleseydin... Tamam. Yarın ona bir kazak götürelim. Oradan elbiseyle çıkmıştır.
@@ -6163,6 +6186,10 @@ Kapıyı kapatmadı. Ama o gece ışığı senden önce söndürdü.
 
 # kiskanc_sus
 sev: Demek bana söyleyemediğin bir şey var. Tamam. En azından yalan söylemedin.
+@bg kasaba
+Ertesi gün Lydia'ya rastladın. Evdeki tartışmayı Tommy'den duymuştu.
+lydia: Sırrımı söylememişsin. Evinde kavga çıkmış, yine de söylememişsin. Teşekkür ederim.
+@olay lydia.g+3 | Sırrını sakladığını Tommy'den öğrendi.
 -> lydia_son
 
 # ozur
@@ -6703,7 +6730,7 @@ Tarlanın öbür ucunda çalışıyordun. Cebinde telefon titredi. June evden ya
 june: Dedem senin çitin önünde yirmi dakika durdu. Hiçbir şey demedi.
 june: Beğendi yani. Beğenmese ilk dakikada söylerdi.
 ? "Sen beğendin mi?" -> t_ciftci2 ; june.g+1 june.r+1 tepki=tc1
-? "Fotoğrafını çekseydin, saklardım." -> t_ciftci2 ; june.a+1 walt.a+1 tepki=tc2
+? "Fotoğrafını çekseydin, saklardım." -> t_ciftci2 ; june.a+1 tepki=tc2
 ? İşimi bitiririm, cevabı unuturum. -> t_ciftci2 ; saygi+1 june.a-1 tepki=tc3
 
 # t_ciftci2
