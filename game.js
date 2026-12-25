@@ -104,7 +104,7 @@ function etki(q, neden) {
 // tanıdıkça açılan karakter hikâyeleri
 const bilgiler = i => (KIMDIR[i]?.h || []).filter(([k]) => uygun(k)).map(x => x[1]);
 function ogren() {
-  S.ogr ||= {}; for (const i of Object.keys(KIMDIR)) { if (!S.r?.[i]?.tan) continue; const n = bilgiler(i).length; if (S.ogr[i] !== undefined && n > S.ogr[i]) bildir(`${CHARS[i].ad} hakkında yeni bir şey öğrendin`, "ipucu"); S.ogr[i] = n; }
+  S.ogr ||= {}; for (const i of Object.keys(KIMDIR)) { if (!S.r?.[i]?.tan) continue; const n = bilgiler(i).length, yeni = S.ogr[i] !== undefined && n > S.ogr[i]; if (yeni && i !== "ethan" && S.sag?.[0] !== i && S.tel?.k !== i) continue; /* kişi karşında değilse bildirim onu göreceğin ana kalır */ if (yeni) bildir(`${CHARS[i].ad} hakkında yeni bir şey öğrendin`, "ipucu"); S.ogr[i] = n; }
 }
 function bildir(t, s = "") { if (atliyor || !AYAR.bildirim && s !== "ipucu") return; const p = document.createElement("p"); p.textContent = filtre(t); p.className = s; $("not").append(p); setTimeout(() => p.remove(), 3000); }
 
@@ -244,7 +244,7 @@ function ilerle() {
     let kim = k && (k[1] === "sev" ? S.v.eski : k[1] === "giz" ? S.v.flort : k[1]);
     if (S.tel && kim && kim !== "ben" && !telde(kim)) telKapat();
     if (S.tel && kim) { const [t, f] = fotoAyir(ham(k[3])); telYaz(S.tel.k, { k: kim, t, s: S.tel.s, ...(f ? { f } : {}) }); S.son = { k: kim, t, m: true }; if (kim !== "ben" && kim !== "numara") ILISKI.kisi(S, kim).tan = true; }
-    else if (kim && CHARS[kim]) { if (kim === "ben") S.sol = ["ben", k[2] || ""]; else { S.sag = [kim, k[2] || ""]; ILISKI.kisi(S, kim).tan = true; } S.son = { k: kim, t: ham(k[3]) }; }
+    else if (kim && CHARS[kim]) { if (kim === "ben") S.sol = ["ben", k[2] || ""]; else { S.sag = [kim, k[2] || ""]; ILISKI.kisi(S, kim).tan = true; } S.son = { k: kim, t: ham(k[3]) }; if (kim !== "ben") ogren(); }
     else { S.son = { k: "", t: ham(l) }; if (!S.tel) anlatim(S.v.laura ? lauraCevir(S.son.t).replace(/§/g, "") : S.son.t); }
     S.son.h = ozet(L[S.i - 1]);
     S.log.push(S.son.m ? [S.son.k, S.son.t, "tel"] : [S.son.k, S.son.t]); S.gec.push({ ...S.son, bg: S.bg, sag: S.sag, sol: S.sol, tel: S.tel ? { ...S.tel, n: S.mes[S.tel.k].length } : null });
@@ -414,12 +414,39 @@ $("aaktar").onclick = () => { const v = JSON.stringify({ oyun: "Son Durak Sandy"
 $("ayukle").onclick = () => $("adosya").click();
 $("adosya").onchange = async e => { const f = e.target.files[0]; e.target.value = ""; if (!f) return; try { const d = JSON.parse(await f.text()); if (d.oyun !== "Son Durak Sandy") throw 0; for (const [k, v] of Object.entries(d.kayit)) if (k.startsWith("sandytest-") && typeof v === "string") { JSON.parse(v); localStorage.setItem(k, v); } S = null; location.reload(); } catch { $("adurum").textContent = "Bu dosya bir Son Durak Sandy kaydı değil."; } };
 let silEmin = 0; $("asil").onclick = () => { if (Date.now() - silEmin > 6000) { silEmin = Date.now(); $("asil").textContent = "Emin misin? Silmek için tekrar bas"; setTimeout(() => { $("asil").textContent = "Bütün ilerlemeyi sil"; }, 6000); return; } S = null; clearTimeout(okunanZ); oyunAnahtar().filter(k => k !== AKEY).forEach(k => localStorage.removeItem(k)); location.reload(); };
-$("nasil").onclick = $("mnasil").onclick = () => { $("dnasil").showModal(); $("dnasil").scrollTop = 0; }; $("hakkinda").onclick = () => { $("hsurum").textContent = typeof SURUM === "string" ? "Sürüm " + SURUM : ""; $("dhakkinda").showModal(); };
+$("nasil").onclick = $("mnasil").onclick = () => { $("dnasil").showModal(); $("dnasil").scrollTop = 0; }; $("hakkinda").onclick = () => { $("hsurum").textContent = typeof SURUM === "string" ? "Sürüm " + SURUM : ""; $("gdurum").hidden = true; $("dhakkinda").showModal(); };
 $("yenilikler").onclick = () => { $("ylist").replaceChildren(...YENILIK.flatMap(([s, t, b, l]) => { const u = el("ul", "yen"); u.append(...l.map(x => el("li", "", x))); const h = el("h3", "", `${s}: ${b}`); return [h, el("small", "", t), u]; })); $("dhakkinda").close(); $("dyenilik").showModal(); $("dyenilik").scrollTop = 0; };
 $("atla").onclick = e => { e.stopPropagation(); atla(); };
 $("atam").onchange = () => ($("atam").checked ? document.documentElement.requestFullscreen() : document.exitFullscreen()).catch(() => { $("atam").checked = !!document.fullscreenElement; });
 document.addEventListener("fullscreenchange", () => $("atam").checked = !!document.fullscreenElement);
 $("mkaydet").onclick = () => yuvaAc("kaydet"); $("arsiv").onclick = () => { $("yuvalar").replaceChildren(); arsivAc(); }; $("myukle").onclick = () => yuvaAc("yukle"); $("mayar").onclick = $("ayarlar").onclick = ayarAc;
+// Güncelleme: "Sonra" denince de ana ekranda Güncelle düğmesi kalır. SandyPC yeni masaüstü, SandyApp telefon uygulamasıdır; eski masaüstü kabuğu yeni sürümü yeniden açılınca kullanır.
+const MASA = /Electron/.test(navigator.userAgent), GADRES = "https://raw.githubusercontent.com/erol54/son-durak-sandy-indir/main/surum.json"; let gsurum = null;
+const dahaYeni = (a, b) => { const x = a.split(".").map(Number), y = b.split(".").map(Number); for (let i = 0; i < 3; i++) if (x[i] !== y[i]) return x[i] > y[i]; return false; };
+async function gSor() {
+  try {
+    if (window.SandyApp?.sor) return await new Promise((ok, k) => { window.guncelCevap = t => ok(t ? JSON.parse(t) : null); setTimeout(() => k(), 15000); SandyApp.sor(); });
+    if (window.SandyPC) return await SandyPC.sor();
+    if (MASA) { const y = await fetch(GADRES, { cache: "no-store" }); return y.ok ? await y.json() : null; }
+  } catch {} return null;
+}
+async function gBak() {
+  const b = await gSor(); if (!b?.surum) return null; const var_ = dahaYeni(b.surum, SURUM); gsurum = var_ ? b : null;
+  $("guncel").hidden = !var_; if (var_) $("guncel").textContent = "Güncelle: " + b.surum; return var_;
+}
+$("guncel").onclick = () => {
+  const oto = !!(window.SandyPC || window.SandyApp?.guncelle); $("gb").textContent = "Yeni sürüm: " + gsurum.surum; $("gnot").textContent = gsurum.not || "";
+  $("gbilgi").textContent = oto ? "Kaldığın yer kayıtlı. İnmesi internetine göre birkaç dakika sürebilir." : "Kaldığın yer kayıtlı. Oyunu kapatıp yeniden aç, yeni sürüm kendiliğinden açılır. Eski sürüm açılırsa 1-2 dakika bekleyip bir daha dene.";
+  $("gyap").textContent = oto ? "Şimdi güncelle" : "Oyunu kapat"; $("gyap").disabled = $("gsonra").disabled = false; $("dguncel").showModal();
+};
+const gHata = () => { $("gbilgi").textContent = "İndirilemedi. İnternetini denetleyip yeniden dene."; $("gyap").disabled = $("gsonra").disabled = false; }; window.guncelHata = gHata;
+$("gyap").onclick = async () => {
+  if (!window.SandyPC && !window.SandyApp?.guncelle) return window.close();
+  $("gyap").disabled = true; $("gbilgi").textContent = "İndiriliyor. Bitince oyun kendiliğinden yeniden açılacak."; if (window.SandyApp) return SandyApp.guncelle();
+  try { if (!await SandyPC.guncelle()) gHata(); } catch { gHata(); }
+};
+$("gbak").onclick = async () => { const d = $("gdurum"); d.hidden = false; d.textContent = "Bakılıyor..."; const v = await gBak(); if (v) { $("dhakkinda").close(); $("guncel").click(); } else d.textContent = v === null ? "Şu an bakılamadı. İnternetini denetle." : "Oyun güncel."; };
+if (MASA || window.SandyApp?.sor) { $("gbak").hidden = false; setTimeout(gBak, 1500); setInterval(gBak, 30 * 60e3); }
 if (/Electron/.test(navigator.userAgent)) { $("cik").hidden = false; $("cik").onclick = () => window.close(); }
 // ---------- İlişkilerim ----------
 const yuz = i => kisiYuz(i) ? img(kisiYuz(i), "") : "";

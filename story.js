@@ -715,6 +715,7 @@ Tek kelimeydi. Söylemesi çok kolay oldu. Seni en çok bu korkuttu.
 [ask=amila] -> lydia
 [!amilakapi] -> duvar_iz
 [mesaj=engel] -> duvar_iz
+@set duvarda
 @ch Ara Bölüm | Mavi Duvar
 @bg duvar
 Belediye depo duvarına resim yaptırmaya karar verdi. Parayı Kane veriyordu. Bir sabah iskelede tulumlu birini gördün. Saçları maviydi.

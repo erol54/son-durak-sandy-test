@@ -20,7 +20,7 @@ const KIMDIR = {
   amila: { is: "Ressam. Resimlerini adıyla değil, küçük bir balinayla imzalar.", h: [
     ["", "İlk balinayı altı yaşında, hiç deniz görmediği bir şehirde, bir dükkânın camına çizdi. Dükkân sahibi silmedi."],
     ["amila.g>=2", "Annesi resim okumasını istemedi. Gideceği gün onu havaalanında yanlış kapıya götürdü. Uçağa son anda yetişti."],
-    ["s_mavi_duvar", "Sonunda galerilerden sıkıldı. Artık herkesin yürürken görebileceği duvarları boyamak istiyor."]] },
+    ["duvarda", "Sonunda galerilerden sıkıldı. Artık herkesin yürürken görebileceği duvarları boyamak istiyor."]] },
   kyle: { is: "Üniversiteden tanıdığın. Masanıza sonradan katıldı.", h: [
     ["", "Çok okul değiştirdi. Her yeni yerde önce insanların doğum gününü öğrenir, böylece çabuk sevilirdi."],
     ["kiminle=kyle", "Sana söylemek için kapına iki kez geldi. İkisinde de vazgeçip döndü."]] },

@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="tr"><head><meta charset="utf-8">
-<title>Sandy Test 3.15.0</title><meta name="robots" content="noindex,nofollow"><link rel="stylesheet" href="panel.css">
+<title>Sandy Test 3.15.1</title><meta name="robots" content="noindex,nofollow"><link rel="stylesheet" href="panel.css">
 <meta name="claude:search" content="Türkçe, seçimlere dayalı bir görsel roman oyunu. Oyuncu, çöl kasabası Sandy'ye gelen genç karakterin işini, sevgilisini ve kaderini seçer; hikâye 18 farklı sona ulaşabilir. Fotoğraf gerçekliğinde sahneler ve karakterler, kayıt, geçmiş, son seçime dönme ve başarımlar içerir. Visual novel, interactive fiction, choice game.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="stylesheet" href="font/font.css">
@@ -19,6 +19,7 @@ button:hover{background:#553366}
 [hidden]{display:none!important}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+#guncel{background:#2f7d5b;color:#fff;font-weight:700}
 </style></head>
 <body>
 <style>
@@ -44,7 +45,7 @@ html.kamera #bg img{animation:kamera 45s linear infinite alternate!important}htm
 <main id="title">
   <div id="hero"></div>
   <div><h1>Son Durak Sandy</h1><p>Bir valiz, bir resim, yarım kalmış bir hayat. Gerisini sen seçiyorsun.</p>
-  <nav><button id="devam" class="main" hidden>Devam et</button><button id="yeni" class="main">Yeni oyun</button><button id="arsiv">Arşiv</button><button id="ayarlar">Ayarlar</button><button id="nasil">Nasıl oynanır</button><button id="hakkinda">Hakkında</button><button id="cik" hidden>Oyundan çık</button></nav></div>
+  <nav><button id="guncel" hidden></button><button id="devam" class="main" hidden>Devam et</button><button id="yeni" class="main">Yeni oyun</button><button id="arsiv">Arşiv</button><button id="ayarlar">Ayarlar</button><button id="nasil">Nasıl oynanır</button><button id="hakkinda">Hakkında</button><button id="cik" hidden>Oyundan çık</button></nav></div>
   <small>Yetişkinler içindir: şiddet, ölüm, aldatma ve cinsellik içerir. 18 yaşından küçükler için uygun değildir. İlerlemen bu cihazda saklanır.</small>
 </main>
 
@@ -220,8 +221,9 @@ dialog h2{font-size:32px;margin-bottom:16px}dialog h3{font-size:22px;margin:24px
 <dt>Babamın izi</dt><dd>Bulduğun ipuçları Menü’de birikir. Yeterince bulursan gerçeği kendin çözersin. Klavyede B.</dd>
 <dt>Kaydet</dt><dd>Oyun kendiliğinden kaydedilir. Ayrıca Menü’den altı ayrı kayıt alabilirsin.</dd>
 <dt class="masaustu">Diğer tuşlar</dt><dd class="masaustu">Esc menü, M ses, F11 tam ekran.</dd></dl><button class="main kapat" data-k>Kapat</button></dialog>
+<dialog id="dguncel" aria-labelledby="gb"><h2 id="gb"></h2><p id="gnot"></p><p id="gbilgi" role="status"></p><div class="l" style="display:flex;gap:10px"><button class="main" id="gyap"></button><button id="gsonra" data-k>Sonra</button></div></dialog>
 <dialog id="dyenilik" aria-labelledby="yb"><h2 id="yb">Güncelleme notları</h2><div id="ylist"></div><form method="dialog"><button class="main">Kapat</button></form></dialog>
-<dialog id="dhakkinda" aria-labelledby="hb"><h2 id="hb">Son Durak Sandy</h2><p id="hsurum"></p><p><button type="button" id="yenilikler">Güncelleme notları</button></p>
+<dialog id="dhakkinda" aria-labelledby="hb"><h2 id="hb">Son Durak Sandy</h2><p id="hsurum"></p><p><button type="button" id="yenilikler">Güncelleme notları</button> <button type="button" id="gbak" hidden>Güncelleme var mı?</button></p><p id="gdurum" role="status" hidden></p>
 <p>Seçimlere dayalı bir hikâye oyunu. Aldığın kararlara göre 18 farklı sonla bitebilir.</p>
 <p>Oyundaki kişiler, kurumlar ve olaylar kurgudur.</p>
 <p>Yetişkinler içindir: şiddet, ölüm, aldatma ve cinsellik içerir. 18 yaşından küçükler için uygun değildir.</p>
@@ -229,5 +231,5 @@ dialog h2{font-size:32px;margin-bottom:16px}dialog h3{font-size:22px;margin:24px
 <dialog id="dfoto" aria-label="Fotoğraf"><div id="dfotoic"></div><button class="main kapat" data-k>Kapat</button></dialog>
 <dialog id="dtel" aria-labelledby="telbas"><h2 id="telbas">Telefon</h2><button id="telgeri" type="button" hidden>Bütün konuşmalar</button><div id="telic"></div><button id="telsil" type="button" hidden>Konuşmayı sil</button><button class="main kapat" data-k>Kapat</button></dialog>
 <dialog id="dlog" aria-labelledby="lb"><h2 id="lb">Konuşma geçmişi</h2><div id="gecmis"></div><button class="main kapat" data-k>Kapat</button></dialog>
-<script src="img/liste.js?s=1798224866794"></script><script src="kisiler.js?s=1798224866794"></script><script src="adlar.js?s=1798224866794"></script><script src="erkek.js?s=1798224866794"></script><script src="laura.js?s=1798224866794"></script><script src="kimdir.js?s=1798224866794"></script><script src="surum.js?s=1798224866794"></script><script src="yenilik.js?s=1798224866794"></script><script src="story.js?s=1798224866794"></script><script src="ses.js?s=1798224866794"></script><script src="iliski.js?s=1798224866794"></script><script src="game.js?s=1798224866794"></script>
+<script src="img/liste.js?s=1798226261889"></script><script src="kisiler.js?s=1798226261889"></script><script src="adlar.js?s=1798226261889"></script><script src="erkek.js?s=1798226261889"></script><script src="laura.js?s=1798226261889"></script><script src="kimdir.js?s=1798226261889"></script><script src="surum.js?s=1798226261889"></script><script src="yenilik.js?s=1798226261889"></script><script src="story.js?s=1798226261889"></script><script src="ses.js?s=1798226261889"></script><script src="iliski.js?s=1798226261889"></script><script src="game.js?s=1798226261889"></script>
 </body></html>

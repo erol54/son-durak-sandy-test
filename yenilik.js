@@ -1,6 +1,16 @@
 /* Oyunda gösterilen güncelleme notları: [sürüm, tarih, başlık, maddeler], en yenisi başta */
 const YENILIK = [
  [
+  "3.15.1",
+  "25 Aralık 2026",
+  "Güncelle düğmesi",
+  [
+   "Bir karakter hakkında yeni bir şey öğrendiğinde bildirim artık o kişi karşındayken çıkıyor. Laura’yla konuşurken Logan’ın bildirimi gelmiyor.",
+   "Güncellemeye “Sonra” dersen ana ekranda “Güncelle” düğmesi kalıyor. Hakkında bölümünden de yeni sürüm olup olmadığına bakabilirsin.",
+   "Ertelenen güncelleme artık tekrar tekrar inmiyor."
+  ]
+ ],
+ [
   "3.15.0",
   "25 Aralık 2026",
   "Laura ve Victor",
