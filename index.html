@@ -1,13 +1,13 @@
 <!DOCTYPE html>
 <html lang="tr"><head><meta charset="utf-8">
-<title>Sandy Test 3.7.1</title><meta name="robots" content="noindex,nofollow"><link rel="stylesheet" href="panel.css">
+<title>Sandy Test 3.7.2</title><meta name="robots" content="noindex,nofollow"><link rel="stylesheet" href="panel.css">
 <meta name="claude:search" content="Türkçe, seçimlere dayalı bir görsel roman oyunu. Oyuncu, çöl kasabası Sandy'ye gelen genç karakterin işini, sevgilisini ve kaderini seçer; hikâye 17 farklı sona ulaşabilir. Fotoğraf gerçekliğinde sahneler ve karakterler, kayıt, geçmiş, son seçime dönme ve başarımlar içerir. Visual novel, interactive fiction, choice game.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="stylesheet" href="font/font.css">
 <style>
 :root{color-scheme:dark;--night:#23162f;--sand:#fff0d4;--sun:#ffb55c;--rose:#e2566b;--ink:#2a1732}
 *{box-sizing:border-box;min-width:0}
-body{user-select:none;-webkit-user-select:none}input{user-select:text;-webkit-user-select:text}img,video{-webkit-user-drag:none;pointer-events:none}::selection{background:#ffb55c;color:#2a1732}img::selection{background:transparent}
+body{user-select:none;-webkit-user-select:none}input{user-select:text;-webkit-user-select:text}img{-webkit-user-drag:none;pointer-events:none}::selection{background:#ffb55c;color:#2a1732}img::selection{background:transparent}
 html,body{height:100%}
 body{margin:0;background:var(--night);color:var(--sand);font:17px/1.5 "Nunito Sans",system-ui,sans-serif;overflow:hidden}
 h1,h2,h3{font-family:"Zilla Slab",Georgia,serif;line-height:1.05;margin:0}
@@ -28,7 +28,7 @@ button:hover{background:#553366}
 .nefes{height:100%;transform-origin:50% 100%;animation:nefes 38s ease-in-out var(--g,0s) infinite alternate}@keyframes nefes{from{transform:scale(1)}to{transform:scale(1.045)}}
 /* Çok yavaş yaklaşma ayardan yönetilir; Windows'ta animasyonlar kapalı olsa da çalışır */
 html.kamera #bg img{animation:kamera 45s linear infinite alternate!important}html.kamera .nefes{animation:nefes 38s ease-in-out var(--g,0s) infinite alternate!important}html:not(.kamera) #bg img{animation:in .8s}html:not(.kamera) .nefes{animation:none}
-#bg .tam{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 20%;animation:in .7s}#oyun.film .kisi{opacity:0}#bg img[src*="sahne_"]{top:60px;height:calc(100% - 232px);object-position:50% 0;transform-origin:50% 35%}#bg img[src*="sahne_kule"]{object-position:50% 82%}@media(min-width:761px){#oyun.film #sure{left:90%}}
+#oyun.film .kisi{opacity:0}#bg img[src*="sahne_"]{top:60px;height:calc(100% - 232px);object-position:50% 0;transform-origin:50% 35%}#bg img[src*="sahne_kule"]{object-position:50% 82%}@media(min-width:761px){#oyun.film #sure{left:90%}}
 #hava{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
 #mercek{position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 42%,transparent 45%,#12081acc 118%),linear-gradient(#12081a55,transparent 22%)}
 #title{position:fixed;inset:0;display:flex;flex-direction:column;justify-content:space-between;padding:clamp(24px,6vh,64px) max(5vw,20px) 28px;overflow-y:auto}
@@ -208,5 +208,5 @@ dialog h2{font-size:32px;margin-bottom:16px}dialog h3{font-size:22px;margin:24px
 <p>Yetişkinler içindir: şiddet, ölüm, aldatma ve cinsellik içerir. 18 yaşından küçükler için uygun değildir.</p>
 <p>İlerlemen yalnız bu cihazda saklanır. İnternet yalnız güncelleme için kullanılır.</p><button class="main kapat" data-k>Kapat</button></dialog>
 <dialog id="dlog" aria-labelledby="lb"><h2 id="lb">Konuşma geçmişi</h2><div id="gecmis"></div><button class="main kapat" data-k>Kapat</button></dialog>
-<script src="img/liste.js?s=1798182523772"></script><script src="kisiler.js?s=1798182523772"></script><script src="adlar.js?s=1798182523772"></script><script src="kimdir.js?s=1798182523772"></script><script src="surum.js?s=1798182523772"></script><script src="story.js?s=1798182523772"></script><script src="ses.js?s=1798182523772"></script><script src="iliski.js?s=1798182523772"></script><script src="game.js?s=1798182523772"></script>
+<script src="img/liste.js?s=1798182856152"></script><script src="kisiler.js?s=1798182856152"></script><script src="adlar.js?s=1798182856152"></script><script src="kimdir.js?s=1798182856152"></script><script src="surum.js?s=1798182856152"></script><script src="story.js?s=1798182856152"></script><script src="ses.js?s=1798182856152"></script><script src="iliski.js?s=1798182856152"></script><script src="game.js?s=1798182856152"></script>
 </body></html>

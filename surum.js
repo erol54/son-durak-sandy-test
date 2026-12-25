@@ -1,1 +1,1 @@
-const SURUM = "3.7.1";
+const SURUM = "3.7.2";

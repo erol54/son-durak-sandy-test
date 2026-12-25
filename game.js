@@ -153,15 +153,9 @@ function koy(yer, kim, ruh) {
   $(yer).innerHTML = kim ? `<div class="nefes" style="--g:${-(performance.now() % 76000 | 0)}ms">${resim(kim, ruh)}</div>` : "";
   $(yer).dataset.ruh = ruh || "";
 }
-function arka(b) { if (cizili.bg !== b) { cizili.bg = b; $("bg").innerHTML = img(IMG.bg[b] || IMG.bg.gunbatimi, ""); cizili.film = ""; hava(b); SES.ortam(b, S && !$("oyun").hidden && b === S.bg ? S.muz : ""); } }
-// gerçekçi sahne: karşındaki kişiye senin gözünden bakarsın, çizimler gizlenir
-function film() {
-  const f = S.sag && IMG.sahne[S.sag[0] + "@" + S.bg]; $("oyun").classList.toggle("film", !!f || S.bg?.startsWith("sahne_")); // sahne_: kişilerin zaten içinde olduğu tam resim
-  const a = f || ""; if (cizili.film === a) return; cizili.film = a; document.querySelector("#bg .tam")?.remove(); if (!f) return;
-  const e = document.createElement(/\.(webm|mp4)$/.test(f) ? "video" : "img"); e.className = "tam";
-  if (e.tagName === "VIDEO") { e.muted = e.loop = true; e.autoplay = !az; e.playsInline = true; e.preload = "auto"; } else e.alt = "";
-  e.src = "img/" + f; $("bg").append(e); if (!az) e.play?.().catch(() => {});
-}
+function arka(b) { if (cizili.bg !== b) { cizili.bg = b; $("bg").innerHTML = img(IMG.bg[b] || IMG.bg.gunbatimi, ""); hava(b); SES.ortam(b, S && !$("oyun").hidden && b === S.bg ? S.muz : ""); } }
+// sahne_ ile başlayan mekânlar kişilerin zaten içinde olduğu tam resimlerdir
+const film = () => $("oyun").classList.toggle("film", !!S.bg?.startsWith("sahne_"));
 // Telefonda karşındaki kişiyle Logan yan yana durur: konuşuyorsa, birazdan konuşacaksa ya da karar verecekse
 const TELEFON = matchMedia("(max-width:760px),(orientation:landscape) and (max-height:520px)"); TELEFON.addEventListener("change", () => { if (S && !$("oyun").hidden) kisiler(); });
 const yanyana = () => { if (!TELEFON.matches || !S.sag || S.sag[0] === "ben" || !IMG.kisi[S.sag[0]]) return false; if (S.sol) return true; const L = SAHNE[S.id] || []; for (let i = S.i; i < L.length && !L[i].startsWith("@bg "); i++) if (/^(\[[^\]]*\]\s*)?(\? |ben(\(\w+\))?: )/.test(L[i])) return true; return false; };
