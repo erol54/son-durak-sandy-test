@@ -2317,6 +2317,7 @@ clara: Ev burada. İstersen dön. İstersen bitir. İkisinde de arkandayım.
 ? Valizi toplarım. Annemi bir daha yalnız bırakmam. -> son_montana ; son=montana clara.a+3
 
 # kane_masa
+[laura !s_vic_yuz] -> vic_yuz
 @bg bar
 Ertesi gün öğle vakti bar boştu. Kapıda "Kapalı" yazıyordu ama kilitli değildi. Köşedeki masada tek bir adam oturuyordu. Karşısındaki sandalye çekilmişti.
 kane: Otur {ad}. Senin için de yemek söyledim.
@@ -2752,6 +2753,7 @@ Sabaha karşı Kane'in cipi yolunu kesti. Farlar söndü, kapı açıldı.
 @bg sahne_kane
 Kane indi. Yalnızdı.
 [plan] Adamları yanında değildi. Ona ulaştırdığın yanlış bilgi yüzünden kasabanın öbür ucunda bekliyorlardı.
+[laura lydiagece !kanebiliyor] kane: Kocam bu sabah bana günaydın demedi. On beş yılda ilk kez. Ona ne yaptın?
 [kanebiliyor] kane: Karımın kuşağını hâlâ saklıyorum. Bugün sana ait olan bir şeyi alacağım, ödeşeceğiz.
 kane: Baban da karşımda böyle durmuştu. Aynı kaş. Aynı inat.
 [cins=k] kane: Kurulda dosyanı görünce güldüm. "Kız çocuğu," dedim. "Bu işin peşine düşmez." On üç yılda yaptığım tek hata buydu.
@@ -3264,7 +3266,7 @@ Annen tabağını önüne koydu, bir şey sormadı.
 [son=hapis !ask=yok !ask=bitti guven<6] {sev} ayda bir mektup yazıyor. Son satırı hep aynı: "Çıkınca konuşuruz."
 [ihanetson=otur] Kapında artık iki kilit var. Geçen ay üçtü.
 [lydiatanik=kac] Lydia'dan her yıl bir kart geliyor. Pul başka bir ülkeden. Yazı yok, yalnız bir gül çizimi.
-[lydiatanik=evet|kendi !lydiadost] Lydia kasabadan gitmedi. Konağın bahçesindeki gülleri söküp yerine domates dikti.
+[lydiatanik=evet|kendi !lydiadost !son=victor !vicgitti] Lydia kasabadan gitmedi. Konağın bahçesindeki gülleri söküp yerine domates dikti.
 [para>=15000 !son=kral !son=seytan !son=kuyu !son=kirli] Hesabında hiç görmediğin kadar para var. Yarısıyla kliniğe bir hemşire tutuldu. Kim ödüyor, kimse bilmiyor.
 [ask=june montanagel son=montana] June bahar gelince Montana'ya geldi. Veteriner çantası kolundaydı. "Burada da hayvan var, değil mi?" dedi.
 [ask=vera montanagel son=montana] Mady her ay bir kartpostal gönderiyor. Hepsinde aynı cümle: "Kahve hâlâ iki dolar."
@@ -3298,9 +3300,9 @@ Annen tabağını önüne koydu, bir şey sormadı.
 [yabancigece yabanci=luca ask=yok !son=kan !son=montana] Bazı geceler radyoda "Altı Numara, Sandy" çalıyor. Sesini açıyorsun. Bitince bir süre kapatmıyorsun.
 [yabancigece !son=hapis yabancisoyledi !ask=yok !ask=bitti !son=kan !son=kuyu] Motelin altı numarasının kilidini kendin değiştirdin. {sev} aleti uzattı, bir şey söylemedi.
 [junegitti] June başka bir kasabada küçük bir klinik açtı. Duvarında çiftliğin eski bir resmi asılı.
-[ask=yok yemin] Kimseye âşık olmadın. Yeminini tuttun.
-[ask=yok !yemin !son=hapis !gelecek] Kimseye âşık olmadın. Yine de kapıyı kilitlemiyorsun.
-[ask=yok !gelecek] Bazı akşamlar bunun bir zafer mi, ceza mı olduğunu düşünüyorsun.
+[ask=yok yemin !son=victor] Kimseye âşık olmadın. Yeminini tuttun.
+[ask=yok !yemin !son=hapis !son=victor !gelecek] Kimseye âşık olmadın. Yine de kapıyı kilitlemiyorsun.
+[ask=yok !gelecek !son=victor] Bazı akşamlar bunun bir zafer mi, ceza mı olduğunu düşünüyorsun.
 [ryandost !ryanoldu !son=hapis !son=montana !son=ihanet] ryan(mutlu): Borcum bitti! Son taksiti bugün ödedim. Kutlamaya geliyoruz.
 [ryandost !ryanoldu !son=hapis !son=montana !son=ihanet] samuel: Pizza bizden. Sözleşmenin yeni kopyasını da getiriyoruz.
 [ryankus !ryanoldu !ihanet] Ryan'dan ses çıkmadı. Samuel bayramlarda yazıyor, kısa cümlelerle.
@@ -3310,13 +3312,15 @@ Annen tabağını önüne koydu, bir şey sormadı.
 [waltoldu] Walt'ın kuyusu hâlâ akıyor. June başına onun hasır şapkasını astı.
 [ihanet !ryanoldu !affetti] Ryan'la bir daha konuşmadın. Bazen telefonun çalıyor, karşıda sadece nefes sesi var. Kapatmıyorsun.
 [ihanet affetti !ryanoldu !son=hapis] Ryan bir pazar sabahı kapını çaldı. Elinde yanmış yumurta vardı. İçeri aldın.
-[lydiadost !lydiatanik=kac !son=kral !son=kirli !son=seytan] Lydia deniz kenarında bir çiçekçi açtı. Kartları artık kendi eliyle yazıyor.
-[lydiagece ask=yok !son=kral !son=hapis !lydiatanik=kac !gelecek=git !gelecek=montana] Lydia bir gün döndü. Kapıda durdu, "Kilitli mi?" dedi. Değildi.
+[lydiadost !lydiatanik=kac|hapis !son=victor !son=kral !son=kirli !son=seytan] Lydia deniz kenarında bir çiçekçi açtı. Kartları artık kendi eliyle yazıyor.
+[lydiagece ask=yok !son=victor !vicgitti=red !son=kral !son=hapis !lydiatanik=kac|hapis !gelecek=git !gelecek=montana] Lydia bir gün döndü. Kapıda durdu, "Kilitli mi?" dedi. Değildi.
 [baris] {sev} çayını bitirdi. Ertesi gün yine geldi. Bir ay sonra ikinci sandalyenin yeri belli oldu.
 [bebek !ask=bitti !son=kan !son=kirli !son=kral !son=kuyu !son=seytan] Kızınıza babanın adından gelen bir ad verdiniz: Ethel. Onun gibi az konuşuyor, dikkatle dinliyor.
 [bebek ask=bitti !baris cins=e] Her ay bir zarf geliyor. İçinde bir fotoğraf. Duruşu sana benziyor. Arkasında tarih var, adres yok.
 [bebek ask=bitti !baris !gebe cins=k] Her ay bir zarf geliyor. İçinde bir fotoğraf. Her seferinde biraz daha büyümüş oluyor. Arkasında tarih var, adres yok.
 [bebek ask=bitti !baris gebe !son=kan !son=kirli !son=kral !son=kuyu !son=seytan] Kızına babanın adından gelen bir ad verdin: Ethel. Her ay bir zarfa bir fotoğrafını koyup {seve} yolluyorsun. Cevap gelmiyor ama zarf da geri dönmüyor.
+[lydiatanik=hapis] Lydia içeriden her ay aynı mektubu yolluyor. "Haklıydın," yazıyor, başka bir şey yazmıyor.
+[vicgitti=kart !ask=yok] Yılda bir kart geliyor. Üstünde deniz var. Arkasında tek cümle: "Bileti hâlâ saklıyorum. V."
 [ask=bitti !baris !son=bosyatak !son=ihanet] {sevden} haber çıkmadı. Radyoda onun hep yanlış söylediği şarkı çıkınca sesini açıyorsun.
 [annekal=evet gelecek=git !ask=yok !ask=bitti] Annen Sandy'de kaldı. "Ben yeni yerleştim," diyor telefonda. "Siz gelin. Yemek yedin mi?"
 [annekal=evet gelecek=git ask=yok|bitti] Annen Sandy'de kaldı. "Ben yeni yerleştim," diyor telefonda. "Sen gel. Yemek yedin mi?"
@@ -4914,6 +4918,7 @@ O gece kapıyı kilitlemedin. Sandy'de bu ya cesaretti ya aptallık. Kimse gelme
 -> yalniz_it
 
 # lydia
+[laura] -> vic_bar
 @ch Bölüm 11 | Kane'in Karısı
 @bg bar
 @kisi lydia
@@ -5130,6 +5135,7 @@ Ertesi gün Lydia'yı uzaktan gördün. Boynunda ince bir zincir, ucunda o anaht
 -> yasak_don
 
 # yasak_konak
+[laura] -> vic_konak
 @bg konak
 @muzik ask
 @kisi yok
@@ -5187,10 +5193,13 @@ Karanlıkta eski dosyaların arasına sıkıştın. Kane içeri girdi, kendine b
 Dizinin dibinde tozlu bir klasör vardı. Kapağında babanın adı yazıyordu. İçinden tek bir sayfa çektin: Ölüm raporu, 2/2.
 "Göğüste tek kurşun yarası." Altında imza: Şerif V. Kane.
 @set ip_rapor2
+[laura] İmzayı atan el, az önce senin elindeydi. Karanlıkta nefesini tuttun.
+[laura] @set vicimza
 -> yasak_son
 
 # yasak_yuzles
 kane: Lydia, bize iki kadeh getir.
+[laura] kane(mutlu): Kocamı ödünç alabilirsin tatlım. Ama ödünç alınan şey geri gelir. Bedeliyle.
 Hiç bağırmadı. Karşına oturdu, dağılmış gömleğine baktı, sonra karısının yerdeki kuşağını aldı ve katladı.
 kane: Baban da bu evden bir şey almaya gelmişti. Onu da kapıya kadar geçirmiştim.
 O gece kapıdan yürüyerek çıktın. Bunun bir lütuf değil, bir erteleme olduğunu ikiniz de biliyordunuz.
@@ -5861,6 +5870,9 @@ kane: Babanın son sözleri bende kaldı. Hepsini kimseye söylemedim. İster mi
 [kanesoz=neden] kane(uzgun): Biliyorum. Bu yüzden ona bakamıyordum.
 @off
 Dışarı çıktığında hava sıcaktı. Arabaya binmeden önce bir süre güneşte durdun.
+[laura lydiagece lydiatanik] -> vic_veda
+[laura lydiagece son=adalet !defter] -> vic_veda
+[laura lydiagece] -> vic_karar
 [lydiatanik] -> anne_gelir
 [son=adalet !defter] -> anne_gelir
 -> lydia_karar
@@ -6948,6 +6960,296 @@ Rehberde Ryan'ın adı hâlâ duruyordu.
 [tepki=to3] Ekran karardı. Yola baktın.
 @telkapat
 -> hazirlik
+# vic_bar
+@ch Bölüm 11 | Kane'in Kocası
+@bg bar
+@kisi kane
+Mady o gece erken çıkmıştı, barı Tommy kapatıyordu. Köşedeki masada Kane kocasıyla konuşuyordu. Daha doğrusu Kane konuşuyordu.
+kane: Yine kravat takmamışsın. İnsanlar seni görünce benim adımı hatırlıyor. Düzgün dur.
+Eldivenlerini giydi ve çıktı. Arkasına bakmadı.
+@kisi lydia
+Kocası yakasının düğmesini açtı, ilk kez nefes aldı sanki. Bardağında iki yudum viski kalmıştı. Kasabada herkesin tanıdığı ve kimsenin konuşmadığı adam.
+lydia: Lydia Kane. Karım her akşam yemekte senden söz ediyor. Kimseden bu kadar söz etmezdi.
+ben: Umarım iştahını kaçırıyorumdur.
+lydia(mutlu): Yıllardır o masada olan en güzel şey bu.
+lydia(uzgun): Bu kasabada herkes yolumu kesip karımı sorar. Sen ilk kez yanıma oturdun.
+? "O zaman sen anlat. Gece uzun." -> vic_anlat ; lydia.g+2 lydia.a+1
+? Elimi elinin üstüne koyarım. -> vic_el ; lydia.r+3
+? "Karın hakkında ne biliyorsun?" -> vic_bilgi ; saygi+1 delil lydia.g+2
+? "Evine git. Geç oldu." -> vic_git ; lydia.s+1 lydia.r-1
+
+# vic_git
+Başını salladı. Bardağını tezgâha kendi götürdü, parasını kendi ödedi.
+lydia: Haklısın. Geç oldu. Aslında yıllardır geç.
+-> lydia_son
+
+# vic_anlat
+Önce havadan söz etti. Sonra güllerden. Üçüncü yudumda sesi değişti.
+lydia: Eskiden dans ederdim. Kötü ederdim ama ederdim. Kane "insanlar bakıyor" dedi, bıraktım.
+lydia(uzgun): Eskiden başka bir işim de vardı. Bir gece bir kâğıda imza attım. O geceden beri kendi sesimi pek duymuyorum.
+? "Şimdi kimse bakmıyor." Elinden tutup kaldırırım. -> vic_dans ; lydia.r+3
+? "O kâğıtta ne yazıyordu?" -> vic_kagit ; lydia.g+1 lydia.q+1 vickagit
+? "Dinledim. Yarın yine anlatırsın." Kalkarım. -> lydia_son ; lydia.g+3 lydia.a+2 lydiadost
+
+# vic_dans
+Tommy radyonun sesini açtı ve arkasını döndü. Belindeki el önce havada kaldı, izin bekledi. Yaklaştın.
+İki kere ayağına bastı. İkisinde de özür diledi, üçüncüsünde güldü.
+lydia(mutlu): Unutmamışım. Hâlâ kötüyüm.
+Şarkı bitti. İkiniz de geri çekilmediniz.
+-> vic_araba
+
+# vic_kagit
+Bardağını çevirdi. Cevap verecek gibi oldu, vermedi.
+lydia(uzgun): Bir gün söyleyeceğim. Bu gece söylersem bir daha yanıma oturmazsın.
+Sesinde korku vardı. Karısından değil, senden korkuyordu.
+-> vic_araba
+
+# vic_el
+Elini çekmedi. Parmakları kıpırdadı, sonra seninkileri tuttu. Dikkatle, kırılacak bir şey tutar gibi.
+lydia(uzgun): Elin sıcak. Bunun nasıl bir şey olduğunu unutmuşum.
+-> vic_araba
+
+# vic_bilgi
+lydia: Her şeyi. Hangi varil, hangi gece, hangi yargıç. Bana hiç bakmadığı için hep dinledim.
+Peçeteye bir liste yazdı. Kalemi bırakırken eli durdu.
+lydia(uzgun): Bir şey daha var. Onu yazamam. Onu bir gün yüzüne söylemem gerekecek.
+@set ip_lydia s_lydia_bilgi
+? Peçeteyi alırım. "Teşekkür ederim." -> lydia_son ; lydiadost lydia.s+2
+? "Yağmur başladı. Beni bırakır mısın?" -> vic_araba ; lydia.r+2
+
+# vic_araba
+@bg kasaba_gece
+@kisi lydia
+Seni eve bırakacaktı. Motelin önünde yağmur bastırdı, arabayı kenara çekti. Motoru kapatmadı. Sen de inmedin.
+[!ask=yok] Telefonun cebinde bir kere titredi. {sev} nerede olduğunu soruyordu.
+lydia: İnmen gerek. Çünkü inmezsen seni öpeceğim. Bir daha da eski hâlime dönemem.
+? İnmem. Yakasından tutup kendime çekerim. -> vic_opus ; vicdan-1 lydiagece lydia.r+4
+? "Bir oda tut. Yalnız konuşuruz." -> vic_konus ; lydia.g+2 lydia.r+1
+? Yanağından öper, arabadan inerim. -> vic_yanak ; vicdan+1 lydia.g+2 lydia.r-1
+
+# vic_yanak
+Farları sen köşeyi dönene kadar yandı. Arkana baktığında hâlâ oradaydı, elini yanağına koymuştu.
+-> lydia_son
+
+# vic_opus
+Öpüşü önce kibardı. Sonra kibar olmayı unuttu. Cam buğulandı, korna bir kere çaldı, ikiniz de güldünüz.
+lydia(mutlu): Dirsek. Benim dirseğim. Bağışla.
+-> vic_oda
+
+# vic_konus
+@bg motel
+@kisi lydia
+On iki numaralı odada iki plastik bardak ve yarım şişe viski vardı. O sandalyeye oturdu, sen yatağın kenarına. Saatlerce konuştunuz.
+Sana çocukken gemi kaptanı olmak istediğini anlattı. Hayatında üç kere deniz görmüştü.
+lydia: Saat iki olmuş. Artık gitmem gerek. Söylüyorum ama ayaklarım duymuyor.
+? "Duymasınlar." Kalkar, onu öperim. -> vic_oda ; vicdan-1 lydiagece lydia.r+4
+? "Kal. Ama yalnız uyuyalım." -> vic_saril ; lydiagece lydia.g+3 lydia.r+1
+? Paltosunu uzatırım. "İyi geceler." -> vic_yanak ; vicdan+1 lydia.g+3 lydia.r-1
+
+# vic_oda
+@bg motel
+@kisi lydia
+On iki numaralı oda. Klima inliyordu. Kazağını düzgünce katlayıp sandalyeye koydu. Elleri titriyordu.
+lydia: Yıllardır kimse bana dokunmadı. Acele edersem bağışla.
+[kapali] Işığı söndürdün. O gece iki kişi de yalnız uyumadı.
+[kapali] -> vic_sabah
+Gömleğinin düğmesi takıldı. Sen açtın. Göğsündeki kır tüylere parmaklarını değdirince gözlerini kapattı.
+lydia(uzgun): Böyle dokunma. Alışırım.
+@bg sahne_ask_motel
+@muzik ask
+Alıştı. Seni kendine çektiğinde artık titremiyordu.
+? "Acele etme. Sabaha kadar vaktimiz var." -> vic_yavas ; lydia.r+2 lydia.g+1
+? "Bu gece kibar olma." -> vic_hizli ; lydia.r+3
+? "Yalnız sarılalım. Gerisi kalsın." -> vic_saril ; lydia.r-2 lydia.g+3
+
+# vic_yavas
+@kisi yok
+Ne istediğini sordu. Önce utandın, sonra tek tek söyledin. Söylediğin her şeyi yaptı, bazılarını iki kere.
+lydia: Bana söyle. Sesini duymak istiyorum.
+Söyledin. Sonra kelimelerin bitti, yalnız adı kaldı. Geldiğinde onu iki elinle tutuyordun.
+lydia(mutlu): Bir daha söyle. Adımı bir daha öyle söyle.
+-> vic_iki
+
+# vic_hizli
+@kisi yok
+Kibarlığı sandalyede, kazağının yanında kaldı. Seni kaldırıp duvara yasladı. Tablo düştü, ikiniz de bakmadınız.
+ben: Ne istediğini söyle.
+lydia: Seni. O bara ilk girdiğin günden beri. Her gece.
+Yan odadan biri duvara vurdu.
+lydia(mutlu): Vursun. Yıllardır ilk kez gürültü yapıyorum.
+-> vic_iki
+
+# vic_saril
+@bg motel
+@kisi yok
+@set s_lydia_saril
+Bir kere öptü seni, uzun uzun. Sonra yanına uzandı ve kolunu nereye koyacağını bilemedi. Sen gösterdin.
+lydia(uzgun): Aynı evde ayrı odalarda uyuyoruz. Birinin nefesini duymayı unutmuşum.
+Biraz ağladı. Bir şey sormadın. Uyuyana kadar elini bırakmadın.
+-> vic_sabah
+
+# vic_iki
+@kisi yok
+Lambayı yeniden yaktı. Yüzünü görmek istiyordu.
+lydia(mutlu): Yaşlı bir adamım. Birazdan uyumam gerekir. Ama canım hiç uyumak istemiyor.
+? "Uyutmam zaten. Sıra bende." -> vic_sabah ; lydia.r+3 tepki=vi1
+? "Gel. Bu kez yavaş yavaş, baştan." -> vic_sabah ; lydia.r+2 lydia.g+1 tepki=vi2
+? "Biraz böyle duralım." -> vic_sabah ; lydia.g+2 tepki=vi3
+
+# vic_sabah
+[tepki=vi1] Onu sırtüstü yatırdın. Ellerini nereye koyacağını bilemedi, sen koydun. Her yavaşladığında adını söyledi, sonunda yalvardı.
+[tepki=vi1] lydia(mutlu): Geldim. Sen beni öldüreceksin. Güzel bir ölüm ama.
+[tepki=vi2] Bu kez hiç acele etmediniz. Aynı anda gülmeye başladınız, aynı anda sustunuz. Yağmur dinmişti, siz dinmemiştiniz.
+[tepki=vi3] Başını göğsüne koydun. Kalbi genç bir adamınki gibi atıyordu. "Duyuyor musun?" dedi. Duyuyordun.
+@bg motel
+@kisi lydia
+Sabaha karşı ışık perdeden sızdığında uyuyordu, ilk kez kaşları çatık değildi.
+[!ask=yok] Telefonunda gece gelmiş bir mesaj vardı.
+[!ask=yok] @tel sev | 00.40
+[!ask=yok] sev: Kapıyı kilitlemedim.
+@telkapat
+[!ask=yok] @set aldattin
+[!ask=yok] @olay iz:ihanet | Lydia Kane'le bir gece geçirdin.
+[ask=yok yemin] Yeminin geldi aklına. Âşık olmayacaktın. Bu aşk mıydı, bilmiyordun. Tehlikeli olduğunu biliyordun.
+[ask=yok !yemin] Bu aşk mıydı, bilmiyordun. Tehlikeli olduğunu biliyordun.
+@kisi lydia
+lydia(uzgun): Kane öğrenirse bana bağırmaz bile. Hesabı sana keser. Bunu dün söylemeliydim.
+[ask=yok] -> lydia_son
+-> aldat_secim
+
+# vic_konak
+@bg konak
+@muzik ask
+@kisi lydia
+Ev karanlıktı. Merdivenin başında bekliyordu. Kollarını sıvamıştı, ayakları çıplaktı. Bu kez elleri titremiyordu.
+lydia(mutlu): O gece bana neyi unuttuğumu hatırlattın. Bu gece sıra bende.
+[kapali] Seni elinden tutup karanlık koridora çekti. Kapı arkanızdan kapandı.
+[kapali] -> yasak_far
+İkinci basamakta öptü seni. Beşincide ayakkabıların, yedincide kemeri kaldı. Merdiven ikinizi de ele verecek kadar gıcırdadı.
+Seni yatak odasına değil, Kane'in çalışma odasına götürdü. Şömine yanıyordu.
+lydia: Bu odaya yıllardır kapıyı çalmadan girmedim.
+@kisi yok
+Kapıyı ayağıyla kapattı. Çalmamıştı.
+? "O zaman beni onun masasına oturt." -> vic_masa ; lydia.r+3 vicdan-1
+? Onu koltuğa iter, kucağına otururum. -> vic_koltuk ; lydia.r+2
+? "Burada değil. Bu oda onun." Halıya çekerim. -> vic_hali ; lydia.r+2 lydia.g+2
+
+# vic_masa
+@kisi yok
+Tapular, haritalar, su sözleşmeleri yere saçıldı. Seni masanın üstüne oturttu ve dizlerinin arasında durdu.
+lydia(mutlu): Bu masada yıllardır bana söz düşmedi. Bu gece sen konuş. Ne istediğini söyle.
+Söyledin. Sesin yükselince eliyle ağzını kapattı, avucunu ısırdın. Masa duvara iki karış yaklaşmıştı.
+-> yasak_far
+
+# vic_koltuk
+@kisi yok
+Boynunun kenarını öptün, nefesi kesildi. Acele etmesine izin vermedin, her kıpırdadığında durdun.
+lydia: Bana ne yaptığını biliyor musun?
+ben: Evet. Otur ve dayan.
+Dayanamadı. Alnını omzuna bastırdı, sesini orada sakladı.
+-> yasak_far
+
+# vic_hali
+@kisi yok
+Şöminenin önünde birbirinize sokuldunuz. Işık yüzündeki bütün çizgileri gösteriyordu. Hepsini tek tek öptün.
+lydia(uzgun): Böyle yapma. Böyle olunca bu evden çıkmak istiyorum.
+ben: Çık o zaman.
+Cevap vermedi. Sana öyle sarıldı ki cevap buydu. Bir süre o evin kime ait olduğunu unuttunuz.
+-> yasak_far
+
+# vic_yuz
+@bg kasaba_gece
+@kisi lydia
+O gece Lydia kilisenin basamaklarında bekliyordu. Dizinin üstünde eski bir şerif yıldızı vardı.
+[lydiagece] lydia(uzgun): Öğrendin. Yüzünden belli. Bana öyle bakılmasını yıllardır bekliyordum. Yalnız senden beklemiyordum.
+[!lydiagece] lydia(uzgun): Carter. Bunu Simon'dan duydun, biliyorum. Bir de benden duy.
+[vicimza] ben: Raporun ikinci sayfasını buldum. Altında senin imzan vardı. Söylemeni bekledim.
+lydia: O gece Kane eve geldi, ellerini yıkadı ve bana "yaz" dedi. Göğsünde kurşun olan bir adama "kaza" yazdım.
+lydia(uzgun): Şeriftim. O da karımdı. Karımı seçtim.
+[vickagit] lydia(uzgun): Barda sorduğun kâğıt buydu.
+[lydiagece] ben: Bana dokunurken de biliyordun.
+[lydiagece] lydia(uzgun): Biliyordum. Söylesem giderdin. Söylemedim, çünkü gitme istedim. Bu da benim ikinci suçum.
+? "Bunu mahkemede söyle. O zaman yüzüne bakarım." -> vic_yuz2 ; vicdan+1 saygi+1 lydia.s+3 vicaf=mahkeme
+? "Seni affetmek istiyorum. Ama bugün değil." -> vic_yuz2 ; vicdan+1 lydia.g+3 vicaf=zaman
+? Yıldızı elinden alır, yere atarım. -> vic_yuz2 ; saygi+1 lydia.r-2 lydia.g-1 vicaf=yildiz
+? "Bana borçlusun. Karına yanlış saat vereceksin." -> vic_yuz2 ; vicdan-1 saygi+2 lydia.q+2 vicaf=kullan plan
+
+# vic_yuz2
+[vicaf=mahkeme] lydia: Söyleyeceğim. On üç yıldır her sabah o cümleyi tıraş olurken çalışıyorum.
+[vicaf=zaman] lydia(uzgun): Beklerim. Beklemekte iyiyimdir. Tek iyi olduğum şey bu.
+[vicaf=yildiz] Yıldız basamaklardan yuvarlandı. Almak için eğilmedi.
+[vicaf=yildiz] lydia(uzgun): Orada kalsın. On üç yıldır zaten benim değildi.
+[vicaf=kullan] lydia: Veririm. Bana inanır, çünkü beni hiç dinlemez. Yanlış söylediğimi fark etmez.
+[vicaf=kullan] Bunu senin için yapıyordu. Bilerek kullandın. İkiniz de biliyordunuz.
+-> kane_masa
+
+# vic_karar
+@bg kasaba
+@kisi lydia
+Duruşmadan bir hafta önce Lydia seni kilisenin arkasında bekledi. Elinde boş bir rapor kâğıdı vardı.
+lydia: Savcı beni tanık istiyor. Karımı anlatırsam kendi imzamı da anlatırım. Ev gider, belki ben de giderim. Ne yapayım?
+[vicaf=mahkeme] lydia: Sana söz vermiştim. Yine de senden bir kere daha duymak istedim.
+? "Konuş. Ben ön sırada otururum." -> vic_tanik ; lydiatanik=evet lydia.g+3 vicdan+1
+? "Bunu ben seçemem. Hayatında ilk kez sen seç." -> vic_tanik ; lydiatanik=kendi lydia.s+4
+? "Git. Bu gece sınırı geç." -> lydia_karar2 ; lydiatanik=kac lydia.a+3 vicgitti=kart
+? "Savcıya adını ben verdim. Sen de içeri gireceksin." -> vic_sat ; saygi+1 vicdan-1 lydiatanik=hapis lydia.r-6 lydia.g-6
+
+# vic_tanik
+@bg mahkeme
+@kisi lydia
+İki saat konuştu. Boş kâğıdı kürsüde doldurdu: "Ölüm sebebi: kurşun. Eski yazan: ben."
+Kane ona bir kere baktı. Kocası ona değil, sana bakıyordu.
+Kane ömür boyu hapis aldı. Lydia'ya iki yıl verdiler, doğruyu kendi söylediği için ertelediler.
+-> vic_veda
+
+# vic_sat
+@kisi lydia
+Bir süre yüzüne baktı. Kızmadı. Kızsa daha kolay olurdu.
+lydia(uzgun): Haklısın. Yalnız... bunu bana sen söyledin ya. Kane olsa başkasına söyletirdi. Teşekkür ederim.
+Kane ömür boyu hapis aldı. Kocası dört yıl. Mahkemeden çıkarken arkasına bakmadı. Sen baktın.
+-> anne_gelir
+
+# vic_veda
+@bg otobus
+@kisi lydia
+Her şey bittikten sonra Lydia seni otobüs durağında bekledi. Elinde iki bilet vardı.
+lydia: Denizin kenarında bir kasaba varmış. Beni kimse tanımıyormuş. İki bilet aldım. Birini geri verebilirim, sordum.
+[ask=june|vera|daniel|dana|amila] Evde seni bekleyen biri vardı. İkiniz de bunu biliyordunuz.
+[vicaf=kullan] lydia(uzgun): Beni kullandın, biliyorum. Yine de sormazsam ömrüm boyunca merak ederim.
+? "Geri verme. Geliyorum." -> son_victor ; son=victor lydia.r+5 lydia.g+2
+? "Sen git. Bana bir kart yolla." -> vic_kart ; lydia.g+2 vicgitti=kart
+? "Seni babam için affettim. Kendim için affedemem." -> vic_kart ; vicdan+1 saygi+1 lydia.s+3 vicgitti=red
+
+# vic_kart
+[vicgitti=kart] lydia(mutlu): Yollarım. Üstünde deniz olan bir tane.
+[vicgitti=red] lydia(uzgun): Bu bile hak ettiğimden fazla.
+Otobüs kalktı. İkinci koltuk boştu. Paltosunu oraya koyduğunu gördün.
+-> anne_gelir
+
+# son_victor
+[ask=june|vera|daniel|dana|amila] @bg ev
+[ask=june|vera|daniel|dana|amila] Valizini {sevin} önünde topladın. Gizlemedin.
+[ask=june|vera|daniel|dana|amila] sev(uzgun): Onunla mı?
+[ask=june|vera|daniel|dana|amila] ben: Evet.
+[ask=june|vera|daniel|dana|amila] sev(kizgin): En azından bu kez kapıdan çıkıyorsun.
+[ask=june|vera|daniel|dana|amila] @olay sev.g-6 sev.a-4 | Lydia'yla gitmek için onu bıraktın.
+[ask=june|vera|daniel|dana|amila] @set ask=bitti
+@bg otobus
+@kisi clara
+Otobüsü beklerken anneni aradın. Bunu senden duymasını istedin.
+clara(uzgun): Babanın raporuna "kaza" yazan adamla mı?
+ben: Evet. Doğrusunu da o yazdı.
+clara(uzgun): Anlamıyorum. Belki bir gün anlarım. Yemek yedin mi?
+@muzik ask
+@kisi lydia
+Kasaba camdan sizi izledi. Bir perde kapandı, bir perde açıldı. Pete el salladı, sonra kime el salladığını görüp elini indirdi.
+lydia: Arkana bakmayacak mısın?
+ben: Baktım. Yeter.
+@off
+İki yıl sonra küçük bir limanda eski bir tekneniz vardı. Adını o koydu: "Doğrusu."
+Bazı sabahlar babanın adını sen söylersin, bazı sabahlar o söyler. İkiniz de o ismin yanından sessizce geçmezsiniz.
+lydia(mutlu): Eskiden denizi üç kere görmüştüm. Artık her sabah görüyorum ve kimse "geç oldu" demiyor.
+-> epilog
 `;
 
 const ENDINGS = {
@@ -6967,6 +7269,7 @@ const ENDINGS = {
   kan:     ["Kan Borcu", "Baban tetiği çekmezdi."],
   bosyatak:["Boş Yatak", "Herkes adını biliyor. Evde seslenen yok."],
   ihanet:  ["İkinci İhanet", "Üç kilit taktın, içeride tek kaldın."],
-  montana: ["Eve Dönüş", "Sofrada artık boş tabak yok."]
+  montana: ["Eve Dönüş", "Sofrada artık boş tabak yok."],
+  victor:  ["İki Bilet", "Kasaba sizi konuştu. Siz denizi dinlediniz."]
 };
 if (typeof module !== "undefined") module.exports = { STORY, ENDINGS };

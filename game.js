@@ -75,11 +75,14 @@ const KUFUR = /(?<![\p{L}])(siktir|sikti\p{L}*|orospu|piç|şerefsiz\p{L}*|göt�
 const CEV = { ryan: ["Adriana", "adriana"], samuel: ["Valerie", "valerie"], amila: ["Logan", "ben"], kyle: ["Kylie", "kylie"], derek: ["Delia", "delia"], june: ["Jake", "jake"], vera: ["Mason", "mason"], dana: ["Dean", "dean"] };
 // Erkek oynarken kasabanın doktoru Daniela'dır.
 const CEV_E = { daniel: ["Daniela", "daniela"] };
-const cevKisi = k => S?.v?.cins !== "k" ? (S && CEV_E[k]) || null : CEV[k] && (k === "ryan" || k === "samuel" || S.v.ilk === "logan") ? CEV[k] : null;
-const adi = k => { const c = cevKisi(k)?.[1] || k; return c === "ben" ? "Logan:a" : ADLAR.sabit(c, S?.ad); };
-const cevir = s => typeof s !== "string" ? s : ADLAR.soyadCevir(ADLAR.cevir(S?.v?.cins === "k" ? erkekCevir(s) : s, adi), S?.soyad);
+// Kadınla başlayan yeni oyunlarda kötü karakter Laura, kocası Victor'dır (laura.js)
+const CEV_L = { kane: ["Kane", "lydia"], lydia: ["Lydia", "kane"] };
+const cevKisi = k => S?.v?.laura && CEV_L[k] ? CEV_L[k] : S?.v?.cins !== "k" ? (S && CEV_E[k]) || null : CEV[k] && (k === "ryan" || k === "samuel" || S.v.ilk === "logan") ? CEV[k] : null;
+const adi = k => { if (S?.v?.laura && k === "lydia") return "Victor:o"; const c = cevKisi(k)?.[1] || k; return c === "ben" ? "Logan:a" : ADLAR.sabit(c, S?.ad); };
+const cevir = s => { if (typeof s !== "string") return s; const l = S?.v?.laura; if (l) s = lauraCevir(s); s = ADLAR.cevir(S?.v?.cins === "k" ? erkekCevir(s) : s, adi); return ADLAR.soyadCevir(l ? lauraSon(s) : s, S?.soyad); };
 const kisiAd = k => k === "ben" ? S.ad : cevir(CHARS[k].ad);
-const kisiYuz = k => IMG.kisi[k === "ben" ? benim() : k === "dana" && danaSivil() ? (S.v.cins === "k" ? "dean-sivil" : "dana-sivil") : cevKisi(k)?.[1] || k];
+const VIC_TAKIM = /^(vic_tanik|son_adalet)$/; // Victor yalnız mahkemede takım elbiselidir
+const kisiYuz = k => IMG.kisi[k === "ben" ? benim() : k === "lydia" && S?.v?.laura && !VIC_TAKIM.test(S.id) ? "kane-sivil" : k === "dana" && danaSivil() ? (S.v.cins === "k" ? "dean-sivil" : "dana-sivil") : cevKisi(k)?.[1] || k];
 const filtre = z => sansur(cevir(z));
 const sansur = s => AYAR.kufur ? s.replace(KUFUR, x => x[0] + "*".repeat(x.length - 1)) : s;
 // Saç rengi mektup sahnesinde seçilir; ilk aşkın saçı hep mavidir. Boyamayan kendi rengiyle (-eski) kalır.
@@ -133,7 +136,7 @@ function anlatim(t) {
   if (k) { if (S.sag?.[0] !== k) S.sag = [k, ""]; } else if (GECIS.test(t) || S.id.startsWith("epilog")) S.sag = S.sol = null;
 }
 // her mekânın ışığı ve havası: [karakter ışığı, parçacık]
-const HAVA = { yatak_odasi: ["#ffb870", ""], yalniz_ev: ["#ffb870", "toz"], yalniz_ev_gece: ["#6a62a8", ""], motel_giris: ["#ff80a0", ""], amir_montana: ["#c8b0e0", ""], arsiv: ["#ffc080", "toz"], yurt_salon: ["#ffc080", ""], ryan_ev: ["#ffb060", ""], sahne_ask_serif: ["#ffb060", ""], sahne_ask_klinik: ["#ffc890", ""], sahne_ask_ahir: ["#ffb060", ""], sahne_ask_motel: ["#ff5050", ""], sahne_ask_ev: ["#ffb060", ""], sahne_ask_yurt: ["#80a8ff", ""], sahne_kapi: ["#ffb870", ""], sahne_kapi_l: ["#ffb870", ""], sahne_kule: ["#ff9a80", "toz"], sahne_kane: ["#7a80b0", "toz"], sahne_ilkgece: ["#ffb870", ""], sahne_ilkgece_k: ["#ffb870", ""], mutfak: ["#ffcf90", ""], okul_koridor: ["#c8d8ff", ""], motel_yangin: ["#ff7a40", "kor"], amir_oda: ["#d8a080", ""], otobus: ["#ffb27a", "toz"], duvar: ["#ffc890", "toz"], duvar_gece: ["#6a5ab0", ""], devriye: ["#7a80b0", ""], sorgu: ["#b0b8c8", ""], bakkal: ["#ffc890", "toz"], kutuphane: ["#ffd08a", "toz"], camasirhane: ["#ffe0b0", ""], galeri: ["#ffe6c0", ""], akademi: ["#ffb890", ""], kampus: ["#ffd8a0", ""], yurt: ["#ffc080", ""], kurul: ["#e8f0ff", ""], mahkeme: ["#ffcf90", "toz"], ev_gri_gece: ["#6a62a8", ""], montana_kis: ["#8fa8e0", "kar"], yol: ["#ffb27a", "toz"], yol_gece: ["#5a5aa8", "toz"], kasaba: ["#ffc890", "toz"], kasaba_gece: ["#6a5ab0", "toz"], ciftlik_gece: ["#5a70b0", ""], ev_gece: ["#6a62a8", ""], serif_gece: ["#6a78a8", ""], la: ["#c070c0", ""], bar: ["#ffa070", "toz"], garaj: ["#ffc080", "toz"], depo: ["#7a90c0", "toz"], konak: ["#ff9a60", "kor"], panayir: ["#ff9ac0", "kor"], kule: ["#ff9a80", "toz"], hapis: ["#8aa0b0", "toz"], yangin: ["#ff7a40", "kor"], mezarlik: ["#c8c0c0", ""], gunbatimi: ["#ff9a70", "toz"] };
+const HAVA = { yatak_odasi: ["#ffb870", ""], yalniz_ev: ["#ffb870", "toz"], yalniz_ev_gece: ["#6a62a8", ""], motel_giris: ["#ff80a0", ""], amir_montana: ["#c8b0e0", ""], arsiv: ["#ffc080", "toz"], yurt_salon: ["#ffc080", ""], ryan_ev: ["#ffb060", ""], sahne_ask_serif: ["#ffb060", ""], sahne_ask_klinik: ["#ffc890", ""], sahne_ask_ahir: ["#ffb060", ""], sahne_ask_motel: ["#ff5050", ""], sahne_ask_ev: ["#ffb060", ""], sahne_ask_yurt: ["#80a8ff", ""], sahne_kapi: ["#ffb870", ""], sahne_kapi_l: ["#ffb870", ""], sahne_kule: ["#ff9a80", "toz"], sahne_kane: ["#7a80b0", "toz"], sahne_kane_l: ["#7a80b0", "toz"], sahne_ilkgece: ["#ffb870", ""], sahne_ilkgece_k: ["#ffb870", ""], mutfak: ["#ffcf90", ""], okul_koridor: ["#c8d8ff", ""], motel_yangin: ["#ff7a40", "kor"], amir_oda: ["#d8a080", ""], otobus: ["#ffb27a", "toz"], duvar: ["#ffc890", "toz"], duvar_gece: ["#6a5ab0", ""], devriye: ["#7a80b0", ""], sorgu: ["#b0b8c8", ""], bakkal: ["#ffc890", "toz"], kutuphane: ["#ffd08a", "toz"], camasirhane: ["#ffe0b0", ""], galeri: ["#ffe6c0", ""], akademi: ["#ffb890", ""], kampus: ["#ffd8a0", ""], yurt: ["#ffc080", ""], kurul: ["#e8f0ff", ""], mahkeme: ["#ffcf90", "toz"], ev_gri_gece: ["#6a62a8", ""], montana_kis: ["#8fa8e0", "kar"], yol: ["#ffb27a", "toz"], yol_gece: ["#5a5aa8", "toz"], kasaba: ["#ffc890", "toz"], kasaba_gece: ["#6a5ab0", "toz"], ciftlik_gece: ["#5a70b0", ""], ev_gece: ["#6a62a8", ""], serif_gece: ["#6a78a8", ""], la: ["#c070c0", ""], bar: ["#ffa070", "toz"], garaj: ["#ffc080", "toz"], depo: ["#7a90c0", "toz"], konak: ["#ff9a60", "kor"], panayir: ["#ff9ac0", "kor"], kule: ["#ff9a80", "toz"], hapis: ["#8aa0b0", "toz"], yangin: ["#ff7a40", "kor"], mezarlik: ["#c8c0c0", ""], gunbatimi: ["#ff9a70", "toz"] };
 let parca2 = [], tur = "";
 const tuv = $("hava"), cx = tuv.getContext("2d"), az = matchMedia("(prefers-reduced-motion:reduce)").matches;
 function hava(b) {
@@ -162,7 +165,7 @@ function koy(yer, kim, ruh) {
   $(yer).innerHTML = kim ? `<div class="nefes" style="--g:${-(performance.now() % 76000 | 0)}ms">${resim(kim, ruh)}</div>` : "";
   $(yer).dataset.ruh = ruh || "";
 }
-function arka(b) { if (cizili.bg !== b) { cizili.bg = b; $("bg").innerHTML = img(IMG.bg[b + "-" + (S?.v?.cins || "e") + "-" + S?.v?.sac] || IMG.bg[b + "-" + S?.v?.sehir] || IMG.bg[b] || IMG.bg.gunbatimi, ""); hava(b); SES.ortam(b, S && !$("oyun").hidden && b === S.bg ? S.muz : ""); } }
+function arka(b) { if (b === "sahne_kane" && S?.v?.laura) b = "sahne_kane_l"; if (cizili.bg !== b) { cizili.bg = b; $("bg").innerHTML = img(IMG.bg[b + "-" + (S?.v?.cins || "e") + "-" + S?.v?.sac] || IMG.bg[b + "-" + S?.v?.sehir] || IMG.bg[b] || IMG.bg.gunbatimi, ""); hava(b); SES.ortam(b, S && !$("oyun").hidden && (b === S.bg || b === "sahne_kane_l") ? S.muz : ""); } }
 // sahne_ ile başlayan mekânlar kişilerin zaten içinde olduğu tam resimlerdir
 const film = () => $("oyun").classList.toggle("film", !!S.bg?.startsWith("sahne_"));
 // Telefonda karşındaki kişiyle Logan yan yana durur: konuşuyorsa, birazdan konuşacaksa ya da karar verecekse
@@ -242,7 +245,7 @@ function ilerle() {
     if (S.tel && kim && kim !== "ben" && !telde(kim)) telKapat();
     if (S.tel && kim) { const [t, f] = fotoAyir(ham(k[3])); telYaz(S.tel.k, { k: kim, t, s: S.tel.s, ...(f ? { f } : {}) }); S.son = { k: kim, t, m: true }; if (kim !== "ben" && kim !== "numara") ILISKI.kisi(S, kim).tan = true; }
     else if (kim && CHARS[kim]) { if (kim === "ben") S.sol = ["ben", k[2] || ""]; else { S.sag = [kim, k[2] || ""]; ILISKI.kisi(S, kim).tan = true; } S.son = { k: kim, t: ham(k[3]) }; }
-    else { S.son = { k: "", t: ham(l) }; if (!S.tel) anlatim(S.son.t); }
+    else { S.son = { k: "", t: ham(l) }; if (!S.tel) anlatim(S.v.laura ? lauraCevir(S.son.t).replace(/§/g, "") : S.son.t); }
     S.son.h = ozet(L[S.i - 1]);
     S.log.push(S.son.m ? [S.son.k, S.son.t, "tel"] : [S.son.k, S.son.t]); S.gec.push({ ...S.son, bg: S.bg, sag: S.sag, sol: S.sol, tel: S.tel ? { ...S.tel, n: S.mes[S.tel.k].length } : null });
     if (!atliyor) { goster(); kaydet(); } return;
@@ -300,7 +303,7 @@ function secimler() {
 // Seçim süresi: yuvarlak geri sayım. Pencere açıkken, eski söz okunurken ya da oyun arkadayken durur.
 let sureZ = 0, sureYer = "", sureKalan = 0;
 const BUYUK = /\b(sac|son|is|ask|sehir|bebek|terk|cocuk|gelecek|teklif|annekal|lydiatanik|kanesoz|danielis|montanagel|evkarar)\b(?!\.)/;
-const KADER = /^(baskin|kirli_pazarlik|son_|polis_(iki|sert)|f_|saygin_|kral_gece|kostebek_gece|dava_son|seytan_imza|toprak_sabah|kuyu_imza|kule2|karar|satis_secim|yakinlik|birlikte_(gece|iki|uc|opus|kadin)|yabanci_(gece|iki|uc)|dana_(gece|iki|uc)|lydia_(gece|iki|uc)|yasak_konak|ozel_son|amila_(an|ilk)|logan_an)/; // kaderi belirleyen sahnelerde süre yok
+const KADER = /^(baskin|kirli_pazarlik|son_|polis_(iki|sert)|f_|saygin_|kral_gece|kostebek_gece|dava_son|seytan_imza|toprak_sabah|kuyu_imza|kule2|karar|satis_secim|yakinlik|birlikte_(gece|iki|uc|opus|kadin)|yabanci_(gece|iki|uc)|dana_(gece|iki|uc)|lydia_(gece|iki|uc)|vic_(araba|konus|oda|iki|konak|yuz|karar|veda)|yasak_konak|ozel_son|amila_(an|ilk)|logan_an)/; // kaderi belirleyen sahnelerde süre yok
 function sureKur(L) {
   clearInterval(sureZ); const k = $("sure"), top = +AYAR.sure; k.hidden = true; if (!top || hazir.length < 2) return;
   if (KADER.test(S.id)) return; for (let i = S.i; L[i]?.startsWith("? "); i++) if (/ -> (son_|epilog)/.test(L[i]) || BUYUK.test(L[i].split(";")[1] || "")) return;
@@ -333,7 +336,7 @@ function bak(yon) {
   arka(S.bg); kisiler(); etiket(x.k); $("metin").textContent = filtre(x.t); $("ileri").hidden = false; Object.assign(S, simdi); oncekiDugme();
 }
 function oncekiDugme() { const n = S.gec.length; $("onceki").hidden = n < 2; $("onceki").disabled = bakis >= n - 1; $("ileri").textContent = (bakis ? "İleri" : "Devam") + (matchMedia("(pointer:coarse)").matches ? " için dokun" : " için tıkla"); }
-const BOLUMBG = { Montana: "montana", "Los Angeles": "la", Mavi: "kutuphane", "Kurul Kararı": "mahkeme", Kurul: "kurul", Missoula: "kampus", "Mavi Duvar": "duvar", Sandy: "otobus", "Yol Ayrımı": "yol", Yıldız: "serif", "Gece İşi": "garaj", "Tozlu Büro": "buro", Toprak: "ciftlik", "Panayır Gecesi": "panayir", "İki Kişilik": "ev", "Tek Kişilik": "ev", "Kane'in Karısı": "bar", Hesap: "ev_gece", "S.C.": "kule", Ateş: "yangin", "Son Durak": "yol_gece", "Sonra ne oldu?": "gunbatimi" };
+const BOLUMBG = { Montana: "montana", "Los Angeles": "la", Mavi: "kutuphane", "Kurul Kararı": "mahkeme", Kurul: "kurul", Missoula: "kampus", "Mavi Duvar": "duvar", Sandy: "otobus", "Yol Ayrımı": "yol", Yıldız: "serif", "Gece İşi": "garaj", "Tozlu Büro": "buro", Toprak: "ciftlik", "Panayır Gecesi": "panayir", "İki Kişilik": "ev", "Tek Kişilik": "ev", "Kane'in Karısı": "bar", "Kane'in Kocası": "bar", Hesap: "ev_gece", "S.C.": "kule", Ateş: "yangin", "Son Durak": "yol_gece", "Sonra ne oldu?": "gunbatimi" };
 function bolum(a, b) { $("bust").textContent = a; $("bad").textContent = cevir(b); $("bolum").hidden = false; S.bekle = [a, b]; S.bolumAd = b; S.gec = []; puanlar(); SES.efekt("bolum"); const x = oku(BKEY) || {}; x[b] = { ust: a, ad: cevir(b), bg: BOLUMBG[b] || S.bg, veri: JSON.stringify({ ...S, gec: [], log: [] }) }; yaz(BKEY, x); kaydet(); }
 function bolumKapat() { $("bolum").hidden = true; S.bekle = null; ilerle(); }
 function bitir() {
@@ -469,7 +472,7 @@ $("kurf").onsubmit = e => {
   e.preventDefault();
   const kadin = $("ck").checked; let ad = $("ad").value.trim() || (kadin ? "Elena" : "Logan"); if (kadin && ad.toLocaleLowerCase("tr") === "logan") ad = "Elena"; // iki Logan karışmasın
   const eskiS = oku(KEY); if (eskiS && !eskiS.bitti && (eskiS.log || []).length > 15) yaz(EKEY, { an: Date.now(), veri: JSON.stringify(eskiS) }); // yeni oyun eskisini silmesin
-  S = { ad, soyad: ADLAR.soyad($("soyad").value), id: "basla", i: 0, bg: "montana", v: { para: 200, dolar: true, vicdan: 2, saygi: 0, dost: 1, cins: kadin ? "k" : "e", ...(kadin ? { ilk: "logan" } : {}) }, log: [], gec: [] };
+  S = { ad, soyad: ADLAR.soyad($("soyad").value), id: "basla", i: 0, bg: "montana", v: { para: 200, dolar: true, vicdan: 2, saygi: 0, dost: 1, cins: kadin ? "k" : "e", ...(kadin ? { ilk: "logan", laura: true } : {}) }, log: [], gec: [] };
   ac();
 };
 $("devam").onclick = () => { S = oku(KEY); ac(true); };
@@ -518,23 +521,23 @@ const PSIRA = [], PBOL = {}, POLU = [];
   let son = ["Bölüm 1", "Montana"]; const yer = {}; for (const k of PSIRA) { const a = ch(k), b = (PGEL[k] || []).filter(x => PBOL[x]).sort((x, y) => yer[y] - yer[x])[0]; PBOL[k] = a || PBOL[b] || son; yer[k] = PSIRA.indexOf(k); }
   POLU.push(...Object.keys(SAHNE).filter(k => !g.has(k))); }
 // metin, seçilen karaktere göre oyundaki adlarla gösterilir
-const pcev = (t, c) => { const e = S; S = { ad: c === "k" ? "Elena" : "Logan", v: { cins: c, ilk: c === "k" ? "logan" : "" } }; try { return cevir(t); } finally { S = e; } };
+const pcev = (t, c) => { const e = S; S = { ad: c === "k" ? "Elena" : "Logan", v: { cins: c, ilk: c === "k" ? "logan" : "", laura: c === "k" } }; try { return cevir(t); } finally { S = e; } };
 const ptemiz = (t, c = "e") => pcev(t, c).replace(/[\[{]foto:(\w+)[\]}]/, "(fotoğraf: $1)").replace(/\{(\w+)\}/g, (_, k) => ({ ad: c === "k" ? "Elena" : "Logan", sac: "(saç rengi)", Sac: "(Saç rengi)" })[k] || "(sevgili)");
 
 // hangi sahne ve satır hangi karakterde çıkabilir: o karakterin elde edebileceği durumlar büyüdükçe yeniden taranır
 const PAY = l => { const m = l.match(/^\[(.*?)\]\s*(.*)$/); return m ? [m[1], m[2]] : ["", l]; };
 const PETKI = l => l.startsWith("@set ") ? l.slice(5) : l.startsWith("@olay ") ? l.slice(6).split("|")[0] : l.startsWith("? ") ? l.split(" -> ")[1].split(";")[1] || "" : "";
-const PHEP = new Set(Object.values(SAHNE).flat().flatMap(l => PETKI(PAY(l)[1]).trim().split(/\s+/)).map(t => t.match(/^\w+/)?.[0]).concat(Object.keys(SAHNE).map(k => "s_" + k), "cins", "ilk"));
+const PHEP = new Set(Object.values(SAHNE).flat().flatMap(l => PETKI(PAY(l)[1]).trim().split(/\s+/)).map(t => t.match(/^\w+/)?.[0]).concat(Object.keys(SAHNE).map(k => "s_" + k), "cins", "ilk", "laura"));
 const PDUR = {}, PULAS = {};
 const polur = (q, c) => (q || "").trim().split(/\s+/).filter(Boolean).every(t => {
   if (/[<>.]/.test(t)) return true; const n = t[0] === "!", [k, x] = t.replace("!", "").split("="), D = PDUR[c]; if (!PHEP.has(k)) return true;
-  const v = D.get(k), o = !!v && (x ? x.split("|").some(y => v.has(y)) : true); return n ? !(o && (k === "cins" || k === "ilk")) : o; });
+  const v = D.get(k), o = !!v && (x ? x.split("|").some(y => v.has(y)) : true); return n ? !(o && (k === "cins" || k === "ilk" || k === "laura")) : o; });
 for (const c of ["e", "k"]) {
-  const D = PDUR[c] = new Map([["cins", new Set([c])]]), G = PULAS[c] = new Set(["basla"]); if (c === "k") D.set("ilk", new Set(["logan"]));
+  const D = PDUR[c] = new Map([["cins", new Set([c])]]), G = PULAS[c] = new Set(["basla"]); if (c === "k") (D.set("ilk", new Set(["logan"])), D.set("laura", new Set([true])));
   for (let boy = -1, yeni = 0; boy !== yeni;) { boy = yeni; for (const k of G) { D.set("s_" + k, new Set(["1"]));
       for (const h of SAHNE[k]) { const [q, l] = PAY(h); if (!polur(q, c)) continue; const sec = l.startsWith("? "), p = sec ? l.split(" -> ")[1].split(";") : null; if (sec && !polur(p[2], c)) continue;
         for (const t of PETKI(l).trim().split(/\s+/)) { const m = t.match(/^(\w+)(?:=(\S+))?$/); if (m && m[2] !== "0") (D.get(m[1]) || D.set(m[1], new Set()).get(m[1])).add(m[2] || "1"); }
-        const g = sec ? p[0].trim() : l.startsWith("-> ") ? l.slice(3).trim() : ""; if (SAHNE[g]) G.add(g); if (g && !sec && q.split(/\s+/).every(t => !t || /^!?(cins|ilk)=/.test(t))) break; } }
+        const g = sec ? p[0].trim() : l.startsWith("-> ") ? l.slice(3).trim() : ""; if (SAHNE[g]) G.add(g); if (g && !sec && q.split(/\s+/).every(t => !t || /^!?(?:(?:cins|ilk)=|laura$)/.test(t))) break; } }
     yeni = G.size; for (const v of D.values()) yeni += v.size; }
 }
 for (const k of ["birlikte_yavas", "birlikte_atesli", "birlikte_birak", "bebek_hayir"]) PULAS.k.delete(k); // kadın karakterde yalnız 3.7.0 öncesi kayıtlarda açılır
@@ -552,7 +555,7 @@ function pyol(hedef, ist) {
   const erken = v => (!ist.is || !v.is || v.is === ist.is); let n = 0;
   while (performance.now() - bas < 2500) {
     n++; const c = ist.cins || (Math.random() < .5 ? "e" : "k");
-    const s = { ad: c === "e" ? "Logan" : "Elena", id: "basla", i: 0, bg: "montana", v: { para: 200, dolar: true, vicdan: 2, saygi: 0, dost: 1, cins: c, ...(c === "e" ? {} : { ilk: "logan" }) }, r: {}, iz: [], log: [], gec: [] };
+    const s = { ad: c === "e" ? "Logan" : "Elena", id: "basla", i: 0, bg: "montana", v: { para: 200, dolar: true, vicdan: 2, saygi: 0, dost: 1, cins: c, ...(c === "e" ? {} : { ilk: "logan", laura: true }) }, r: {}, iz: [], log: [], gec: [] };
     for (let a = 0; a < 420; a++) {
       if (s.id === hedef && a) { if (uy(s.v)) return s; if (!erken(s.v)) break; }
       if (s.id === hedef && hedef === "basla") return s;
@@ -662,7 +665,7 @@ async function ptaraYap() {
   await Promise.all(D.map(f => new Promise(r => { const i = new Image(); i.onload = () => { n++; r(); }; i.onerror = () => { ek(1, `Resim açılmıyor: ${f}`); r(); }; i.src = "img/" + f; }))); dur(`${n} resim açıldı. Hikâye oynanıyor…`);
   const gor = new Set, son = {}, N = 1500; let tak = 0;
   for (let r = 0; r < N; r++) {
-    const c = Math.random(), s = { v: { para: 200, dolar: true, vicdan: 2, saygi: 0, dost: 1, cins: c < .5 ? "e" : "k", ...(c < .5 ? {} : { ilk: "logan" }) }, r: {}, iz: [] }; let id = "basla", bit = false, a = 0;
+    const c = Math.random(), s = { v: { para: 200, dolar: true, vicdan: 2, saygi: 0, dost: 1, cins: c < .5 ? "e" : "k", ...(c < .5 ? {} : { ilk: "logan", laura: true }) }, r: {}, iz: [] }; let id = "basla", bit = false, a = 0;
     while (!bit) { if (a++ > 420) { tak++; ek(1, "Oyun burada dönüp duruyor", id); break; } gor.add(id); s.v["s_" + id] = true; let git = null; const o = [];
       for (let l of SAHNE[id]) { const m = l.match(/^\[(.*?)\]\s*(.*)$/); if (m) { if (!ILISKI.uygun(m[1], s)) continue; l = m[2]; } if (l.startsWith("-> ")) { git = l.slice(3).trim(); break; } if (l.startsWith("? ")) { const [t, e, q] = l.split(" -> ")[1].split(";").map(x => x.trim()); if (ILISKI.uygun(q, s)) o.push([t, e]); } else if (l.startsWith("@set ")) ILISKI.etki(l.slice(5), s); else if (l.startsWith("@olay ")) ILISKI.etki(l.slice(6).split("|")[0], s); else if (l === "@end") bit = true; }
       if (bit) { son[s.v.son] = (son[s.v.son] || 0) + 1; break; } if (!git) { if (!o.length) { tak++; ek(1, "Burada seçilecek hiçbir şey çıkmadı", id); break; } let p = o; if (id === "karar" && Math.random() < .8) p = o.slice(0, 1); p = p[Math.random() * p.length | 0]; ILISKI.etki(p[1], s); git = p[0]; } if (!SAHNE[git]) break; id = git; }

@@ -61,6 +61,7 @@ const KIMDIR = {
   lydia: { is: "Victor Kane'in karısı.", h: [
     ["", "Evlenmeden önce bir çiçekçide çalışıyordu. Konağın bahçesindeki gülleri kendi elleriyle dikti."],
     ["s_lydia_bilgi", "Kocası yıllarca onun yanında rahatça konuştu. Dinlediğini hiç düşünmedi. Duyduğu her şey aklında."],
+    ["s_vic_yuz", "Babanın ölüm raporuna “kaza” yazan şerif oydu. Karısını korumak için sustu ve bunu kendine hiç affetmedi."],
     ["lydiatanik", "Hayatıyla ilgili ilk kararını o duruşmadan önce verdi."]] },
   kane: { is: "Madenin, bankanın ve kasabanın yarısının sahibi.", h: [
     ["", "Yoksul bir çiftçi ailesinde büyüdü. Dedesi başkasının tarlasında çalışırken öldü."],

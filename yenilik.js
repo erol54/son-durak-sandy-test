@@ -1,6 +1,19 @@
 /* Oyunda gösterilen güncelleme notları: [sürüm, tarih, başlık, maddeler], en yenisi başta */
 const YENILIK = [
  [
+  "3.15.0",
+  "25 Aralık 2026",
+  "Laura ve Victor",
+  [
+   "Kadınla başlayan yeni oyunlarda kötü karakter artık Laura Keller. Madenin sahibi o, kasabayı da o yönetiyor.",
+   "Kocası Victor ile yakınlaşabilirsin: bar, motel gecesi, gece mesajları, konakta gizli buluşma. Hepsi senin seçimin.",
+   "Victor babanla ilgili bir sır saklıyor. Affetmek, kullanmak, mahkemeye çıkarmak ya da yanında gitmek sana kalmış.",
+   "Yeni bir son eklendi: “İki Bilet”. Toplam 18 son var.",
+   "Laura ve Victor için yeni ifade resimleri. Erkekle oynanan hikâye aynı.",
+   "Yarım kalan kadın oyunların eski hikâyeyle sürer, yenisi yeni oyunda başlar."
+  ]
+ ],
+ [
   "3.14.2",
   "25 Aralık 2026",
   "Karakterler eski hâlinde",

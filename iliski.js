@@ -18,7 +18,7 @@ const ILISKI = (() => {
     const n = t[0] === "!"; if (n) t = t.slice(1); const [k, x] = t.split("="), r = x ? x.split("|").includes(S.v[k]) : !!S.v[k]; return n ? !r : r;
   }
   // aşk yalnız kadın-erkek arasında: kadın oynarken bu karakterler arkadaş kalır (eski kayıtta süren ilişki bozulmaz)
-  const askOlur = (S, i) => S.v.cins !== "k" || i !== "lydia" || S.v.ask === i || S.v.eski === i || S.v.flort === i;
+  const askOlur = (S, i) => S.v.cins !== "k" || i !== "lydia" || S.v.laura || S.v.ask === i || S.v.eski === i || S.v.flort === i;
   const uygun = (q, S) => parca(q).every(t => kosul(t, S));
   // değişiklikleri uygular; ekranda gösterilecek bildirimleri döndürür
   function etki(q, S, neden = "") {
@@ -59,7 +59,7 @@ const ILISKI = (() => {
     if (i === "clara") return "Annen"; if (i === "ethan") return "Baban"; if (i === "kane") return "Düşmanın";
     if (i === "kyle") return v.kiminle === i ? "Eski dostun, seni aldattı" : v.kyle === "dost" ? "Dostun" : "Okuldan tanıdığın"; if (i === "derek") return "Galerinin sahibi, seni aldattı";
     if (v.ask === i) return v.yavas === "evet" ? "Görüşüyorsunuz" : "Sevgilin"; if (v.arkadas === i && v.ask === "yok" && i !== "amila") return "Arkadaş kaldınız"; if (i === "ryan" && v.ihanet && !v.affetti) return "Sana ihanet etti"; if (i === "amila" && v.amiladost) return "Dostun"; if (i === "amila" && v.mavi === "aldatti") return "İlk aşkın, seni aldattı"; if (v.eski === i) return "Eski sevgilin"; if (i === "amila" && (v.s_amila_opucuk || v.s_amila_sabah || v.mavi)) return !v.mavi || v.mavi === "birlikte" ? "Sevgilin" : v.mavi === "uzak" && !v.ask ? "Uzaktaki sevgilin" : v.mavi === "dost" ? "İlk aşkın, dostun" : "İlk aşkın";
-    if (v.ikili && !v.gizlibitti && v.flort === i) return "Gizli ilişkin"; if (v.flort === i && !v.ask) return "Aranızda bir şey başladı"; if (i === "dana" && v.danagece) return "Bir gece yaşandı"; if (i === "lydia" && v.lydiagece) return "Gizli ilişkin"; if (v.hain === i && !v.affetti) return "Sana ihanet etti";
+    if (v.ikili && !v.gizlibitti && v.flort === i) return "Gizli ilişkin"; if (v.flort === i && !v.ask) return "Aranızda bir şey başladı"; if (i === "dana" && v.danagece) return "Bir gece yaşandı"; if (i === "lydia" && v.son === "victor") return "Sevgilin"; if (i === "lydia" && v.lydiagece) return "Gizli ilişkin"; if (v.hain === i && !v.affetti) return "Sana ihanet etti";
     if (o <= -5) return "Düşmanın"; if (o <= -2) return "Aranız bozuk"; if (p.r >= 2) return "Karmaşık"; if (o >= 6) return "Yakın dostun"; if (o >= 2) return "Arkadaşın"; return "Tanıdığın";
   }
   function dusunce(S, i) {
