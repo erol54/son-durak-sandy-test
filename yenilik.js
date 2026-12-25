@@ -1,6 +1,19 @@
 /* Oyunda gösterilen güncelleme notları: [sürüm, tarih, başlık, maddeler], en yenisi başta */
 const YENILIK = [
  [
+  "3.11.0",
+  "25 Aralık 2026",
+  "Şerif Grant ve Denise",
+  [
+   "Yeni karakter: Şerif Grant. Babanla ilgili eski bilgileri artık o veriyor.",
+   "Denise genç bir polis ve senin ortağın. Babanın dosyasını seninle birlikte araştırıyor.",
+   "Denise artık sevgili olabilir. Panayırda dans, ilk gece, ev hayatı, gizli ilişki, teklif, düğün ve son bölümler ona göre yazıldı.",
+   "Denise zor açılan biri. Onu acele ettirmek güvenini düşürür.",
+   "Denise ve Grant için üzgün, kızgın ve şaşkın resimleri eklendi.",
+   "Eski kayıtlar çalışır. Şerifle olan ilişkin Grant’e de geçer."
+  ]
+ ],
+ [
   "3.10.2",
   "25 Aralık 2026",
   "Keller’ın resmi",

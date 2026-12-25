@@ -6,8 +6,8 @@
 const ILISKI = (() => {
   const SINIR = 12, ALAN = { g: "güven", a: "arkadaşlık", r: "aşk", s: "saygı", q: "şüphe" };
   const IZ = { soz: "Verdiğin sözler", yalan: "Söylediğin yalanlar", sir: "Sakladığın sırlar", yardim: "Yardımların", ihanet: "İhanetlerin" };
-  const KISI = ["june", "vera", "daniel", "amila", "ryan", "samuel", "tommy", "walt", "silas", "dana", "lydia", "clara", "ethan", "kane", "kyle", "derek"];
-  const ILK = { clara: { g: 3, a: 4 }, ethan: { g: 5, a: 5 }, kane: { g: -5, a: -5 }, dana: { q: 1 }, silas: { q: 1 } };
+  const KISI = ["june", "vera", "daniel", "amila", "ryan", "samuel", "tommy", "walt", "silas", "dana", "grant", "lydia", "clara", "ethan", "kane", "kyle", "derek"];
+  const ILK = { clara: { g: 3, a: 4 }, ethan: { g: 5, a: 5 }, kane: { g: -5, a: -5 }, grant: { q: 1 }, silas: { q: 1 } };
   const ALDATMA = /seni .*aldattı/i;
   const parca = q => (q || "").trim().split(/\s+/).filter(Boolean);
   const kim = (k, v) => k === "sev" ? v.eski : k === "giz" ? v.flort : k === "hain" ? v.hain : k;
@@ -85,7 +85,7 @@ const ILISKI = (() => {
       ryan: [v.ryandost && v.s_borc_uc ? "Samuel: borcunu öğrendi, birlikte çözdüler" : "Samuel: en yakın dostu" + (v.s_ryan_borc ? ", borcunu ondan saklıyor" : ""), v.s_yildonumu || v.s_yalniz ? "Tommy: motelde iş arkadaşı" : ""],
       samuel: ["Ryan: " + (v.ryanoldu ? "yasını tutuyor" : "en yakın dostu"), v.mavi === "aldatti" ? "Amila: sana yaptığını affetmedi" : v.s_amila_tani ? "Amila: kitabına balina çizdi, sevdi" : ""],
       june: ["Walt: dedesi" + (v.waltoldu ? ", onu yangında kaybetti" : ""), "Kane: çiftliği almasına izin vermeyecek"], walt: ["June: torunu", "Kane: kırk yıllık düşmanı"],
-      silas: [v.s_kule ? "Ethan: hayatını ona borçlu" : "Geçmişinden söz etmiyor", "Kane: eski hesapları var"], dana: ["Kane: ondan önceki şerif, ona güvenmiyor", v.s_f_polis ? "Ethan: yardım çağrısına geç kalmıştı" : ""],
+      silas: [v.s_kule ? "Ethan: hayatını ona borçlu" : "Geçmişinden söz etmiyor", "Kane: eski hesapları var"], grant: ["Kane: ondan önceki şerif, ona güvenmiyor", "Dana: yardımcısı, kızı gibi görüyor", v.s_f_polis ? "Ethan: yardım çağrısına geç kalmıştı" : ""], dana: ["Grant: işi ondan öğrendi", v.danaarsiv ? "Kane: onun kapattığı dosyaları karıştırıyor" : ""],
       vera: ["Eski kocası: onu borçla bıraktı", "Tommy: barda arada bir yardım eder"], tommy: ["Annesi: hasta, ona bakıyor", v.tommyyarali ? "Daniel: bacağını o tedavi etti" : ""], daniel: ["Kasaba: herkesin doktoru", v.lydiadost && v.s_lydia_yardim ? "Lydia: onu klinikte sakladı" : ""],
       lydia: ["Kane: kocası, ondan korkuyor"], kane: ["Lydia: karısı", v.s_kule ? "Ethan: onu öldürdü" : ""], clara: [v.s_kayip ? "Ethan: kocası, hâlâ özlüyor" : "Ethan: kocası"], ethan: ["Clara: karısı"], kyle: [v.kiminle === "kyle" ? "Amila: seni onunla aldattı" : "Ryan ve Samuel: aynı masadan dostları"], derek: ["Amila: resimlerini galerisinde sergiledi, seni onunla aldattı"], amila: [v.s_festival ? "Ryan: seni bulmasına yardım etti" : v.kiminle ? (v.kiminle === "kyle" ? "Kyle" : "Derek") + ": seni onunla aldattı" : "Ryan: onu bilardoda yendi"]
     };

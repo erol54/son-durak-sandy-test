@@ -42,7 +42,7 @@ const IPUC = {
   ip_lydia: ["Lydia'nın listesi", "Lydia hangi varilin hangi gece gömüldüğünü bir peçeteye yazdı."]
 };
 const PUAN = { para: "Para", vicdan: "Vicdan", saygi: "Saygı", dost: "Dostluk" };
-const EK = { june: ["June'u", "June'a", "June'un", "June'la", "June'dan"], vera: ["Mady'yi", "Mady'ye", "Mady'nin", "Mady'yle", "Mady'den"], daniel: ["Daniel'ı", "Daniel'a", "Daniel'ın", "Daniel'la", "Daniel'dan"], amila: ["Amila'yı", "Amila'ya", "Amila'nın", "Amila'yla", "Amila'dan"] };
+const EK = { june: ["June'u", "June'a", "June'un", "June'la", "June'dan"], vera: ["Mady'yi", "Mady'ye", "Mady'nin", "Mady'yle", "Mady'den"], daniel: ["Daniel'ı", "Daniel'a", "Daniel'ın", "Daniel'la", "Daniel'dan"], dana: ["Dana'yı", "Dana'ya", "Dana'nın", "Dana'yla", "Dana'dan"], amila: ["Amila'yı", "Amila'ya", "Amila'nın", "Amila'yla", "Amila'dan"] };
 const dolar = n => (n || 0).toLocaleString("tr-TR") + " $", deger = (k, n) => k === "para" ? dolar(n) : n || 0;
 const BASARIM = [
   ["Aşağı bakma", "Su kulesine kendin çıktın.", v => v.cesur],
@@ -118,7 +118,7 @@ const resim = (kim, ruh) => kisiYuz(kim) ? img(dosya(kim, ruh), "foto") : "";
 // bütün fotoğraflar baştan belleğe alınır, sahne açılırken boşluk görünmez
 const bellek = [...Object.values(IMG.kisi), ...Object.values(IMG.bg)].map(y => { const e = new Image(); e.src = "img/" + y; e.decode?.().catch(() => {}); return e; });
 // anlatımda ekranda kimin duracağı: cümle birini anlatıyorsa o görünür, zaman ya da yer değiştiyse sahne boşalır
-const ANILAN = { Amila: "amila", Ryan: "ryan", Samuel: "samuel", June: "june", Mady: "vera", Daniel: "daniel", Kane: "kane", Simon: "silas", Dana: "dana", Tommy: "tommy", Walt: "walt", Lydia: "lydia", Annen: "clara", Baban: "ethan", Kyle: "kyle", Derek: "derek", Ortiz: "ortiz", Marsh: "marsh", Brandt: "brandt", Dobbs: "dobbs", Pete: "pete", Frank: "frank", Harlan: "harlan", Rahibe: "rahibe", "Hâkim": "hakim", Cole: "cole", Nora: "nora", Luca: "luca" };
+const ANILAN = { Amila: "amila", Ryan: "ryan", Samuel: "samuel", June: "june", Mady: "vera", Daniel: "daniel", Kane: "kane", Simon: "silas", Dana: "dana", Grant: "grant", Tommy: "tommy", Walt: "walt", Lydia: "lydia", Annen: "clara", Baban: "ethan", Kyle: "kyle", Derek: "derek", Ortiz: "ortiz", Marsh: "marsh", Brandt: "brandt", Dobbs: "dobbs", Pete: "pete", Frank: "frank", Harlan: "harlan", Rahibe: "rahibe", "Hâkim": "hakim", Cole: "cole", Nora: "nora", Luca: "luca" };
 const ANAD = Object.keys(ANILAN).join("|"), OZNE = new RegExp(`^(?:[^\\s"]+ ){0,4}?(${ANAD})(?=[ ,.])`), BASTA = new RegExp(`^(${ANAD})(?=[' ,.])`);
 const GECIS = /^(Ertesi|Sabah|Akşam|Gece|Yıllar|Aylar|Haftalar|Günler|Bahar|Kış|Yaz |O (gece|akşam|sabah|gün|günden|salı|hafta|kış|yıl|sonbahar)|Son akşam|(Bir|İki|Üç|Dört|Beş|Altı|Yedi|İkinci|Üçüncü|Dördüncü|Altıncı|Birinci) (gün|gece|sabah|akşam|hafta|ay|yıl|kış)\S*)[ ,]/;
 function anlatim(t) {
@@ -344,7 +344,8 @@ function tasi() { const e = S.v;
   { const L = SAHNE[S.id]; if (L && S.i >= L.length && !S.bekle && !S.bitti) { const i = L.findIndex(l => l.startsWith("? ")); S.i = i < 0 ? L.length - 1 : i; } } // sahnesi kısalmış eski kayıt takılmasın
   if (e.cins === "k" && e.ilk !== "logan") { e.ilk = "logan"; if (S.ad?.toLocaleLowerCase("tr") === "logan") S.ad = "Elena"; } // 3.7.0: kadın oynarken ilk aşk hep Logan
   if (!e.dolar) { e.para = Math.max(0, e.para || 0) * 300; e.dolar = true; } // 3.4.0 öncesi kayıtlarda para puandı
-  if (e.s_la_ihanet && !e.mavi) Object.assign(e, { mavi: "aldatti", kiminle: "kyle", yemin: true, sehir: "la", akademi: "red" }); S.r ||= {}; S.iz ||= []; if (e.kiminle && !S.r[e.kiminle]) { // 3.2.1 öncesi kayıtlar: aldatma ilişkilere tam işlenmemişti
+  if (e.s_la_ihanet && !e.mavi) Object.assign(e, { mavi: "aldatti", kiminle: "kyle", yemin: true, sehir: "la", akademi: "red" }); S.r ||= {}; S.iz ||= []; if (S.r.dana && !S.r.grant) S.r.grant = JSON.parse(JSON.stringify(S.r.dana)); // 3.11.0: şerif artık Grant, Dana yardımcısı
+  if (e.kiminle && !S.r[e.kiminle]) { // 3.2.1 öncesi kayıtlar: aldatma ilişkilere tam işlenmemişti
     ILISKI.etki(`${e.kiminle}.g-9 ${e.kiminle}.a-8 ${e.kiminle}.s-3`, S, "Seni sevgilinle aldattı."); const a = S.r.amila; if (a && a.g > -4 && e.ask !== "amila") { a.gec.push({ m: "Seni aldattı, güven kırıldı.", d: { g: -4 - a.g }, b: "Los Angeles" }); a.g = -4; } } if (S.v.guven !== undefined) { if (S.v.eski) ILISKI.kisi(S, S.v.eski).g = S.v.guven; delete S.v.guven; } delete S.geri; if (!Array.isArray(S.gec)) S.gec = S.son ? [{ ...S.son, bg: S.bg, sag: S.sag, sol: S.sol }] : []; }
 function ac(aninda) {
   tasi(); bakis = 0; telCiz(S.tel || null); $("oyun").classList.remove("mesajda"); $("not").replaceChildren(); $("oyun").classList.remove("geride");
@@ -414,7 +415,7 @@ if (/Electron/.test(navigator.userAgent)) { $("cik").hidden = false; $("cik").on
 const yuz = i => kisiYuz(i) ? img(kisiYuz(i), "") : "";
 const RENK = ["", "#e2566b", "#e98a5c", "#c9b8d6", "#8fdca8", "#ffb55c"];
 const el = (t, c, m) => { const e = document.createElement(t); if (c) e.className = c; if (m !== undefined) e.textContent = cevir(m); return e; };
-const askVar = i => ["june", "vera", "daniel", "amila", "lydia"].includes(i);
+const askVar = i => ["june", "vera", "daniel", "dana", "amila", "lydia"].includes(i);
 const cubuk = (ad, n, sifir, renk = "#ff8fb0") => { const d = el("div", "olc"), b = el("div", "ray"), i = el("i"), p = sifir ? Math.round(Math.max(0, n) / ILISKI.SINIR * 100) : Math.round(50 + n / ILISKI.SINIR * 50); i.style.cssText = sifir ? `left:0;width:${p}%;background:${renk}` : `left:${Math.min(50, p)}%;width:${Math.abs(p - 50)}%;background:${n < 0 ? "#e2566b" : "#8fdca8"}`; if (sifir) b.classList.add("sifir"); b.append(i); b.setAttribute("role", "img"); b.setAttribute("aria-label", `${ad} yüzde ${p}`); d.append(el("span", "", ad), b, el("b", "", "%" + p)); return d; };
 function hikayesi(i) { // "Kimdir" bölümü: necidir, bildiklerin ve henüz öğrenmediklerin
   const K = KIMDIR[i]; if (!K) return []; const b = bilgiler(i), kalan = K.h.length - b.length, u = el("div", "kimdir");
@@ -605,7 +606,7 @@ function pnot(k) {
 const sel = (id, ad, o) => E("select", { id, title: ad }, ...o.map(([v, t]) => E("option", { value: v, textContent: t })));
 const dp = E("dialog", { id: "dpanel" }), psol = E("div", { className: "psol" }), psag = E("div", { className: "psag" }); let psek = "bolum", psec = "basla", ptar = null;
 const sekme = [["bolum", "Bölümler"], ["sorun", "Sorunlar"], ["tara", "Otomatik tarama"]].map(([k, t]) => { const b = E("button", { type: "button", textContent: t }); b.dataset.k2 = k; b.onclick = () => { psek = k; pciz(); }; return b; });
-const suz = E("div", { id: "psuz" }, E("input", { id: "para2", type: "search", placeholder: "Sahne adı ya da cümle ara" }), sel("pcins", "Karakter", [["", "Karakter: fark etmez"], ["e", "Erkek"], ["k", "Kadın"]]), sel("pis", "İş", [["", "İş: fark etmez"], ["polis", "Polis"], ["illegal", "İllegal"], ["avukat", "Avukat"], ["ciftci", "Çiftçi"]]), sel("pask", "Sevgili", [["", "Sevgili: fark etmez"], ["june", pcev("June", "e")], ["vera", pcev("Mady", "e")], ["daniel", `${pcev("Daniel", "k")} / ${pcev("Daniel", "e")}`], ["amila", `${pcev("Amila", "k")} / ${pcev("Amila", "e")}`], ["yok", "Yalnız"], ["bitti", "Ayrılmış"]]));
+const suz = E("div", { id: "psuz" }, E("input", { id: "para2", type: "search", placeholder: "Sahne adı ya da cümle ara" }), sel("pcins", "Karakter", [["", "Karakter: fark etmez"], ["e", "Erkek"], ["k", "Kadın"]]), sel("pis", "İş", [["", "İş: fark etmez"], ["polis", "Polis"], ["illegal", "İllegal"], ["avukat", "Avukat"], ["ciftci", "Çiftçi"]]), sel("pask", "Sevgili", [["", "Sevgili: fark etmez"], ["june", pcev("June", "e")], ["vera", pcev("Mady", "e")], ["dana", pcev("Dana", "e")], ["daniel", `${pcev("Daniel", "k")} / ${pcev("Daniel", "e")}`], ["amila", `${pcev("Amila", "k")} / ${pcev("Amila", "e")}`], ["yok", "Yalnız"], ["bitti", "Ayrılmış"]]));
 const kap = E("button", { type: "button", textContent: "Kapat" }); kap.onclick = () => dp.close();
 dp.append(E("header", {}, E("h2", { textContent: "Kontrol paneli" }), ...sekme, kap), suz, E("div", { className: "pgov" }, psol, psag)); document.body.append(dp); $("para2").oninput = $("pcins").onchange = () => pciz(true);
 const PARA = {}, para = k => PARA[k] ||= [k, SAHNE[k].join(" "), pcev(SAHNE[k].join(" "), "e"), pcev(SAHNE[k].join(" "), "k")].join(" ").toLocaleLowerCase("tr");

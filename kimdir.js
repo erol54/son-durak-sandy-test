@@ -50,10 +50,14 @@ const KIMDIR = {
     ["", "On altı yaşında evden ayrıldı. Bildiği her şeyi garajlarda, başkalarını izleyerek öğrendi."],
     ["silas.g>=3", "Garajda duvardan indirdiği bir fotoğraf var. Soranlara takvim olduğunu söylüyor."],
     ["s_kule_anlat", "O gece depoya hırsızlık için girmişti. Baban onu yakaladı ve karnını doyurdu. Her yıl o gün garajı açmaz."]] },
-  dana: { is: "Sandy'nin şerifi.", h: [
-    ["", "Şerif yardımcısı olarak başladı. Şeriflik boşalınca kimse istemedi, görev ona kaldı."],
+  dana: { is: "Şerifin yardımcısı.", h: [
+    ["", "Sandy'de büyüdü. Kasabanın en genç polisi. Kapalı bir dosyayı görünce açmadan duramıyor."],
     ["dana.g>=3", "Omzunda eski bir kurşun izi var. Yarasını tek başına sarıp ertesi sabah işe geldi."],
-    ["s_yan_dana", "On üç yıldır aynı çağrı kaydını dinliyor. İşe yeni başlamıştı. O gece yola vaktinde çıkmıştı, lastiklerini biri kesmişti."]] },
+    ["dana.g>=6", "Kimseye kolay açılmaz. Sevdiği insana bunu söylemez, evine kadar arkasından arabayla gider."]] },
+  grant: { is: "Sandy'nin şerifi.", h: [
+    ["", "Şerif yardımcısı olarak başladı. Kane'den sonra şeriflik boşalınca kimse istemedi, görev ona kaldı."],
+    ["grant.g>=3", "Emekliliği iki kez geldi, ikisinde de kâğıtları imzalamadı. Kapanmamış bir işi olduğunu söylüyor."],
+    ["s_yan_dana", "On üç yıldır aynı çağrı kaydını dinliyor. O gece yola vaktinde çıkmıştı, lastiklerini biri kesmişti."]] },
   lydia: { is: "Victor Kane'in karısı.", h: [
     ["", "Evlenmeden önce bir çiçekçide çalışıyordu. Konağın bahçesindeki gülleri kendi elleriyle dikti."],
     ["s_lydia_bilgi", "Kocası yıllarca onun yanında rahatça konuştu. Dinlediğini hiç düşünmedi. Duyduğu her şey aklında."],
