@@ -1,6 +1,14 @@
 /* Oyunda gösterilen güncelleme notları: [sürüm, tarih, başlık, maddeler], en yenisi başta */
 const YENILIK = [
  [
+  "3.12.1",
+  "25 Aralık 2026",
+  "Eski kayıt düzeltmesi",
+  [
+   "Kadınla oynarken fırtına gecesinde kalan eski kayıtlar artık açılıyor."
+  ]
+ ],
+ [
   "3.12.0",
   "25 Aralık 2026",
   "Kadın oyuncuya üç yeni sevgili",

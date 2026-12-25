@@ -344,6 +344,7 @@ function kaydet() { yaz(KEY, S); }
 // eski sürüm kayıtlarını yeni ilişki sistemine taşır
 function tasi() { const e = S.v;
   if (!e.sac && (S.id === "mektup" ? S.i > 7 : e.s_mektup || !COCUK.test(S.id) && !LISE.test(S.id) && S.id !== "ciftlik_yillari")) { if (S.id === "mektup") S.i = 3; else e.sac = "mavi"; } // 3.9.0 öncesinde saç hep maviydi
+  if (/^dana_firtina/.test(S.id)) { S.id = "t_polis"; S.i = 0; } // 3.12.0'da kalkan sahne: fırtına gecesinden sonrasından sürer
   { const L = SAHNE[S.id]; if (L && S.i >= L.length && !S.bekle && !S.bitti) { const i = L.findIndex(l => l.startsWith("? ")); S.i = i < 0 ? L.length - 1 : i; } } // sahnesi kısalmış eski kayıt takılmasın
   if (e.cins === "k" && e.ilk !== "logan") { e.ilk = "logan"; if (S.ad?.toLocaleLowerCase("tr") === "logan") S.ad = "Elena"; } // 3.7.0: kadın oynarken ilk aşk hep Logan
   if (!e.dolar) { e.para = Math.max(0, e.para || 0) * 300; e.dolar = true; } // 3.4.0 öncesi kayıtlarda para puandı
