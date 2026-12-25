@@ -61,7 +61,7 @@ const BASARIM = [
 ];
 
 let S = null, yazi = 0, tam = "", hazir = [], otoZ = 0;
-const AYAR = { hiz: "2", boyut: "2", parlak: 100, efekt: true, kamera: true, oto: false, sure: "35", kufur: false, muzik: 50, ses: 70, bildirim: true, otohiz: "2", sessiz: false, cinsel: true, karakter: "gercek" };
+const AYAR = { hiz: "2", boyut: "2", parlak: 100, efekt: true, kamera: true, oto: false, sure: "35", kufur: false, muzik: 50, ses: 70, bildirim: true, otohiz: "2", sessiz: false, cinsel: true, karakter: "gercek", ekran: "oto" };
 const AYAR0 = { ...AYAR }; Object.assign(AYAR, oku(AKEY));
 // daha önce okunmuş satırlar: ikinci oynayışta "Okunanı geç" bunların üstünden atlar
 const OKUNAN = new Set(oku(OKEY) || []); let okunanZ = 0, atliyor = false;
@@ -124,7 +124,10 @@ const benim = () => (S.v.cins === "k" ? "kadin" : "ben") + (COCUK.test(S.id) ? "
 const dosya = (kim, ruh) => { const f = kisiYuz(kim), a = f?.replace(".webp", ""); return (ruh && IMG.kisi[a + "-" + ruh]) || f; };
 const resim = (kim, ruh) => kisiYuz(kim) ? img(dosya(kim, ruh), "foto") : "";
 // bütün fotoğraflar baştan belleğe alınır, sahne açılırken boşluk görünmez
-let bellek = [], bellekK = ""; const bellekAl = () => { if (bellekK === AYAR.karakter) return; bellekK = AYAR.karakter; bellek = [...Object.values(IMG.kisi), ...Object.values(IMG.bg)].map(y => { const e = new Image(); e.src = klasor(y) + y; e.decode?.().catch(() => {}); return e; }); };
+let bellek = [], bellekK = ""; const bellekAl = () => { if (bellekK === AYAR.karakter) return; bellekK = AYAR.karakter; bellek = [...Object.values(IMG.kisi), ...Object.values(IMG.bg)].map(y => { const e = new Image(); e.src = klasor(y) + y; if (!MEKANLAR.has(y)) e.decode?.().catch(() => {}); return e; }); };
+// Büyük ekranda (2K, 4K) yazı, telefon, düğme ve karakterler pencereyle orantılı büyür
+function olcek() { const w = innerWidth, h = innerHeight, oto = w > 1100 && h > 640 ? Math.min(3, Math.max(1, Math.min(w / 1600, h / 880))) : 1, o = +AYAR.ekran && oto > 1 ? Math.min(+AYAR.ekran, oto * 1.3) : oto, k = document.documentElement; k.style.setProperty("--o", o.toFixed(3)); k.classList.toggle("buyuk", o !== 1); }
+addEventListener("resize", olcek);
 function gorunumUygula() { bellekAl(); for (const r of document.querySelectorAll('img[src^="img/"]')) { const d = r.getAttribute("src").split("/").pop(), y = klasor(d) + d; if (y !== r.getAttribute("src")) r.src = y; } }
 // anlatımda ekranda kimin duracağı: cümle birini anlatıyorsa o görünür, zaman ya da yer değiştiyse sahne boşalır
 const ANILAN = { Amila: "amila", Ryan: "ryan", Samuel: "samuel", June: "june", Mady: "vera", Daniel: "daniel", Kane: "kane", Simon: "silas", Dana: "dana", Grant: "grant", Tommy: "tommy", Walt: "walt", Lydia: "lydia", Annen: "clara", Baban: "ethan", Kyle: "kyle", Derek: "derek", Ortiz: "ortiz", Marsh: "marsh", Brandt: "brandt", Dobbs: "dobbs", Pete: "pete", Frank: "frank", Harlan: "harlan", Rahibe: "rahibe", "Hâkim": "hakim", Cole: "cole", Nora: "nora", Luca: "luca" };
@@ -401,12 +404,12 @@ function yuvaAc(kip) { $("arsivliste").replaceChildren(); yuvaKip = kip; emin = 
 function ayarUygula() {
   document.documentElement.classList.toggle("kamera", AYAR.kamera);
   const k = document.documentElement; k.style.setProperty("--yazi", { 1: "17px", 2: "20px", 3: "24px", 4: "28px" }[AYAR.boyut]); k.style.setProperty("--parlak", AYAR.parlak / 100);
-  $("ahiz").value = AYAR.hiz; $("aboyut").value = AYAR.boyut; $("agorunum").value = AYAR.karakter; gorunumUygula(); for (const x of ["parlak", "muzik", "ses"]) { $("a" + x).value = AYAR[x]; $("a" + x + "d").textContent = "%" + AYAR[x]; }
+  $("ahiz").value = AYAR.hiz; $("aboyut").value = AYAR.boyut; $("agorunum").value = AYAR.karakter; $("aekran").value = AYAR.ekran; olcek(); gorunumUygula(); for (const x of ["parlak", "muzik", "ses"]) { $("a" + x).value = AYAR[x]; $("a" + x + "d").textContent = "%" + AYAR[x]; }
   $("aefekt").checked = AYAR.efekt; $("akamera").checked = AYAR.kamera; $("aoto").checked = AYAR.oto; $("akufur").checked = AYAR.kufur; $("acinsel").checked = AYAR.cinsel; $("asure").value = AYAR.sure; $("abildirim").checked = AYAR.bildirim; $("aotohiz").value = AYAR.otohiz; $("asessiz").checked = AYAR.sessiz; $("atam").checked = !!document.fullscreenElement;
   document.body.classList.toggle("sade", !AYAR.efekt); hava(cizili.bg || "gunbatimi"); SES.duzey(AYAR.sessiz ? 0 : AYAR.muzik / 100, AYAR.sessiz ? 0 : AYAR.ses / 100);
 }
 const ayarAc = () => { ayarUygula(); $("adurum").textContent = ""; $("averi").hidden = $("title").hidden; $("dayar").showModal(); };
-$("dayar").addEventListener("input", e => { if (e.target.id === "atam") return; AYAR.hiz = $("ahiz").value; AYAR.boyut = $("aboyut").value; AYAR.karakter = $("agorunum").value; for (const x of ["parlak", "muzik", "ses"]) AYAR[x] = +$("a" + x).value; AYAR.efekt = $("aefekt").checked; AYAR.kamera = $("akamera").checked; AYAR.oto = $("aoto").checked; AYAR.kufur = $("akufur").checked; AYAR.cinsel = $("acinsel").checked; if (S) S.v.kapali = !AYAR.cinsel; AYAR.sure = $("asure").value; AYAR.bildirim = $("abildirim").checked; AYAR.otohiz = $("aotohiz").value; AYAR.sessiz = $("asessiz").checked; yaz(AKEY, AYAR); ayarUygula(); });
+$("dayar").addEventListener("input", e => { if (e.target.id === "atam") return; AYAR.hiz = $("ahiz").value; AYAR.boyut = $("aboyut").value; AYAR.karakter = $("agorunum").value; AYAR.ekran = $("aekran").value; for (const x of ["parlak", "muzik", "ses"]) AYAR[x] = +$("a" + x).value; AYAR.efekt = $("aefekt").checked; AYAR.kamera = $("akamera").checked; AYAR.oto = $("aoto").checked; AYAR.kufur = $("akufur").checked; AYAR.cinsel = $("acinsel").checked; if (S) S.v.kapali = !AYAR.cinsel; AYAR.sure = $("asure").value; AYAR.bildirim = $("abildirim").checked; AYAR.otohiz = $("aotohiz").value; AYAR.sessiz = $("asessiz").checked; yaz(AKEY, AYAR); ayarUygula(); });
 $("avarsay").onclick = () => { Object.assign(AYAR, AYAR0); yaz(AKEY, AYAR); ayarUygula(); $("adurum").textContent = "Ayarlar ilk hâline döndü."; };
 // kayıtları başka bilgisayara taşıma ve bütün ilerlemeyi silme
 const oyunAnahtar = () => Object.keys(localStorage).filter(k => k.startsWith("sandytest-"));

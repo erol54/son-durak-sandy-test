@@ -1,6 +1,19 @@
 /* Oyunda gösterilen güncelleme notları: [sürüm, tarih, başlık, maddeler], en yenisi başta */
 const YENILIK = [
  [
+  "3.16.0",
+  "25 Aralık 2026",
+  "2K ve 4K ekran",
+  [
+   "2K ve 4K ekranlarda yazılar, telefon, düğmeler, menüler ve karakterler artık ekranla birlikte büyüyor.",
+   "Ayarlar’a “Ekran boyutu” eklendi: Otomatik, 1080p, 2K ve 4K.",
+   "Bütün arka planlar 2K çözünürlükte yeniden hazırlandı, daha keskin.",
+   "Logan’ın üniformalı resmi yenilendi: kolları ve armaları düzgün, beş saç renginde de var.",
+   "Doktor Daisy’nin resmi yenilendi, artık gülen, şaşkın, kızgın ve üzgün hâlleri de var.",
+   "İçinde insan olan sahne resimleri yenilendi: yüzler ve saçlar net, karanlık resimler daha aydınlık."
+  ]
+ ],
+ [
   "3.15.1",
   "25 Aralık 2026",
   "Güncelle düğmesi",

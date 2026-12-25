@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="tr"><head><meta charset="utf-8">
-<title>Sandy Test 3.15.1</title><meta name="robots" content="noindex,nofollow"><link rel="stylesheet" href="panel.css">
+<title>Sandy Test 3.16.0</title><meta name="robots" content="noindex,nofollow"><link rel="stylesheet" href="panel.css">
 <meta name="claude:search" content="Türkçe, seçimlere dayalı bir görsel roman oyunu. Oyuncu, çöl kasabası Sandy'ye gelen genç karakterin işini, sevgilisini ve kaderini seçer; hikâye 18 farklı sona ulaşabilir. Fotoğraf gerçekliğinde sahneler ve karakterler, kayıt, geçmiş, son seçime dönme ve başarımlar içerir. Visual novel, interactive fiction, choice game.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="stylesheet" href="font/font.css">
@@ -79,7 +79,7 @@ html.kamera #bg img{animation:kamera 45s linear infinite alternate!important}htm
 #ust button{padding:6px 14px}
 #ilerle{display:flex;align-items:center;gap:10px}#ilerle b{color:var(--sun)}#cubuk{width:clamp(70px,14vw,220px);height:10px;border-radius:6px;background:#ffffff26;overflow:hidden}#dolu{display:block;height:100%;width:0;border-radius:6px;background:var(--sun);transition:width .6s}
 #kutu,#ust{box-shadow:0 0 40px #0008}#sahne{flex:1;position:relative;min-height:0;cursor:pointer}
-.kisi{position:absolute;bottom:0;height:min(96%,620px);transition:opacity .25s,filter .25s,transform .25s;transform-origin:bottom}
+.kisi{position:absolute;bottom:0;height:min(90%,620px);transition:opacity .25s,filter .25s,transform .25s;transform-origin:bottom}
 .kisi .foto{height:100%;display:block;animation:gel .35s}@keyframes gel{from{opacity:0}}
 .kisi{filter:drop-shadow(0 0 26px color-mix(in srgb,var(--isik,#fff) 45%,transparent)) drop-shadow(0 14px 22px #0009)}
 #sahne{transition:transform 1.6s;filter:brightness(var(--parlak,1))}#sahne.yakin{transform:scale(1.07);transform-origin:50% 100%}
@@ -178,6 +178,15 @@ dialog h2{font-size:32px;margin-bottom:16px}dialog h3{font-size:22px;margin:24px
 #son{position:fixed;inset:0;z-index:7;display:grid;place-content:center;justify-items:center;text-align:center;padding:24px;background:#1c1026d6;gap:14px;overflow-y:auto}
 #son h2{font-size:clamp(44px,8vw,92px)}#son p{margin:0;font-size:20px;max-width:40ch}#son nav{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:12px}
 </style>
+<style>
+/* Büyük ekran (2K, 4K): --o game.js içinde pencere boyutundan hesaplanır, telefonda ve küçük pencerede 1'dir */
+html.buyuk :is(#ust,#kutu,#not,#kur form,#son p,#son nav,#bolum p,dialog,#title p,#title nav,#title small){zoom:var(--o)}
+html.buyuk #tel{zoom:var(--o)}html.buyuk dialog{max-height:calc(88vh/var(--o));max-width:calc((100vw - 24px)/var(--o))}html.buyuk #darsiv{min-height:min(640px,calc(88vh/var(--o)))}html.buyuk #dtel #telic.tmes{height:min(calc(56vh/var(--o)),520px)}html.buyuk #dfotoic img{max-height:calc(72vh/var(--o))}
+html.buyuk .kisi{height:min(90%,calc(620px*var(--o)))}html.buyuk .kisi:has(img[src*="-cocuk"]){height:min(80%,calc(515px*var(--o)))}
+html.buyuk #sol{left:max(1vw,calc(50% - 560px*var(--o)))}html.buyuk #sag{right:max(1vw,calc(50% - 560px*var(--o)))}
+html.buyuk #title h1{font-size:min(calc(96px*var(--o)),12.5vh)}html.buyuk :is(#bolum,#son) h2{font-size:calc(92px*var(--o))}
+html.buyuk #bg img[src*="sahne_"]{top:calc(60px*var(--o));height:calc(100% - 232px*var(--o))}
+</style>
 <div id="son" hidden><p id="sayi"></p><h2 id="sadi"></h2><p id="sacik"></p><p id="sbas"></p><nav><button class="main" id="syeni">Yeni bir hayat</button><button id="sana">Ana ekran</button></nav></div>
 <dialog id="dmenu" aria-labelledby="mb"><h2 id="mb">Menü</h2><p id="mbil"></p><div class="l"><button class="main" data-k>Oyuna dön</button><button id="mkaydet">Oyunu kaydet</button><button id="myukle">Kayıt yükle</button><button id="miz">Babamın izi</button><button id="mkarar">Karar defterim</button><button id="mlog">Konuşma geçmişi</button><button id="mayar">Ayarlar</button><button id="mnasil">Nasıl oynanır</button><button id="mson">Sonlar ve başarımlar</button><button id="mana">Ana ekrana çık</button></div></dialog>
 <dialog id="dyuva" aria-labelledby="yb"><h2 id="yb">Oyunu kaydet</h2><div id="yuvalar" class="satirlar"></div><p id="ydurum" role="status"></p><button class="main kapat" data-k>Kapat</button></dialog>
@@ -186,6 +195,7 @@ dialog h2{font-size:32px;margin-bottom:16px}dialog h3{font-size:22px;margin:24px
 <p id="arsivbilgi"></p><div id="arsivliste"></div><button class="main kapat" data-k>Kapat</button></dialog>
 <dialog id="dayar" aria-labelledby="ab"><h2 id="ab">Ayarlar</h2><div class="ay">
 <h3>Görüntü</h3>
+<label><span>Ekran boyutu<small>Yazılar, telefon ve karakterler buna göre büyür. Otomatik, ekranını kendisi tanır.</small></span><select id="aekran" style="min-width:9.5em"><option value="oto">Otomatik</option><option value="1">1080p</option><option value="1.6">2K</option><option value="2.4">4K</option></select></label>
 <label><span>Karakterler<small>Kişi resimlerinin tarzı. İstediğin zaman değiştirebilirsin.</small></span><select id="agorunum" style="min-width:9.5em"><option value="gercek">Gerçekçi</option><option value="cizgi">Çizgi roman</option></select></label>
 <label class="masaustu"><span>Tam ekran</span><input type="checkbox" id="atam"></label>
 <label><span>Parlaklık <b id="aparlakd"></b></span><input type="range" id="aparlak" min="60" max="140" step="5"></label>
@@ -231,5 +241,5 @@ dialog h2{font-size:32px;margin-bottom:16px}dialog h3{font-size:22px;margin:24px
 <dialog id="dfoto" aria-label="Fotoğraf"><div id="dfotoic"></div><button class="main kapat" data-k>Kapat</button></dialog>
 <dialog id="dtel" aria-labelledby="telbas"><h2 id="telbas">Telefon</h2><button id="telgeri" type="button" hidden>Bütün konuşmalar</button><div id="telic"></div><button id="telsil" type="button" hidden>Konuşmayı sil</button><button class="main kapat" data-k>Kapat</button></dialog>
 <dialog id="dlog" aria-labelledby="lb"><h2 id="lb">Konuşma geçmişi</h2><div id="gecmis"></div><button class="main kapat" data-k>Kapat</button></dialog>
-<script src="img/liste.js?s=1798226261889"></script><script src="kisiler.js?s=1798226261889"></script><script src="adlar.js?s=1798226261889"></script><script src="erkek.js?s=1798226261889"></script><script src="laura.js?s=1798226261889"></script><script src="kimdir.js?s=1798226261889"></script><script src="surum.js?s=1798226261889"></script><script src="yenilik.js?s=1798226261889"></script><script src="story.js?s=1798226261889"></script><script src="ses.js?s=1798226261889"></script><script src="iliski.js?s=1798226261889"></script><script src="game.js?s=1798226261889"></script>
+<script src="img/liste.js?s=1798229527701"></script><script src="kisiler.js?s=1798229527701"></script><script src="adlar.js?s=1798229527701"></script><script src="erkek.js?s=1798229527701"></script><script src="laura.js?s=1798229527701"></script><script src="kimdir.js?s=1798229527701"></script><script src="surum.js?s=1798229527701"></script><script src="yenilik.js?s=1798229527701"></script><script src="story.js?s=1798229527701"></script><script src="ses.js?s=1798229527701"></script><script src="iliski.js?s=1798229527701"></script><script src="game.js?s=1798229527701"></script>
 </body></html>
