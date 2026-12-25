@@ -1,6 +1,16 @@
 /* Oyunda gösterilen güncelleme notları: [sürüm, tarih, başlık, maddeler], en yenisi başta */
 const YENILIK = [
  [
+  "3.14.2",
+  "25 Aralık 2026",
+  "Karakterler eski hâlinde",
+  [
+   "Karakterler eski gerçekçi resimlerine döndü.",
+   "Çizgi roman hâlleri silinmedi. Ayarlar’daki “Karakterler” seçeneğinden geçebilirsin.",
+   "Yeni arka planlar aynı kaldı."
+  ]
+ ],
+ [
   "3.14.1",
   "25 Aralık 2026",
   "Daha net arka planlar",

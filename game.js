@@ -61,7 +61,7 @@ const BASARIM = [
 ];
 
 let S = null, yazi = 0, tam = "", hazir = [], otoZ = 0;
-const AYAR = { hiz: "2", boyut: "2", parlak: 100, efekt: true, kamera: true, oto: false, sure: "35", kufur: false, muzik: 50, ses: 70, bildirim: true, otohiz: "2", sessiz: false, cinsel: true, gorunum: "cizgi" };
+const AYAR = { hiz: "2", boyut: "2", parlak: 100, efekt: true, kamera: true, oto: false, sure: "35", kufur: false, muzik: 50, ses: 70, bildirim: true, otohiz: "2", sessiz: false, cinsel: true, karakter: "gercek" };
 const AYAR0 = { ...AYAR }; Object.assign(AYAR, oku(AKEY));
 // daha önce okunmuş satırlar: ikinci oynayışta "Okunanı geç" bunların üstünden atlar
 const OKUNAN = new Set(oku(OKEY) || []); let okunanZ = 0, atliyor = false;
@@ -105,9 +105,9 @@ function ogren() {
 }
 function bildir(t, s = "") { if (atliyor || !AYAR.bildirim && s !== "ipucu") return; const p = document.createElement("p"); p.textContent = filtre(t); p.className = s; $("not").append(p); setTimeout(() => p.remove(), 3000); }
 
-// Görünüm: çizgi roman resimleri img/cizgi içinde, gerçekçiler img içinde aynı adla durur
-const klasor = () => AYAR.gorunum === "gercek" ? "img/" : "img/cizgi/";
-const img = (y, c) => `<img src="${klasor()}${y}" alt="" class="${c}" draggable="false">`;
+// Mekânların temizlenmiş hâli hep img/cizgi içinden gelir. Kişiler ayara göre: gerçekçiler img, çizgi roman hâlleri img/cizgi içinde aynı adla durur
+const MEKANLAR = new Set(Object.values(IMG.bg)), klasor = y => MEKANLAR.has(y) || AYAR.karakter === "cizgi" ? "img/cizgi/" : "img/";
+const img = (y, c) => `<img src="${klasor(y)}${y}" alt="" class="${c}" draggable="false">`;
 // Üniforma yalnız mesaide: aşağıdaki sahneler dışında (ev, bar, gezi, akşam, başkasının işi) Logan kendi kıyafetiyledir.
 const MESAI_LA = /^(ilk_yil\w*|polis_ev\w*|polis_ortiz|polis_kamyon\w*|polis_arsiv\w*|polis_amir|polis_masa|polis_veda)$/;
 const MESAI = /^(polis[1-5]\w*|polis_(sorgu\w*|yol|iyi|kotu|tommy|sert|iki|itiraf)|yakin_polis[12]|dev_\w+|f_polis|dana_gece|baskin2?|kirli_pazarlik|sert_\w+|son_(serif2?|nobet|kirli)|nobet_\w+|t_polis2?)$/;
@@ -121,8 +121,8 @@ const benim = () => (S.v.cins === "k" ? "kadin" : "ben") + (COCUK.test(S.id) ? "
 const dosya = (kim, ruh) => { const f = kisiYuz(kim), a = f?.replace(".webp", ""); return (ruh && IMG.kisi[a + "-" + ruh]) || f; };
 const resim = (kim, ruh) => kisiYuz(kim) ? img(dosya(kim, ruh), "foto") : "";
 // bütün fotoğraflar baştan belleğe alınır, sahne açılırken boşluk görünmez
-let bellek = [], bellekK = ""; const bellekAl = () => { if (bellekK === klasor()) return; bellekK = klasor(); bellek = [...Object.values(IMG.kisi), ...Object.values(IMG.bg)].map(y => { const e = new Image(); e.src = bellekK + y; e.decode?.().catch(() => {}); return e; }); };
-function gorunumUygula() { bellekAl(); for (const r of document.querySelectorAll('img[src^="img/"]')) { const y = klasor() + r.getAttribute("src").split("/").pop(); if (y !== r.getAttribute("src")) r.src = y; } }
+let bellek = [], bellekK = ""; const bellekAl = () => { if (bellekK === AYAR.karakter) return; bellekK = AYAR.karakter; bellek = [...Object.values(IMG.kisi), ...Object.values(IMG.bg)].map(y => { const e = new Image(); e.src = klasor(y) + y; e.decode?.().catch(() => {}); return e; }); };
+function gorunumUygula() { bellekAl(); for (const r of document.querySelectorAll('img[src^="img/"]')) { const d = r.getAttribute("src").split("/").pop(), y = klasor(d) + d; if (y !== r.getAttribute("src")) r.src = y; } }
 // anlatımda ekranda kimin duracağı: cümle birini anlatıyorsa o görünür, zaman ya da yer değiştiyse sahne boşalır
 const ANILAN = { Amila: "amila", Ryan: "ryan", Samuel: "samuel", June: "june", Mady: "vera", Daniel: "daniel", Kane: "kane", Simon: "silas", Dana: "dana", Grant: "grant", Tommy: "tommy", Walt: "walt", Lydia: "lydia", Annen: "clara", Baban: "ethan", Kyle: "kyle", Derek: "derek", Ortiz: "ortiz", Marsh: "marsh", Brandt: "brandt", Dobbs: "dobbs", Pete: "pete", Frank: "frank", Harlan: "harlan", Rahibe: "rahibe", "Hâkim": "hakim", Cole: "cole", Nora: "nora", Luca: "luca" };
 const ANAD = Object.keys(ANILAN).join("|"), OZNE = new RegExp(`^(?:[^\\s"]+ ){0,4}?(${ANAD})(?=[ ,.])`), BASTA = new RegExp(`^(${ANAD})(?=[' ,.])`);
@@ -376,7 +376,7 @@ function arsivAc(sekme) {
   else { B.textContent = `${BASARIM.length} başarımdan ${g.bas.length} tanesini aldın.`; L.replaceChildren(dizi(BASARIM.map((b, i) => [g.bas.includes(i), b[0], g.bas.includes(i) ? b[1] : "Nasıl alındığını oynayarak bulacaksın."]))); }
   if (!$("darsiv").open) $("darsiv").showModal(); $("darsiv").scrollTop = 0;
 }
-function satir(a, s, bg, f) { const b = document.createElement("button"), i = document.createElement("i"), t = document.createElement("b"), u = document.createElement("span"); if (IMG.bg[bg]) i.style.backgroundImage = `url("${klasor()}${IMG.bg[bg]}")`; t.textContent = a; u.textContent = s; b.append(i, t, u); b.onclick = f; return b; }
+function satir(a, s, bg, f) { const b = document.createElement("button"), i = document.createElement("i"), t = document.createElement("b"), u = document.createElement("span"); if (IMG.bg[bg]) i.style.backgroundImage = `url("${klasor(IMG.bg[bg])}${IMG.bg[bg]}")`; t.textContent = a; u.textContent = s; b.append(i, t, u); b.onclick = f; return b; }
 const tarih = an => new Date(an).toLocaleString("tr-TR", { day: "numeric", month: "long", hour: "2-digit", minute: "2-digit" });
 const yuvalar = () => Array.from({ length: YUVA }, (_, i) => oku(YKEY + i));
 let yuvaKip = "kaydet", emin = -1;
@@ -398,12 +398,12 @@ function yuvaAc(kip) { $("arsivliste").replaceChildren(); yuvaKip = kip; emin = 
 function ayarUygula() {
   document.documentElement.classList.toggle("kamera", AYAR.kamera);
   const k = document.documentElement; k.style.setProperty("--yazi", { 1: "17px", 2: "20px", 3: "24px", 4: "28px" }[AYAR.boyut]); k.style.setProperty("--parlak", AYAR.parlak / 100);
-  $("ahiz").value = AYAR.hiz; $("aboyut").value = AYAR.boyut; $("agorunum").value = AYAR.gorunum; gorunumUygula(); for (const x of ["parlak", "muzik", "ses"]) { $("a" + x).value = AYAR[x]; $("a" + x + "d").textContent = "%" + AYAR[x]; }
+  $("ahiz").value = AYAR.hiz; $("aboyut").value = AYAR.boyut; $("agorunum").value = AYAR.karakter; gorunumUygula(); for (const x of ["parlak", "muzik", "ses"]) { $("a" + x).value = AYAR[x]; $("a" + x + "d").textContent = "%" + AYAR[x]; }
   $("aefekt").checked = AYAR.efekt; $("akamera").checked = AYAR.kamera; $("aoto").checked = AYAR.oto; $("akufur").checked = AYAR.kufur; $("acinsel").checked = AYAR.cinsel; $("asure").value = AYAR.sure; $("abildirim").checked = AYAR.bildirim; $("aotohiz").value = AYAR.otohiz; $("asessiz").checked = AYAR.sessiz; $("atam").checked = !!document.fullscreenElement;
   document.body.classList.toggle("sade", !AYAR.efekt); hava(cizili.bg || "gunbatimi"); SES.duzey(AYAR.sessiz ? 0 : AYAR.muzik / 100, AYAR.sessiz ? 0 : AYAR.ses / 100);
 }
 const ayarAc = () => { ayarUygula(); $("adurum").textContent = ""; $("averi").hidden = $("title").hidden; $("dayar").showModal(); };
-$("dayar").addEventListener("input", e => { if (e.target.id === "atam") return; AYAR.hiz = $("ahiz").value; AYAR.boyut = $("aboyut").value; AYAR.gorunum = $("agorunum").value; for (const x of ["parlak", "muzik", "ses"]) AYAR[x] = +$("a" + x).value; AYAR.efekt = $("aefekt").checked; AYAR.kamera = $("akamera").checked; AYAR.oto = $("aoto").checked; AYAR.kufur = $("akufur").checked; AYAR.cinsel = $("acinsel").checked; if (S) S.v.kapali = !AYAR.cinsel; AYAR.sure = $("asure").value; AYAR.bildirim = $("abildirim").checked; AYAR.otohiz = $("aotohiz").value; AYAR.sessiz = $("asessiz").checked; yaz(AKEY, AYAR); ayarUygula(); });
+$("dayar").addEventListener("input", e => { if (e.target.id === "atam") return; AYAR.hiz = $("ahiz").value; AYAR.boyut = $("aboyut").value; AYAR.karakter = $("agorunum").value; for (const x of ["parlak", "muzik", "ses"]) AYAR[x] = +$("a" + x).value; AYAR.efekt = $("aefekt").checked; AYAR.kamera = $("akamera").checked; AYAR.oto = $("aoto").checked; AYAR.kufur = $("akufur").checked; AYAR.cinsel = $("acinsel").checked; if (S) S.v.kapali = !AYAR.cinsel; AYAR.sure = $("asure").value; AYAR.bildirim = $("abildirim").checked; AYAR.otohiz = $("aotohiz").value; AYAR.sessiz = $("asessiz").checked; yaz(AKEY, AYAR); ayarUygula(); });
 $("avarsay").onclick = () => { Object.assign(AYAR, AYAR0); yaz(AKEY, AYAR); ayarUygula(); $("adurum").textContent = "Ayarlar ilk hâline döndü."; };
 // kayıtları başka bilgisayara taşıma ve bütün ilerlemeyi silme
 const oyunAnahtar = () => Object.keys(localStorage).filter(k => k.startsWith("sandytest-"));
@@ -583,7 +583,7 @@ function pgit(k) {
 }
 
 // Görünüm düğmesi: Ayarlar'daki seçeneği değiştirir
-let pgd = null; function pgorunum(v) { if (v) { AYAR.gorunum = v; yaz(AKEY, AYAR); ayarUygula(); } if (pgd) pgd.textContent = AYAR.gorunum === "gercek" ? "Görünüm: gerçekçi" : "Görünüm: çizgi roman"; }
+let pgd = null; function pgorunum(v) { if (v) { AYAR.karakter = v; yaz(AKEY, AYAR); ayarUygula(); } if (pgd) pgd.textContent = AYAR.karakter === "gercek" ? "Karakterler: gerçekçi" : "Karakterler: çizgi roman"; }
 
 // alttaki çubuk
 const cub = E("div", { id: "pdug" }), cad = E("b"); document.body.append(cub);
@@ -597,7 +597,7 @@ cub.append(cad,
   pd("Sorun var", () => pnot(S.id), 1, "kotu"), pd("Bu sahne tamam", () => { PK[S.id] = { d: "iyi" }; pyaz(); }, 1, "iyi"),
   pd("Sahneyi baştan", () => { const x = pbas; if (x && x[0] === S.id) { S = JSON.parse(x[1]); clearInterval(yazi); yazi = 0; $("bolum").hidden = $("son").hidden = true; ac(); } }, 1),
   pd("Seçime atla", () => { for (let i = 0; i < 300 && !S.bitti && !$("sec").children.length; i++) { if (!$("bolum").hidden) bolumKapat(); else ilerle(); } clearInterval(yazi); yazi = 0; $("metin").textContent = tam; }, 1),
-  pgd = pd("Görünüm", () => pgorunum(AYAR.gorunum === "gercek" ? "cizgi" : "gercek")),
+  pgd = pd("Karakterler", () => pgorunum(AYAR.karakter === "gercek" ? "cizgi" : "gercek")),
   pd("Kontrol paneli", pac));
 pgorunum();
 let pbas = null, pson = ""; setInterval(() => { if (!oyunda()) { if (pson !== "-") { pson = "-"; pcub(); } return; } if (S.id !== pson) { pson = S.id; pbas = [S.id, JSON.stringify({ ...S, i: 0, son: null, gec: [], bekle: null, bitti: false })]; pcub(); } }, 120);
