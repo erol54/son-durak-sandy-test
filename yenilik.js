@@ -1,6 +1,16 @@
 /* Oyunda gösterilen güncelleme notları: [sürüm, tarih, başlık, maddeler], en yenisi başta */
 const YENILIK = [
  [
+  "3.11.1",
+  "25 Aralık 2026",
+  "Denise’in sivil hâli",
+  [
+   "Denise evde, buluşmalarda ve düğünde artık sivil kıyafetle görünüyor. Üniforması yalnız görevde.",
+   "Sivil Denise için mutlu, üzgün, kızgın ve şaşkın resimleri eklendi.",
+   "Denise ve Şerif Grant artık gülümseyebiliyor."
+  ]
+ ],
+ [
   "3.11.0",
   "25 Aralık 2026",
   "Şerif Grant ve Denise",

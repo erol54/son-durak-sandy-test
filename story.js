@@ -5979,7 +5979,7 @@ sev: Bundan sonrası için hiç plan yapmadık. Hep bir şeyin bitmesini bekledi
 [ask=june waltoldu] June dedesinin sandalyesini en öne koydu, üstüne şapkasını bıraktı.
 [ask=vera] Mady o gün kimseden para almadı. Bunu ömür boyu anlatacaktı.
 [ask=daniel] Daniel yeminini reçete kâğıdına yazmıştı. Okuyamadı. Ezberden söyledi, daha güzel oldu.
-[ask=dana] Karakolun masalarını duvara dayadınız. Dana yeminini tek seferde söyledi, sonra şapkasını yüzüne indirdi. Ağlıyordu.
+[ask=dana] Karakolun masalarını duvara dayadınız. Dana yeminini tek seferde söyledi, sonra yüzünü omzuna sakladı. Ağlıyordu.
 [ask=amila] Amila gelirken duvara iki küçük figür daha çizdi. Boyası kurumamıştı, herkesin eli mavi oldu.
 [!ryanoldu !ihanet !ryankus] ryan(mutlu): Konuşma hazırladım. Üç şaka, bir ağlama. Sırasını karıştırabilirim.
 [ryanoldu] samuel(uzgun): Onun şakasını da ben yapacağım. Kötü olacak. Onunki de kötü olurdu.
@@ -6369,7 +6369,7 @@ lydia(mutlu): On yılın acısını bir gecede çıkaramam. Ama başlayabilirim.
 [ask=daniel] O hafta bir gece Daniel yatağın kenarına oturdu. Üç kez ağzını açtı, üç kez kapattı.
 [ask=daniel] daniel: Şey soracaktım. Yarın kaçta kalkıyorsun?
 [ask=daniel] Asıl sormak istediği bu değildi, yüzü kızarmıştı.
-[ask=dana] O hafta bir gece Dana nöbetten geç döndü. Silahını çekmeceye kilitledi, sonra gelip alnını omzuna dayadı.
+[ask=dana] O hafta bir gece Dana nöbetten geç döndü. Silahını çekmeceye kilitledi, üstünü değiştirdi, sonra gelip alnını omzuna dayadı.
 [ask=dana] dana: Bütün gün herkes benden bir şey istedi. Ben de senden bir şey isteyeceğim. Sarıl.
 [ask=amila !cins=k] O hafta bir gece Amila resmini yarım bıraktı, ışığı kıstı ve kucağına oturdu.
 [ask=amila cins=k] O hafta bir gece Amila kitabını kapattı, ışığı kıstı ve seni kucağına çekti.
@@ -6402,7 +6402,7 @@ lydia(mutlu): On yılın acısını bir gecede çıkaramam. Ama başlayabilirim.
 [tepki=yk1 ask=amila] amila: Yavaş. Çok yavaş. Öyle gelmek istiyorum.
 [tepki=yk1 ask=amila] ben: Söyle, ne zaman hızlanayım?
 [tepki=yk1 ask=amila] amila(mutlu): Şimdi. Tamam, şimdi.
-[tepki=yk1 ask=dana] Uzun süre öyle durdunuz. Sonra gömleğinin düğmelerini kendi açtı, her birinde yüzüne baktı. Ne istediğini söylemedi, elini tutup gösterdi.
+[tepki=yk1 ask=dana] Uzun süre öyle durdunuz. Sonra kazağını kendi çıkardı, gözünü senden ayırmadı. Ne istediğini söylemedi, elini tutup gösterdi.
 [tepki=yk1 ask=dana] dana: Geldiğimde adını söyleyeceğim. Duymamış gibi yapma.
 [tepki=yk1 ask=dana] ben: Duyacağım.
 [tepki=yk1 ask=dana] Söyledi. İki kere.
@@ -6742,7 +6742,7 @@ dana: Bana yalan söyleme. Anlarım, işim bu. Anlayınca da üzülürüm.
 # ozel_dana
 @bg serif_gece
 @muzik plak
-Dana seni gece yarısı karakola çağırdı. Masasındaki dosyaları kaldırmış, yerlerine iki tabak koymuştu.
+Dana seni gece yarısı karakola çağırdı. Üniformasını çıkarmış, masasındaki dosyaları kaldırıp iki tabak koymuştu.
 dana(mutlu): Kasabada kimsenin bizi rahatsız etmeyeceği tek yer burası. Kapıyı da kilitledim.
 Radyodan kısık bir şarkı geliyordu. Telsizi ilk kez kapatmıştı.
 dana(uzgun): Bütün gün insanlara "sakin olun" diyorum. Sen geç kalınca ben sakin olamıyorum.

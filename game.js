@@ -79,7 +79,7 @@ const cevKisi = k => S?.v?.cins !== "k" ? (S && CEV_E[k]) || null : CEV[k] && (k
 const adi = k => { const c = cevKisi(k)?.[1] || k; return c === "ben" ? "Logan:a" : ADLAR.sabit(c, S?.ad); };
 const cevir = s => typeof s !== "string" ? s : ADLAR.soyadCevir(ADLAR.cevir(s, adi), S?.soyad);
 const kisiAd = k => k === "ben" ? S.ad : cevir(CHARS[k].ad);
-const kisiYuz = k => IMG.kisi[k === "ben" ? benim() : cevKisi(k)?.[1] || k];
+const kisiYuz = k => IMG.kisi[k === "ben" ? benim() : k === "dana" && danaSivil() ? "dana-sivil" : cevKisi(k)?.[1] || k];
 const filtre = z => sansur(cevir(z));
 const sansur = s => AYAR.kufur ? s.replace(KUFUR, x => x[0] + "*".repeat(x.length - 1)) : s;
 // Saç rengi mektup sahnesinde seçilir; ilk aşkın saçı hep mavidir. Boyamayan kendi rengiyle (-eski) kalır.
@@ -111,6 +111,9 @@ const MESAI_LA = /^(ilk_yil\w*|polis_ev\w*|polis_ortiz|polis_kamyon\w*|polis_ars
 const MESAI = /^(polis[1-5]\w*|polis_(sorgu\w*|yol|iyi|kotu|tommy|sert|iki|itiraf)|yakin_polis[12]|dev_\w+|f_polis|dana_gece|baskin2?|kirli_pazarlik|sert_\w+|son_(serif2?|nobet|kirli)|nobet_\w+|t_polis2?)$/;
 const gorevde = () => S.v.memur === "evet" ? MESAI_LA.test(S.id) : S.v.is === "polis" && !S.v.istifa && S.bg !== "montana" && MESAI.test(S.id);
 const COCUK = /^(basla|cam_\w+|kilit|baba_ogut|kayip|ciftlik_yillari)$/, LISE = /^(okul|lise|lise_\w+|mektup)$/; // 9 ve 12 yaş; sonra saçını boyamadan önceki lise yılları
+// Dana görevde üniformalı, evde ve buluşmalarda sivil
+const DANA_EV = /^(birlikte|ozel|yakinlik|gizli|gelecek|santaj_red|uc_arama|ara_|t_giz|t_sev)/;
+const danaSivil = () => !!S?.v && !MESAI.test(S.id) && (DANA_EV.test(S.id) || /^(ev|motel|sahne_ask_(ev|motel))/.test(S.bg || "") || S.id === "epilog" && S.v.ask === "dana");
 const benim = () => (S.v.cins === "k" ? "kadin" : "ben") + (COCUK.test(S.id) ? "-cocuk" : LISE.test(S.id) ? "-eski" : (SACEK[S.v.sac] || "") + (gorevde() ? "-gorev" : ""));
 // ifadeli büyük resim varsa (june-uzgun.webp) o, yoksa her zamanki
 const dosya = (kim, ruh) => { const f = kisiYuz(kim), a = f?.replace(".webp", ""); return (ruh && IMG.kisi[a + "-" + ruh]) || f; };
