@@ -1,6 +1,16 @@
 /* Oyunda gösterilen güncelleme notları: [sürüm, tarih, başlık, maddeler], en yenisi başta */
 const YENILIK = [
  [
+  "3.17.1",
+  "26 Aralık 2026",
+  "Mesajlara cevap",
+  [
+   "Annenin ve Rory’nin ilk gece attığı mesajlara artık telefondan cevap yazabiliyorsun. Karşılık da veriyorlar.",
+   "Cevap yazmazsan ya da geç kalırsan annen bunu hatırlıyor.",
+   "Telefonu yan tutunca mesaj penceresi artık ekrana sığıyor, alttaki düğmeler görünüyor."
+  ]
+ ],
+ [
   "3.17.0",
   "25 Aralık 2026",
   "Mini oyunlar",

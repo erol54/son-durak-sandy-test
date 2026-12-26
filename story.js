@@ -1432,7 +1432,8 @@ Grant seni durdurmadı. Kapıdan çıkarken perdeyi yeniden açtığını görd�
 @bg motel
 Pazar günü annen aradı. Arkada tencere sesi vardı.
 [!s_ara_anne !okudu_vardin] clara(uzgun): İlk gece mesaj attım, açmamışsın bile. Vardığını bilsem yeterdi.
-[!s_ara_anne okudu_vardin] clara: İlk gece mesajımı okumuşsun. Cevap yazmadın ama okuduğunu gördüm, uyudum.
+[!s_ara_anne cevapvardin] clara(mutlu): İlk gece attığım mesaja cevap yazdın ya, onu kaç kere okuduğumu söylemem.
+[!s_ara_anne okudu_vardin !cevapvardin] clara: İlk gece mesajımı okumuşsun. Cevap yazmadın ama okuduğunu gördüm, uyudum.
 clara: Eee, ne yapıyorsun orada?
 ? "Babamı soruyorum insanlara." -> hafta_anne ; clara.g+1 vicdan+1 annebiliyor
 ? "Çit yapıyorum anne. İyiyim." -> hafta_anne ; clara.a+1 iz:sir
@@ -7318,6 +7319,17 @@ lydia(mutlu): Eskiden denizi üç kere görmüştüm. Artık her sabah görüyor
 -> epilog
 `;
 
+// Telefondan sonradan yazılan cevaplar: @mesaj adı -> son: bu sahneden sonra cevap yazılamaz; sec: [cevap, etkiler, karşılığı]
+const CEVAPLAR = {
+  vardin: { son: "hafta_son", sec: [
+    ["Evet.", "clara.g+1", "Tamam yavrum. Bu bana yeter."],
+    ["Vardım. Burası küçük ama sessiz.", "clara.a+1 clara.g+1", "Sessiz iyidir. Yemeğini ye, kapını kilitle."],
+    ["Vardım. Geç yazdım, kusura bakma.", "clara.a+1 vicdan+1", "Olsun. Yazdın ya."]] },
+  ryanilk: { son: "t_grup", sec: [
+    ["Yaşıyorum. Kaktüs bulursam ilk sana yollarım.", "ryan.a+1", "Bulamazsan taş yolla. Taşa da razıyım."],
+    ["Yaşıyorum. Telefonu bilerek kapattım, kafamı topluyordum.", "ryan.g+1", "Topla. Ama bir dahakine haber ver, meraktan öldük."]] }
+};
+
 const ENDINGS = {
   serif:   ["Şerif Carter", "Adını silmek istediler. Kasaba o adı şerif yaptı."],
   nobet:   ["Son Nöbet", "Kasabayı kurtardın. Kendini değil."],
@@ -7338,4 +7350,4 @@ const ENDINGS = {
   montana: ["Eve Dönüş", "Sofrada artık boş tabak yok."],
   victor:  ["İki Bilet", "Kasaba sizi konuştu. Siz denizi dinlediniz."]
 };
-if (typeof module !== "undefined") module.exports = { STORY, ENDINGS };
+if (typeof module !== "undefined") module.exports = { STORY, ENDINGS, CEVAPLAR };

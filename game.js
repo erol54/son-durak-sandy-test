@@ -211,11 +211,19 @@ function telCiz(t = S.tel, yaziyor) {
 }
 function telListe() {
   $("telsil").hidden = true;
-  const K = Object.keys(S.mes || {}).filter(k => S.mes[k].length).reverse().sort((a, b) => okunmamis(b) - okunmamis(a)); $("telbas").textContent = "Telefon"; $("telgeri").hidden = true;
-  $("telic").className = "tliste"; $("telic").replaceChildren(...(K.length ? K.map(k => { const m = S.mes[k].at(-1), n = okunmamis(k), b = el("button"), y = el("span", "tyz"); y.append(el("b", "", telAd(k)), el("span", "", (m.k === "ben" ? "Sen: " : "") + (m.f ? "Fotoğraf: " : "") + filtre(m.t))); b.append(telYuz(k), y); if (n) b.append(el("em", "", n + " yeni")); b.onclick = () => telKonusma(k); return b; }) : [el("p", "", "Henüz mesajın yok.")]));
+  const K = Object.keys(S.mes || {}).filter(k => S.mes[k].length).reverse().sort((a, b) => okunmamis(b) - okunmamis(a)); clearTimeout(cevapZ); $("telbas").textContent = "Telefon"; $("telgeri").hidden = $("telcev").hidden = true;
+  $("telic").className = "tliste"; $("telic").replaceChildren(...(K.length ? K.map(k => { const m = S.mes[k].at(-1), n = okunmamis(k), b = el("button"), y = el("span", "tyz"); y.append(el("b", "", telAd(k)), el("span", "", (m.k === "ben" ? "Sen: " : "") + (m.f ? "Fotoğraf: " : "") + filtre(m.t))); b.append(telYuz(k), y); if (n) b.append(el("em", "", n + " yeni")); else if (cevapBekler(k)) b.append(el("em", "", "Cevap bekliyor")); b.onclick = () => telKonusma(k); return b; }) : [el("p", "", "Henüz mesajın yok.")]));
 }
-function telKonusma(k) { telOku(k); kaydet(); $("telbas").textContent = telAd(k); $("telgeri").hidden = false; $("telic").className = "tmes"; $("telic").replaceChildren(...balonlar(k, S.mes[k])); $("telic").scrollTop = 1e6; $("telgeri").focus();
-  const d = $("telsil"); d.hidden = S.tel?.k === k; d.textContent = "Konuşmayı sil"; let emin = 0; d.onclick = () => { if (!emin) { emin = 1; d.textContent = "Geri gelmez. Silmek için tekrar bas"; return; } telSil(k); kaydet(); telNokta(); telListe(); }; }
+// Okunmamış gelen mesaja sonradan telefondan cevap yazılır (seçenekler: story.js CEVAPLAR). Konu hikâyede konuşulduysa kapanır.
+const cevapBekler = k => S.tel?.k === k ? null : (S.mes?.[k] || []).filter(m => m.id && CEVAPLAR[m.id] && !S.v["cevap" + m.id] && !S.v["s_" + CEVAPLAR[m.id].son]).at(-1);
+let cevapZ = 0;
+function telKonusma(k, yaziyor) {
+  clearTimeout(cevapZ); telOku(k); kaydet(); $("telbas").textContent = telAd(k); $("telgeri").hidden = false; $("telic").className = "tmes"; $("telic").replaceChildren(...balonlar(k, S.mes[k], yaziyor));
+  const m = yaziyor ? null : cevapBekler(k), gec = S.mes[k].some(m => m.id && CEVAPLAR[m.id] && !S.v["cevap" + m.id]);
+  $("telcev").hidden = false; $("telcev").replaceChildren(...(m ? [el("p", "", "Cevap yaz"), ...CEVAPLAR[m.id].sec.map(([t, e, c]) => { const b = el("button", "", filtre(t)); b.type = "button"; b.onclick = () => { S.v["cevap" + m.id] = true; telYaz(k, { k: "ben", t, s: "Daha sonra" }); telYaz(k, { k: m.k, t: c, s: "Daha sonra" }); etki(e, `${telAd(k)}: ${t}`); puanlar(); SES.efekt("sec"); telKonusma(k, true); cevapZ = setTimeout(() => { if ($("dtel").open) telKonusma(k); }, 1300); }; return b; })] : yaziyor ? [] : [el("p", "", S.tel?.k === k ? "Cevabını oyundaki seçeneklerden veriyorsun." : gec ? "Bu mesaja cevap yazmak için geç kaldın." : "Cevap bekleyen mesaj yok.")]));
+  $("telic").scrollTop = 1e6; if (!yaziyor) $("telgeri").focus({ preventScroll: true });
+  const d = $("telsil"); d.hidden = S.tel?.k === k; d.textContent = "Konuşmayı sil"; let emin = 0; d.onclick = () => { if (!emin) { emin = 1; d.textContent = "Geri gelmez. Silmek için tekrar bas"; return; } telSil(k); kaydet(); telNokta(); telListe(); };
+}
 const telefonAc = () => { if ($("telb").hidden) return; telListe(); $("dtel").showModal(); };
 
 // bir sonraki satıra kadar ilerle
@@ -234,7 +242,7 @@ function ilerle() {
     if (l.startsWith("@tel ")) { const [k, z, b] = l.slice(5).split("|").map(x => x.trim()); telAc(telKim(k), z, b); continue; }
     if (l === "@telkapat") { telKapat(); continue; }
     if (l.startsWith("@telsil ")) { telSil(telKim(l.slice(8))); telKapat(); continue; }
-    if (l.startsWith("@mesaj ")) { const [k, z, id, t] = l.slice(7).split("|").map(x => x.trim()); telYaz(telKim(k), { k: telKim(k), t: ham(t), s: z, id, y: true }); bildir(`${telAd(telKim(k))}: yeni mesaj`, "ipucu"); telNokta(); continue; } // okunmamış mesaj: oyuncu isterse telefondan açar
+    if (l.startsWith("@mesaj ")) { const [k, z, id, t] = l.slice(7).split("|").map(x => x.trim()); telYaz(telKim(k), { k: telKim(k), t: ham(t), s: z, id, y: true }); bildir(`${telAd(telKim(k))}: yeni mesaj${CEVAPLAR[id] ? ". Telefon düğmesinden cevap yazabilirsin" : ""}`, "ipucu"); telNokta(); continue; } // okunmamış mesaj: oyuncu isterse telefondan açar
     if (/^@(bg|ch|off|end)\b/.test(l)) telKapat();
     if (l.startsWith("@bg ")) { if (S.muz) { S.muz = ""; cizili.bg = ""; } S.bg = l.slice(4); S.tut = false; S.sag = null; S.sol = null; arka(S.bg); continue; }
     if (l === "@off") { S.sag = S.sol = null; continue; }
